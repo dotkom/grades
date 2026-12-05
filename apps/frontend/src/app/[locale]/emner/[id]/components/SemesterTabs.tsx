@@ -124,7 +124,7 @@ export const SemesterTabs = ({ gradeDistributions }: Props) => {
       {olderSemesters.length > 0 && (
         <Select
           aria-label={t("CoursePage.semesterTabs.olderSemesters")}
-          className="w-fit shrink-0"
+          className="w-28 shrink-0 sm:w-40"
           value={olderSelection != null ? serializeSemesterKey(olderSelection) : null}
           onChange={(value) => {
             if (value == null || Array.isArray(value)) {
@@ -140,13 +140,13 @@ export const SemesterTabs = ({ gradeDistributions }: Props) => {
           <Select.Trigger
             ref={refIfSelected(isOlderSelected)}
             className={cn(
-              "w-max min-h-0! items-center whitespace-nowrap pe-7! sm:pe-8!",
+              "w-full min-w-0 min-h-0! items-center whitespace-nowrap pe-7! sm:pe-8!",
               tabClassName,
               isOlderSelected &&
                 "border-transparent bg-accent text-accent-foreground hover:border-transparent hover:bg-accent-hover data-[hovered=true]:bg-accent-hover"
             )}
           >
-            <Select.Value className="min-w-max flex-none whitespace-nowrap wrap-normal text-xs! leading-normal text-current sm:text-sm! data-[placeholder=true]:text-current">
+            <Select.Value className="min-w-0 flex-1 truncate text-xs! leading-normal text-current sm:text-sm! data-[placeholder=true]:text-current">
               {olderSelection != null
                 ? periodLabel({ kind: "semester", semester: olderSelection })
                 : t("CoursePage.semesterTabs.olderSemesters")}
