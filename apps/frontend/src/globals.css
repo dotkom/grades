@@ -42,14 +42,15 @@
     @apply font-heading;
   }
 
-  /* Shared control shape: less pill, no shadow, no press-scale */
+  /*
+   * Shared control shape. Every variant keeps the same border width so switching
+   * primary/outline does not change the box (outline has a border, primary does not).
+   */
   .button {
     @apply rounded-lg shadow-none;
-  }
-
-  .button:active,
-  .button[data-pressed="true"] {
-    transform: none;
+    border-style: solid;
+    border-width: var(--border-width-field);
+    border-color: transparent;
   }
 
   /*
@@ -122,6 +123,22 @@
   .select__trigger[data-focus-visible="true"] {
     --tw-ring-shadow: 0 0 #0000;
     box-shadow: var(--field-shadow);
+  }
+
+  /*
+   * React Aria hides the menu until it has a position, then these overlays fade in
+   * from opacity 0. That reads as a delay before the menu exists. Show it immediately.
+   */
+  .popover[data-entering="true"],
+  .popover[data-exiting="true"],
+  .select__popover[data-entering="true"],
+  .select__popover[data-exiting="true"],
+  .dropdown__popover[data-entering="true"],
+  .dropdown__popover[data-exiting="true"],
+  .combo-box__popover[data-entering="true"],
+  .combo-box__popover[data-exiting="true"] {
+    animation: none;
+    transition: none;
   }
 }
 
