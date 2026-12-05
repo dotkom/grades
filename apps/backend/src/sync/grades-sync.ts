@@ -1,5 +1,5 @@
+import type { DBClient } from "@grades/db"
 import pLimit from "p-limit"
-import type { DBClient } from "../../../../packages/db/src"
 import { createConfiguration } from "../configuration"
 import { createServiceLayer, createThirdPartyClients } from "../modules/core"
 import type { CourseService } from "../modules/course/course-service"

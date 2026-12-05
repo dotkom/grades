@@ -1,8 +1,8 @@
 import fsp from "node:fs/promises"
 import path from "node:path"
-import { z } from "zod"
-import type { DBClient } from "../../../../packages/db/src"
 import type { TeachingLanguage } from "@grades/backend/course"
+import type { DBClient } from "@grades/db"
+import { z } from "zod"
 import { createConfiguration } from "../configuration"
 import { createServiceLayer, createThirdPartyClients } from "../modules/core"
 

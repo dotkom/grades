@@ -1,4 +1,4 @@
-import { createPrisma } from "../../../../packages/db/src"
+import { createPrisma } from "@grades/db"
 import type { Configuration } from "../configuration"
 import { getCourseRepository } from "./course/course-repository"
 import { getCourseService } from "./course/course-service"

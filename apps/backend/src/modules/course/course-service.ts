@@ -1,4 +1,4 @@
-import type { DBHandle } from "../../../../../packages/db/src"
+import type { DBHandle } from "@grades/db"
 import type { CourseDetail } from "./course-detail"
 import type { CourseRepository } from "./course-repository"
 import type {
