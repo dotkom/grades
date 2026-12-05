@@ -3,6 +3,9 @@ import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   // zod v4 has internal ESM circular imports that webpack cannot linearize safely.
   serverExternalPackages: ["zod"],
   async redirects() {
