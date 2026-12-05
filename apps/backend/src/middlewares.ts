@@ -1,5 +1,5 @@
+import type { DBHandle, Prisma } from "@grades/db"
 import type * as trpc from "@trpc/server/unstable-core-do-not-import"
-import type { DBHandle, Prisma } from "../../../packages/db/src"
 import type { TRPCContext } from "./trpc"
 
 type MiddlewareFunction<TContextIn, TContextOut, TInputOut> = trpc.MiddlewareFunction<
