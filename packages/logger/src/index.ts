@@ -65,7 +65,7 @@ export function getResource(serviceName: string, version = "0.1.0"): Resource {
 }
 
 /**
- * OpenTelemetry instrumentation for Monoweb.
+ * OpenTelemetry instrumentation for Grades.
  *
  * NOTE: The OpenTelemetry exporters are only available for Node at the moment, and as such this should never be used
  * in the browser.
