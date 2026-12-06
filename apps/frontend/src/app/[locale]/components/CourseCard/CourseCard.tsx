@@ -67,7 +67,12 @@ export const CourseCard = ({ course, className }: Props) => {
           </span>
         </div>
 
-        <span className="text-5xl font-bold leading-none tracking-tight tabular-nums text-foreground">
+        <span
+          className={cn(
+            "text-5xl leading-none tracking-tight tabular-nums text-foreground",
+            isLetterGrade ? "font-grade font-normal" : "font-bold"
+          )}
+        >
           {isLetterGrade
             ? mapAverageGradeToLetterGrade(course.averageGradeLastThreeYears)
             : passRateParts.map((part) =>

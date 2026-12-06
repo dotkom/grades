@@ -35,9 +35,11 @@ export function GradeTick({ x, y, payload }: TickProps) {
   const tickX = Number(x)
   const tickY = Number(y)
 
-  if (!Number.isFinite(tickX) || !Number.isFinite(tickY) || !payload?.value) {
+  if (!Number.isFinite(tickX) || !Number.isFinite(tickY) || payload?.value == null || payload.value === "") {
     return null
   }
+
+  const isLetterGrade = /^[A-F]$/.test(payload.value)
 
   return (
     <text
@@ -48,7 +50,7 @@ export function GradeTick({ x, y, payload }: TickProps) {
       dominantBaseline="hanging"
       fill="currentColor"
       fontSize={TICK_FONT_SIZE}
-      className="text-muted"
+      className={cn("text-muted", isLetterGrade && "font-grade")}
     >
       {payload.value}
     </text>
