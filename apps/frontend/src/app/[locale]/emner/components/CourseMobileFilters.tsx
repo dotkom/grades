@@ -25,7 +25,7 @@ export const MobileCourseFilters = () => {
   return (
     <div className="md:hidden shrink-0">
       <Drawer>
-        <Button variant="outline" aria-label={t("openAriaLabel")} onPress={() => setIsDrawerOpen(true)}>
+        <Button variant="outline" aria-label={t("openAriaLabel")} onPress={() => setIsDrawerOpen(true)} className="h-9">
           {t("filterButton")}
           <IconFilter2 className="size-4" stroke={1.8} />
         </Button>

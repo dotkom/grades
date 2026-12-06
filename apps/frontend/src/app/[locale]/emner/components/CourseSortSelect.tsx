@@ -61,7 +61,7 @@ export function CourseSortSelect({ id, className }: Props) {
       }}
     >
       <Select.Trigger id={id} className={cn(COURSE_FILTER_FIELD_TRIGGER_CLASS, className)}>
-        <Select.Value className="text-sm">{selectedLabel}</Select.Value>
+        <Select.Value className="text-sm leading-normal">{selectedLabel}</Select.Value>
         <Select.Indicator className="end-1.5 size-3.5 text-muted sm:end-2">
           <IconChevronDown className="pointer-events-none size-3.5!" stroke={1.75} />
         </Select.Indicator>
