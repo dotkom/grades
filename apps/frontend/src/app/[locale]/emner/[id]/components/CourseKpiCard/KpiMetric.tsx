@@ -102,7 +102,12 @@ export function KpiMetric({
           </p>
           <div className="flex flex-col gap-2">
             <div className="flex flex-row gap-2 items-baseline">
-              <span className="font-heading text-[54px] sm:text-[66px] font-bold leading-none tracking-tight text-foreground tabular-nums">
+              <span
+                className={cn(
+                  "text-[54px] sm:text-[66px] leading-none tracking-tight text-foreground tabular-nums",
+                  mode === "LETTER" && selectedAverage != null ? "font-grade font-normal" : "font-heading font-bold"
+                )}
+              >
                 {mode === "PASS_FAIL"
                   ? parts.map((part) =>
                       part.type === "percentSign" || part.type === "literal" ? (

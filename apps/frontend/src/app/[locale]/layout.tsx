@@ -3,13 +3,11 @@ import { getPathname } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { QueryProvider } from "@/utils/trpc/QueryProvider"
 import { toAbsoluteUrl } from "@grades/utils"
-import { cn } from "@heroui/react"
 import type { Metadata } from "next"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import PlausibleProvider from "next-plausible"
 import { ThemeProvider } from "next-themes"
-import { Figtree, Inter } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { PropsWithChildren } from "react"
@@ -64,9 +62,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-const fontBody = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body" })
-const fontTitle = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-title" })
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
@@ -85,7 +80,7 @@ export default async function RootLayout({
   return (
     // suppressHydrationWarning is needed for next-themes, see https://github.com/pacocoursey/next-themes?tab=readme-ov-file#with-app
     <html lang={locale} suppressHydrationWarning>
-      <body className={cn(fontTitle.variable, fontBody.variable, "bg-background")}>
+      <body className="bg-background">
         <PlausibleProvider domain="grades.no" pageviewProps={{ locale }}>
           <QueryProvider>
             <ThemeProvider defaultTheme="system" enableSystem attribute="data-theme" disableTransitionOnChange>

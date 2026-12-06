@@ -62,7 +62,7 @@ export const CourseRow = ({ course, className }: Props) => {
         <span
           className={cn(
             "min-w-7 sm:min-w-8 text-right leading-none tracking-tight tabular-nums text-foreground",
-            isLetterGrade ? "text-lg sm:text-xl font-bold" : "text-base sm:text-lg font-semibold"
+            isLetterGrade ? "font-grade text-lg sm:text-xl font-normal" : "text-base sm:text-lg font-semibold"
           )}
         >
           {isLetterGrade
