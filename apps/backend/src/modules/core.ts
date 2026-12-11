@@ -9,6 +9,7 @@ export type ServiceLayer = Awaited<ReturnType<typeof createServiceLayer>>
 
 export function createThirdPartyClients(configuration: Configuration) {
   const prisma = createPrisma(configuration.DATABASE_URL)
+
   return { prisma }
 }
 

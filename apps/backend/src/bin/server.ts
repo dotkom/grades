@@ -1,15 +1,22 @@
-import { getLogger } from "@grades/logger"
 import fastifyCors from "@fastify/cors"
+import { getLogger } from "@grades/logger"
 import { captureException } from "@sentry/node"
-import { type FastifyTRPCPluginOptions, fastifyTRPCPlugin } from "@trpc/server/adapters/fastify"
+import {
+  type CreateFastifyContextOptions,
+  type FastifyTRPCPluginOptions,
+  fastifyTRPCPlugin,
+} from "@trpc/server/adapters/fastify"
+import { fromNodeHeaders } from "better-auth/node"
 import fastify from "fastify"
 import rawBody from "fastify-raw-body"
 import { type AppRouter, appRouter } from "../app-router"
 import { createConfiguration } from "../configuration"
 import { registerObservabilityProbeRoutes } from "../http-routes/observability-probe"
 import "../instrumentation"
+import { createAuth, registerAuthRoutes } from "../modules/auth/auth"
 import { createServiceLayer, createThirdPartyClients } from "../modules/core"
 import { createTrpcContext } from "../trpc"
+import { secondsInDay } from "date-fns/constants"
 
 const logger = getLogger("grades-backend")
 
@@ -18,9 +25,28 @@ const allowedOrigins = configuration.ALLOWED_ORIGINS.split(",")
 
 const dependencies = createThirdPartyClients(configuration)
 const serviceLayer = await createServiceLayer(dependencies)
+const auth = createAuth({
+  prisma: dependencies.prisma,
+  trustedOrigins: allowedOrigins,
+})
 
-export async function createFastifyContext() {
-  return createTrpcContext(serviceLayer)
+export async function createFastifyContext({ req }: CreateFastifyContextOptions) {
+  try {
+    const session = await auth.api.getSession({
+      headers: fromNodeHeaders(req.headers),
+    })
+    if (session === null) {
+      return createTrpcContext(serviceLayer)
+    }
+
+    return createTrpcContext(serviceLayer, { userId: session.user.id })
+  } catch (error) {
+    // Treat a failed session lookup as a non-authenticated request
+    logger.error(error)
+    captureException(error)
+
+    return createTrpcContext(serviceLayer)
+  }
 }
 
 const server = fastify({
@@ -41,12 +67,15 @@ server.setErrorHandler((error) => {
   console.error(error)
   captureException(error)
 })
-server.register(fastifyCors, {
+await server.register(fastifyCors, {
   origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization", "Cache-Control", "X-Requested-With", "X-CSRF-Token", "Origin"],
   credentials: true,
+  maxAge: secondsInDay,
 })
+
+registerAuthRoutes(server, auth)
 
 server.register(fastifyTRPCPlugin, {
   prefix: "/api/trpc",
