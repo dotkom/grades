@@ -1,6 +1,7 @@
 import type { DBHandle, Prisma } from "@grades/db"
 import type * as trpc from "@trpc/server/unstable-core-do-not-import"
 import type { TRPCContext } from "./trpc"
+import { UnauthorizedError } from "./error"
 
 type MiddlewareFunction<TContextIn, TContextOut, TInputOut> = trpc.MiddlewareFunction<
   TRPCContext,
@@ -10,6 +11,10 @@ type MiddlewareFunction<TContextIn, TContextOut, TInputOut> = trpc.MiddlewareFun
   TContextOut,
   TInputOut
 >
+
+type WithPrincipal = {
+  principal: Exclude<TRPCContext["principal"], null>
+}
 
 type WithTransaction = {
   handle: DBHandle
@@ -42,6 +47,21 @@ export function withDatabaseTransaction<TContext extends TRPCContext, TInput>(
         isolationLevel,
       }
     )
+  }
+  return handler
+}
+
+/** tRPC Middleware to ensure the caller is signed in */
+export function withAuthentication<TContext extends TRPCContext, TInput>() {
+  const handler: MiddlewareFunction<TContext, TContext & WithPrincipal, TInput> = async ({ ctx, next }) => {
+    if (ctx.principal === null) {
+      throw new UnauthorizedError("Invalid or missing credentials")
+    }
+    return next({
+      ctx: Object.assign(ctx, {
+        principal: ctx.principal,
+      }),
+    })
   }
   return handler
 }
