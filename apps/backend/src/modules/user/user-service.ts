@@ -1,0 +1,204 @@
+import type { DBHandle } from "@grades/db"
+import { getLogger } from "@grades/logger"
+import { compareDesc, isFuture } from "date-fns"
+import type { CourseRepository } from "../course/course-repository"
+import type { Department } from "../course/course-types"
+import type {
+  FeideGroupsRepository,
+  FeideStudyProgramme,
+  NTNUGroup,
+  NTNUOrgUnitGroup,
+} from "../feide/feide-groups-repository"
+import { UserCourseEnrollmentStatusSchema } from "./user-enrollment-status-types"
+import type { UserRepository } from "./user-repository"
+import type { UserCourseEnrollmentStatus, UserStudyProgramme } from "./user-types"
+
+const UserCourseEnrollmentStatusEnum = UserCourseEnrollmentStatusSchema.enum
+
+export interface UserService {
+  findCurrentUserStudyProgramme(handle: DBHandle, userId: string): Promise<UserStudyProgramme | null>
+  findUserPrimaryDepartment(handle: DBHandle, userId: string): Promise<Department | null>
+  syncFeideGroups(handle: DBHandle, userId: string, accessToken: string): Promise<void>
+  syncUserPrimaryDepartment(handle: DBHandle, userId: string, orgUnits: NTNUOrgUnitGroup[]): Promise<void>
+  syncUserCourses(handle: DBHandle, userId: string, courses: NTNUGroup[]): Promise<void>
+  syncUserStudyProgrammes(handle: DBHandle, userId: string, programmes: FeideStudyProgramme[]): Promise<void>
+}
+
+export function getUserService(
+  userRepository: UserRepository,
+  feideGroupsRepository: FeideGroupsRepository,
+  courseRepository: CourseRepository
+): UserService {
+  const logger = getLogger("user-service")
+
+  return {
+    async findCurrentUserStudyProgramme(handle, userId) {
+      const userStudyProgrammes = await userRepository.findManyUserStudyProgrammes(handle, userId)
+      const inProgressStudyProgrammes = userStudyProgrammes.filter(
+        (userStudyProgramme) =>
+          getMembershipStatus(userStudyProgramme.startDate, userStudyProgramme.endDate) ===
+          UserCourseEnrollmentStatusEnum.IN_PROGRESS
+      )
+
+      inProgressStudyProgrammes.sort(compareInProgressUserStudyProgrammes)
+
+      return inProgressStudyProgrammes.at(0) ?? null
+    },
+    async findUserPrimaryDepartment(handle, userId) {
+      return await userRepository.findUserPrimaryDepartment(handle, userId)
+    },
+    async syncFeideGroups(handle, userId, accessToken) {
+      const studentInformation = await feideGroupsRepository.findStudentInformation(accessToken)
+      if (studentInformation === null) {
+        logger.error("Failed to fetch student information for user %s: Feide Groups returned 401", userId)
+        throw new Error("Failed to fetch student information")
+      }
+
+      await Promise.all([
+        this.syncUserPrimaryDepartment(handle, userId, studentInformation.orgUnits),
+        this.syncUserCourses(handle, userId, studentInformation.courses),
+        this.syncUserStudyProgrammes(handle, userId, studentInformation.studyProgrammes),
+      ])
+    },
+
+    async syncUserPrimaryDepartment(handle, userId, orgUnits) {
+      const departments = await courseRepository.findManyDepartments(handle)
+
+      const primaryOrgUnits = orgUnits.filter((orgUnit) => orgUnit.isPrimaryOrgUnit)
+      if (primaryOrgUnits.length > 1) {
+        logger.warn(
+          "Multiple primary organizational units found for user %s: %s",
+          userId,
+          primaryOrgUnits.map((orgUnit) => orgUnit.name).join(", ")
+        )
+      }
+
+      // TODO: Maybe we should store all primary org units
+      const primaryOrgUnit = primaryOrgUnits.at(0)
+      if (primaryOrgUnit === undefined) {
+        return
+      }
+
+      // Feide department ids doesn't match the department ids from DBH which is what we store in the database, so we need to match on the displayName
+      const userPrimaryDepartment = departments.find(
+        (department) => department.nameNo === primaryOrgUnit.name || department.nameEn === primaryOrgUnit.name
+      )
+
+      if (userPrimaryDepartment === undefined) {
+        logger.warn("No department found for primary organizational unit %s for user %s", primaryOrgUnit.name, userId)
+        return
+      }
+
+      await userRepository.updateUser(handle, userId, { primaryDepartmentId: userPrimaryDepartment.id })
+    },
+
+    async syncUserCourses(handle, userId, courses) {
+      const storedCourses = await courseRepository.findIdsByCodes(
+        handle,
+        courses.map((course) => course.code)
+      )
+      const courseIdByCode = new Map(storedCourses.map((course) => [course.code, course.id]))
+
+      await Promise.all(
+        courses.flatMap((course) => {
+          const courseId = courseIdByCode.get(course.code.toUpperCase())
+          if (courseId === undefined) {
+            return []
+          }
+
+          return [
+            userRepository.upsertUserCourse(handle, userId, {
+              courseId,
+              startDate: course.startDate ?? null,
+              endDate: course.endDate ?? null,
+            }),
+          ]
+        })
+      )
+    },
+
+    async syncUserStudyProgrammes(handle, userId, programmes) {
+      // TODO: In grades-sync, we should fetch study programmes from DBH table 347,
+      // and use that to join on the ntnu group code here, so we get norwegian and english names.
+      // `syncUserStudyProgrammes` should still create a study programme if not seen in DBH.
+
+      await Promise.all(
+        programmes.map(async (programme) => {
+          const studyProgramme = await userRepository.upsertStudyProgramme(handle, {
+            name: programme.name,
+            code: programme.code,
+          })
+
+          const upsertedSpecializations = await Promise.all(
+            programme.specializations.map((specialization) =>
+              userRepository.upsertStudySpecialization(handle, {
+                name: specialization.name,
+                code: specialization.code,
+                studyProgrammeId: studyProgramme.id,
+              })
+            )
+          )
+
+          const preferredSpecialization =
+            programme.specializations.find((specialization) => specialization.active) ?? programme.specializations[0]
+          const studySpecializationId =
+            preferredSpecialization === undefined
+              ? null
+              : (upsertedSpecializations.find((specialization) => specialization.code === preferredSpecialization.code)
+                  ?.id ?? null)
+
+          await userRepository.upsertUserStudyProgramme(handle, userId, {
+            studyProgrammeId: studyProgramme.id,
+            studySpecializationId,
+            startDate: programme.startDate ?? null,
+            endDate: programme.endDate ?? null,
+          })
+        })
+      )
+    },
+  }
+
+  function getMembershipStatus(startDate: Date | null, endDate: Date | null): UserCourseEnrollmentStatus {
+    if (startDate !== null && isFuture(startDate)) {
+      return UserCourseEnrollmentStatusEnum.NOT_STARTED
+    }
+
+    if (endDate === null || isFuture(endDate)) {
+      return UserCourseEnrollmentStatusEnum.IN_PROGRESS
+    }
+
+    return UserCourseEnrollmentStatusEnum.COMPLETED
+  }
+
+  /** Prefer open-ended, then later start, then later end. */
+  function compareInProgressUserStudyProgrammes(a: UserStudyProgramme, b: UserStudyProgramme): number {
+    const aHasOpenEnd = a.endDate === null
+    const bHasOpenEnd = b.endDate === null
+
+    // Open-ended membership beats one that already has a known end.
+    if (aHasOpenEnd !== bHasOpenEnd) {
+      return aHasOpenEnd ? -1 : 1
+    }
+
+    // Both have a start: the one that started later is the current degree.
+    if (a.startDate !== null && b.startDate !== null) {
+      return compareDesc(a.startDate, b.startDate)
+    }
+
+    // A known start beats a missing start (Feide often omits dates).
+    if (a.startDate === null && b.startDate !== null) {
+      return 1
+    }
+
+    if (a.startDate !== null && b.startDate === null) {
+      return -1
+    }
+
+    // Both starts missing, both ends set: the one that lasts longer is current.
+    if (a.endDate !== null && b.endDate !== null) {
+      return compareDesc(a.endDate, b.endDate)
+    }
+
+    return 0
+  }
+}
