@@ -7,6 +7,7 @@ import {
   fastifyTRPCPlugin,
 } from "@trpc/server/adapters/fastify"
 import { fromNodeHeaders } from "better-auth/node"
+import { secondsInDay } from "date-fns/constants"
 import fastify from "fastify"
 import rawBody from "fastify-raw-body"
 import { type AppRouter, appRouter } from "../app-router"
@@ -16,7 +17,6 @@ import "../instrumentation"
 import { createAuth, registerAuthRoutes } from "../modules/auth/auth"
 import { createServiceLayer, createThirdPartyClients } from "../modules/core"
 import { createTrpcContext } from "../trpc"
-import { secondsInDay } from "date-fns/constants"
 
 const logger = getLogger("grades-backend")
 
@@ -28,6 +28,7 @@ const serviceLayer = await createServiceLayer(dependencies)
 const auth = createAuth({
   prisma: dependencies.prisma,
   trustedOrigins: allowedOrigins,
+  userService: serviceLayer.userService,
 })
 
 export async function createFastifyContext({ req }: CreateFastifyContextOptions) {

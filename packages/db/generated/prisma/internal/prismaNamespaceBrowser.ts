@@ -58,6 +58,10 @@ export const ModelName = {
   CourseAlias: 'CourseAlias',
   CreditReduction: 'CreditReduction',
   User: 'User',
+  UserCourse: 'UserCourse',
+  UserStudyProgramme: 'UserStudyProgramme',
+  StudyProgramme: 'StudyProgramme',
+  StudySpecialization: 'StudySpecialization',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
@@ -195,6 +199,54 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const UserCourseScalarFieldEnum = {
+  userId: 'userId',
+  courseId: 'courseId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserCourseScalarFieldEnum = (typeof UserCourseScalarFieldEnum)[keyof typeof UserCourseScalarFieldEnum]
+
+
+export const UserStudyProgrammeScalarFieldEnum = {
+  startDate: 'startDate',
+  endDate: 'endDate',
+  userId: 'userId',
+  studyProgrammeId: 'studyProgrammeId',
+  studySpecializationId: 'studySpecializationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserStudyProgrammeScalarFieldEnum = (typeof UserStudyProgrammeScalarFieldEnum)[keyof typeof UserStudyProgrammeScalarFieldEnum]
+
+
+export const StudyProgrammeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  code: 'code',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudyProgrammeScalarFieldEnum = (typeof StudyProgrammeScalarFieldEnum)[keyof typeof StudyProgrammeScalarFieldEnum]
+
+
+export const StudySpecializationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  code: 'code',
+  studyProgrammeId: 'studyProgrammeId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudySpecializationScalarFieldEnum = (typeof StudySpecializationScalarFieldEnum)[keyof typeof StudySpecializationScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {

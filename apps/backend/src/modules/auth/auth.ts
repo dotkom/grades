@@ -5,10 +5,12 @@ import { betterAuth } from "better-auth"
 import { prismaAdapter } from "better-auth/adapters/prisma"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { fromNodeHeaders } from "better-auth/node"
+import { decryptOAuthToken } from "better-auth/oauth2"
 import { genericOAuth } from "better-auth/plugins/generic-oauth"
 import { minutesToSeconds } from "date-fns"
 import { secondsInDay } from "date-fns/constants"
 import type { FastifyInstance } from "fastify"
+import type { UserService } from "../user/user-service"
 
 const FeideProviderId = "feide"
 const logger = getLogger("auth")
@@ -29,10 +31,11 @@ const ALLOWED_AUTH_PATHS = new Set(["/sign-in/social", "/callback/:id", "/get-se
 
 type CreateAuthOptions = {
   prisma: DBClient
+  userService: UserService
   trustedOrigins: string[]
 }
 
-export function createAuth({ prisma, trustedOrigins }: CreateAuthOptions) {
+export function createAuth({ prisma, userService, trustedOrigins }: CreateAuthOptions) {
   const isProduction = (process.env.DOPPLER_ENVIRONMENT ?? "dev") === "prd"
 
   return betterAuth({
@@ -62,6 +65,37 @@ export function createAuth({ prisma, trustedOrigins }: CreateAuthOptions) {
       before: createAuthMiddleware(async (ctx) => {
         if (!ALLOWED_AUTH_PATHS.has(ctx.path)) {
           throw new APIError("NOT_FOUND")
+        }
+
+        if (ctx.path === "/callback/:id" && ctx.params?.id !== FeideProviderId) {
+          throw new APIError("NOT_FOUND")
+        }
+      }),
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/callback/:id" || ctx.params?.id !== FeideProviderId) {
+          return
+        }
+
+        const newSession = ctx.context.newSession
+        if (newSession === null) {
+          return
+        }
+
+        const feideAccount = await ctx.context.internalAdapter
+          .findAccounts(newSession.user.id)
+          .then((accounts) => accounts.find((account) => account.providerId === FeideProviderId))
+        if (feideAccount?.accessToken == null || feideAccount.accessToken === "") {
+          return
+        }
+
+        const accessToken = await decryptOAuthToken(feideAccount.accessToken, ctx.context)
+
+        try {
+          await prisma.$transaction(async (tx) => {
+            await userService.syncFeideGroups(tx, newSession.user.id, accessToken)
+          })
+        } catch (cause) {
+          logger.error("Failed to sync Feide groups for user %s: %o", newSession.user.id, cause)
         }
       }),
     },
@@ -105,7 +139,12 @@ export function createAuth({ prisma, trustedOrigins }: CreateAuthOptions) {
             clientId: authEnv.AUTH_FEIDE_CLIENT_ID,
             clientSecret: authEnv.AUTH_FEIDE_CLIENT_SECRET,
             discoveryUrl: `${authEnv.AUTH_FEIDE_ISSUER}/.well-known/openid-configuration`,
-            scopes: ["openid", "email", "profile"],
+            scopes: [
+              "openid",
+              "email",
+              "profile",
+              "groups-edu",
+            ],
             overrideUserInfo: true,
             mapProfileToUser: (profile) => ({
               feideSubject: profile.sub,
