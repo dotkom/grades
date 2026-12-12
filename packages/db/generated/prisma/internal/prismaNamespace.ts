@@ -391,6 +391,10 @@ export const ModelName = {
   CourseAlias: 'CourseAlias',
   CreditReduction: 'CreditReduction',
   User: 'User',
+  UserCourse: 'UserCourse',
+  UserStudyProgramme: 'UserStudyProgramme',
+  StudyProgramme: 'StudyProgramme',
+  StudySpecialization: 'StudySpecialization',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
@@ -410,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "course" | "gradeDistribution" | "faculty" | "department" | "courseAlias" | "creditReduction" | "user" | "session" | "account" | "verification" | "rateLimit"
+    modelProps: "course" | "gradeDistribution" | "faculty" | "department" | "courseAlias" | "creditReduction" | "user" | "userCourse" | "userStudyProgramme" | "studyProgramme" | "studySpecialization" | "session" | "account" | "verification" | "rateLimit"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -932,6 +936,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    UserCourse: {
+      payload: Prisma.$UserCoursePayload<ExtArgs>
+      fields: Prisma.UserCourseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserCourseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserCourseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>
+        }
+        findFirst: {
+          args: Prisma.UserCourseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserCourseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>
+        }
+        findMany: {
+          args: Prisma.UserCourseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>[]
+        }
+        create: {
+          args: Prisma.UserCourseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>
+        }
+        createMany: {
+          args: Prisma.UserCourseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserCourseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>[]
+        }
+        delete: {
+          args: Prisma.UserCourseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>
+        }
+        update: {
+          args: Prisma.UserCourseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>
+        }
+        deleteMany: {
+          args: Prisma.UserCourseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserCourseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserCourseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>[]
+        }
+        upsert: {
+          args: Prisma.UserCourseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserCoursePayload>
+        }
+        aggregate: {
+          args: Prisma.UserCourseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserCourse>
+        }
+        groupBy: {
+          args: Prisma.UserCourseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserCourseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserCourseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserCourseCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserStudyProgramme: {
+      payload: Prisma.$UserStudyProgrammePayload<ExtArgs>
+      fields: Prisma.UserStudyProgrammeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserStudyProgrammeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserStudyProgrammeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>
+        }
+        findFirst: {
+          args: Prisma.UserStudyProgrammeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserStudyProgrammeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>
+        }
+        findMany: {
+          args: Prisma.UserStudyProgrammeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>[]
+        }
+        create: {
+          args: Prisma.UserStudyProgrammeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>
+        }
+        createMany: {
+          args: Prisma.UserStudyProgrammeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserStudyProgrammeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>[]
+        }
+        delete: {
+          args: Prisma.UserStudyProgrammeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>
+        }
+        update: {
+          args: Prisma.UserStudyProgrammeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>
+        }
+        deleteMany: {
+          args: Prisma.UserStudyProgrammeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserStudyProgrammeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserStudyProgrammeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>[]
+        }
+        upsert: {
+          args: Prisma.UserStudyProgrammeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserStudyProgrammePayload>
+        }
+        aggregate: {
+          args: Prisma.UserStudyProgrammeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserStudyProgramme>
+        }
+        groupBy: {
+          args: Prisma.UserStudyProgrammeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserStudyProgrammeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserStudyProgrammeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserStudyProgrammeCountAggregateOutputType> | number
+        }
+      }
+    }
+    StudyProgramme: {
+      payload: Prisma.$StudyProgrammePayload<ExtArgs>
+      fields: Prisma.StudyProgrammeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudyProgrammeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudyProgrammeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>
+        }
+        findFirst: {
+          args: Prisma.StudyProgrammeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudyProgrammeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>
+        }
+        findMany: {
+          args: Prisma.StudyProgrammeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>[]
+        }
+        create: {
+          args: Prisma.StudyProgrammeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>
+        }
+        createMany: {
+          args: Prisma.StudyProgrammeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudyProgrammeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>[]
+        }
+        delete: {
+          args: Prisma.StudyProgrammeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>
+        }
+        update: {
+          args: Prisma.StudyProgrammeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>
+        }
+        deleteMany: {
+          args: Prisma.StudyProgrammeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudyProgrammeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudyProgrammeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>[]
+        }
+        upsert: {
+          args: Prisma.StudyProgrammeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudyProgrammePayload>
+        }
+        aggregate: {
+          args: Prisma.StudyProgrammeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudyProgramme>
+        }
+        groupBy: {
+          args: Prisma.StudyProgrammeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudyProgrammeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudyProgrammeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudyProgrammeCountAggregateOutputType> | number
+        }
+      }
+    }
+    StudySpecialization: {
+      payload: Prisma.$StudySpecializationPayload<ExtArgs>
+      fields: Prisma.StudySpecializationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StudySpecializationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StudySpecializationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>
+        }
+        findFirst: {
+          args: Prisma.StudySpecializationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StudySpecializationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>
+        }
+        findMany: {
+          args: Prisma.StudySpecializationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>[]
+        }
+        create: {
+          args: Prisma.StudySpecializationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>
+        }
+        createMany: {
+          args: Prisma.StudySpecializationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StudySpecializationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>[]
+        }
+        delete: {
+          args: Prisma.StudySpecializationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>
+        }
+        update: {
+          args: Prisma.StudySpecializationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>
+        }
+        deleteMany: {
+          args: Prisma.StudySpecializationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StudySpecializationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StudySpecializationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>[]
+        }
+        upsert: {
+          args: Prisma.StudySpecializationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StudySpecializationPayload>
+        }
+        aggregate: {
+          args: Prisma.StudySpecializationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStudySpecialization>
+        }
+        groupBy: {
+          args: Prisma.StudySpecializationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudySpecializationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StudySpecializationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StudySpecializationCountAggregateOutputType> | number
+        }
+      }
+    }
     Session: {
       payload: Prisma.$SessionPayload<ExtArgs>
       fields: Prisma.SessionFieldRefs
@@ -1388,6 +1688,54 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const UserCourseScalarFieldEnum = {
+  userId: 'userId',
+  courseId: 'courseId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserCourseScalarFieldEnum = (typeof UserCourseScalarFieldEnum)[keyof typeof UserCourseScalarFieldEnum]
+
+
+export const UserStudyProgrammeScalarFieldEnum = {
+  startDate: 'startDate',
+  endDate: 'endDate',
+  userId: 'userId',
+  studyProgrammeId: 'studyProgrammeId',
+  studySpecializationId: 'studySpecializationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserStudyProgrammeScalarFieldEnum = (typeof UserStudyProgrammeScalarFieldEnum)[keyof typeof UserStudyProgrammeScalarFieldEnum]
+
+
+export const StudyProgrammeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  code: 'code',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudyProgrammeScalarFieldEnum = (typeof StudyProgrammeScalarFieldEnum)[keyof typeof StudyProgrammeScalarFieldEnum]
+
+
+export const StudySpecializationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  code: 'code',
+  studyProgrammeId: 'studyProgrammeId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StudySpecializationScalarFieldEnum = (typeof StudySpecializationScalarFieldEnum)[keyof typeof StudySpecializationScalarFieldEnum]
+
+
 export const SessionScalarFieldEnum = {
   id: 'id',
   expiresAt: 'expiresAt',
@@ -1736,6 +2084,10 @@ export type GlobalOmitConfig = {
   courseAlias?: Prisma.CourseAliasOmit
   creditReduction?: Prisma.CreditReductionOmit
   user?: Prisma.UserOmit
+  userCourse?: Prisma.UserCourseOmit
+  userStudyProgramme?: Prisma.UserStudyProgrammeOmit
+  studyProgramme?: Prisma.StudyProgrammeOmit
+  studySpecialization?: Prisma.StudySpecializationOmit
   session?: Prisma.SessionOmit
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit

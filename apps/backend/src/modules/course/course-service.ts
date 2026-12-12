@@ -6,6 +6,7 @@ import type {
   CourseCreditReductionWrite,
   CourseFilterQuery,
   CourseId,
+  CourseIdCode,
   CourseListItem,
   CourseSitemapEntry,
   CourseWrite,
@@ -23,6 +24,7 @@ export interface CourseService {
   ): Promise<{ courses: CourseListItem[]; totalCount: number }>
   findAll(handle: DBHandle): Promise<Course[]>
   find(handle: DBHandle, code: string): Promise<CourseDetail | null>
+  findIdsByCodes(handle: DBHandle, codes: string[]): Promise<CourseIdCode[]>
   create(handle: DBHandle, data: CourseWrite): Promise<Course>
   update(handle: DBHandle, id: CourseId, data: Partial<CourseWrite>): Promise<Course>
   findManyFaculties(handle: DBHandle): Promise<Faculty[]>
@@ -43,6 +45,10 @@ export function getCourseService(courseRepository: CourseRepository): CourseServ
 
     async find(handle, code) {
       return courseRepository.find(handle, code)
+    },
+
+    async findIdsByCodes(handle, codes) {
+      return courseRepository.findIdsByCodes(handle, codes)
     },
 
     async create(handle, data) {

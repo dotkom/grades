@@ -19,6 +19,8 @@ import {
   type Faculty,
   FacultySchema,
   mapLetterGradeFilterToMinAverageGrade,
+  type CourseIdCode,
+  CourseIdCodeSchema,
 } from "./course-types"
 
 export interface CourseRepository {
@@ -30,6 +32,7 @@ export interface CourseRepository {
   ): Promise<{ courses: CourseListItem[]; totalCount: number }>
   findAll(handle: DBHandle): Promise<Course[]>
   find(handle: DBHandle, code: string): Promise<CourseDetail | null>
+  findIdsByCodes(handle: DBHandle, codes: string[]): Promise<CourseIdCode[]>
   create(handle: DBHandle, data: CourseWrite): Promise<Course>
   update(handle: DBHandle, id: CourseId, data: Partial<CourseWrite>): Promise<Course>
   findManyFaculties(handle: DBHandle): Promise<Faculty[]>
@@ -104,6 +107,19 @@ export function getCourseRepository(): CourseRepository {
       })
 
       return parseOrReport(CourseDetailSchema.nullable(), course)
+    },
+
+    async findIdsByCodes(handle, codes) {
+      if (codes.length === 0) {
+        return []
+      }
+
+      const courses = await handle.course.findMany({
+        where: { code: { in: codes.map((code) => code.toUpperCase()) } },
+        select: { id: true, code: true },
+      })
+
+      return parseOrReport(CourseIdCodeSchema.array(), courses)
     },
 
     async create(handle, data) {

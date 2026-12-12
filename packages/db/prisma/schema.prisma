@@ -87,7 +87,8 @@ model Course {
   creditReductions          CreditReduction[] @relation("course_credit_reductions")
   creditReductionsAsOverlap CreditReduction[] @relation("course_credit_reductions_as_overlap")
 
-  aliases CourseAlias[]
+  aliases     CourseAlias[]
+  userCourses UserCourse[]
 
   facultyId String?  @map("faculty_id")
   faculty   Faculty? @relation(fields: [facultyId], references: [id], onDelete: SetNull)
@@ -201,20 +202,95 @@ model CreditReduction {
 }
 
 model User {
-  id            String    @id @default(uuid())
+  id            String   @id @default(uuid())
   name          String
-  email         String    @unique
-  feideSubject  String    @unique @map("feide_subject")
-
-  emailVerified Boolean   @default(false) @map("email_verified")
+  email         String   @unique
+  feideSubject  String   @unique @map("feide_subject")
+  emailVerified Boolean  @default(false) @map("email_verified")
   image         String?
-  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  sessions    Session[]
-  accounts    Account[]
+  courses         UserCourse[]
+  studyProgrammes UserStudyProgramme[]
+  sessions        Session[]
+  accounts        Account[]
 
   @@map("user")
+}
+
+model UserCourse {
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  courseId String @map("course_id")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  startDate DateTime? @map("start_date") @db.Timestamptz(3)
+  endDate   DateTime? @map("end_date") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([userId, courseId])
+  @@index([courseId])
+  @@index([userId])
+  @@map("user_course")
+}
+
+model UserStudyProgramme {
+  startDate DateTime? @map("start_date") @db.Timestamptz(3)
+  endDate   DateTime? @map("end_date") @db.Timestamptz(3)
+
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  studyProgrammeId String         @map("study_programme_id")
+  studyProgramme   StudyProgramme @relation(fields: [studyProgrammeId], references: [id], onDelete: Restrict)
+
+  studySpecializationId String?              @map("study_specialization_id")
+  studySpecialization   StudySpecialization? @relation(fields: [studySpecializationId, studyProgrammeId], references: [id, studyProgrammeId], onDelete: Restrict)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([userId, studyProgrammeId])
+  @@index([studyProgrammeId])
+  @@index([studySpecializationId])
+  @@index([userId])
+  @@map("user_study_programme")
+}
+
+model StudyProgramme {
+  id   String @id @default(uuid())
+  name String
+  code String @unique
+
+  studySpecializations StudySpecialization[]
+  userStudyProgrammes  UserStudyProgramme[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("study_programme")
+}
+
+model StudySpecialization {
+  id   String @id @default(uuid())
+  name String
+  code String @unique
+
+  studyProgrammeId String         @map("study_programme_id")
+  studyProgramme   StudyProgramme @relation(fields: [studyProgrammeId], references: [id], onDelete: Cascade)
+
+  userStudyProgrammes UserStudyProgramme[]
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@unique([id, studyProgrammeId])
+  @@index([studyProgrammeId])
+  @@map("study_specialization")
 }
 
 model Session {
