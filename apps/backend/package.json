@@ -15,6 +15,10 @@
     "./grade-distribution": {
       "import": "./src/modules/grade-distribution/grade-distribution-types.ts",
       "types": "./src/modules/grade-distribution/grade-distribution-types.ts"
+    },
+    "./auth": {
+      "import": "./src/modules/auth/auth.ts",
+      "types": "./src/modules/auth/auth.ts"
     }
   },
   "scripts": {
@@ -43,6 +47,7 @@
     "cheerio": "^1.2.0",
     "date-fns": "^4.1.0",
     "domhandler": "^6.0.1",
+    "better-auth": "^1.7.30",
     "fastify": "^5.3.3",
     "fastify-raw-body": "^5.0.0",
     "import-in-the-middle": "^3.0.1",

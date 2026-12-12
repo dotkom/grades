@@ -11,7 +11,9 @@ import { ThemeProvider } from "next-themes"
 import { notFound } from "next/navigation"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { PropsWithChildren } from "react"
+import { getAuthSession } from "src/app/lib/get-auth-session"
 import "../../globals.css"
+import { AuthSessionProvider } from "../lib/auth-session"
 import { Footer } from "./components/Footer"
 import { Navbar } from "./components/navbar/Navbar"
 
@@ -77,27 +79,31 @@ export default async function RootLayout({
 
   setRequestLocale(locale)
 
+  const authSession = await getAuthSession()
+
   return (
     // suppressHydrationWarning is needed for next-themes, see https://github.com/pacocoursey/next-themes?tab=readme-ov-file#with-app
     <html lang={locale} suppressHydrationWarning>
       <body className="bg-background">
-        <PlausibleProvider domain="grades.no" pageviewProps={{ locale }}>
-          <QueryProvider>
-            <ThemeProvider defaultTheme="system" enableSystem attribute="data-theme" disableTransitionOnChange>
-              <NextIntlClientProvider>
-                <NuqsAdapter>
-                  <div className="flex min-h-screen flex-col gap-8">
-                    <Navbar />
-                    <div className="mx-auto flex w-full max-w-7xl grow flex-col gap-8 px-4 lg:px-12">
-                      <main className="grow">{children}</main>
+        <AuthSessionProvider initialAuthSession={authSession}>
+          <PlausibleProvider domain="grades.no" pageviewProps={{ locale }}>
+            <QueryProvider>
+              <ThemeProvider defaultTheme="system" enableSystem attribute="data-theme" disableTransitionOnChange>
+                <NextIntlClientProvider>
+                  <NuqsAdapter>
+                    <div className="flex min-h-screen flex-col gap-8">
+                      <Navbar />
+                      <div className="mx-auto flex w-full max-w-7xl grow flex-col gap-8 px-4 lg:px-12">
+                        <main className="grow">{children}</main>
+                      </div>
+                      <Footer />
                     </div>
-                    <Footer />
-                  </div>
-                </NuqsAdapter>
-              </NextIntlClientProvider>
-            </ThemeProvider>
-          </QueryProvider>
-        </PlausibleProvider>
+                  </NuqsAdapter>
+                </NextIntlClientProvider>
+              </ThemeProvider>
+            </QueryProvider>
+          </PlausibleProvider>
+        </AuthSessionProvider>
       </body>
     </html>
   )

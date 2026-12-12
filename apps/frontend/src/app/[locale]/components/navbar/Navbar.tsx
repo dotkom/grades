@@ -1,18 +1,21 @@
 "use client"
 
+import { signIn, signOut } from "@/app/lib/auth-client"
+import { useAuthSession } from "@/app/lib/auth-session"
 import { Link, usePathname } from "@/i18n/navigation"
-import { cn } from "@heroui/react"
+import { Button, cn } from "@heroui/react"
 import { useTranslations } from "next-intl"
-import { useSelectedLayoutSegments } from "next/navigation"
+import { useRouter, useSelectedLayoutSegments } from "next/navigation"
 import { CourseAutocomplete } from "../course-autocomplete/CourseAutocomplete"
 import { LocalePopover } from "./LocalePopover"
 import { MobileNavigation } from "./MobileNavigation"
 import { ThemePopover } from "./ThemePopover"
 
 export const Navbar = () => {
+  const { isSignedIn } = useAuthSession()
   const t = useTranslations("Navbar")
   const pathname = usePathname()
-
+  const router = useRouter()
   const segments = useSelectedLayoutSegments()
   const isCourseListPageRoute = pathname === "/emner"
   const showCourseSearch = segments?.[0] === "emner" && segments?.[1] != null
@@ -60,6 +63,21 @@ export const Navbar = () => {
         </div>
 
         <MobileNavigation />
+
+        <Button
+          onPress={async () => {
+            if (isSignedIn) {
+              await signOut()
+              router.refresh()
+
+              return
+            }
+
+            await signIn()
+          }}
+        >
+          {isSignedIn ? "Logg ut" : "Logg inn"}
+        </Button>
       </div>
     </header>
   )

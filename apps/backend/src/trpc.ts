@@ -20,9 +20,14 @@ import {
 import type { ServiceLayer } from "./modules/core"
 import { captureException } from "@sentry/node"
 
-export const createTrpcContext = async (context: ServiceLayer) => {
+export type Principal = {
+  userId: string
+}
+
+export const createTrpcContext = async (context: ServiceLayer, principal?: Principal) => {
   const trpcContext = {
     ...context,
+    principal,
   }
 
   return trpcContext
