@@ -23,7 +23,7 @@ const MIN_GRADE_OPTIONS_ALL = "ALL"
 
 const semesterOptions = SemesterSchema.options.filter((s) => s !== "SUMMER")
 
-const FIELD_LABEL_CLASS = "font-body text-sm leading-none font-medium select-none text-neutral-600 dark:text-stone-300"
+const FIELD_LABEL_CLASS = "font-sans text-sm leading-none font-medium select-none text-neutral-600 dark:text-stone-300"
 
 type Props = {
   idPrefix: string

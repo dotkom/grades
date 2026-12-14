@@ -3,11 +3,13 @@ import { getPathname } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { QueryProvider } from "@/utils/trpc/QueryProvider"
 import { toAbsoluteUrl } from "@grades/utils"
+import { cn } from "@heroui/react"
 import type { Metadata } from "next"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import PlausibleProvider from "next-plausible"
 import { ThemeProvider } from "next-themes"
+import { Figtree, Inter, Righteous } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { PropsWithChildren } from "react"
@@ -16,6 +18,20 @@ import "../../globals.css"
 import { AuthSessionProvider } from "../lib/auth-session"
 import { Footer } from "./components/Footer"
 import { Navbar } from "./components/navbar/Navbar"
+
+const fontBody = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+})
+const fontHeading = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
+})
+const fontGrade = Righteous({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-righteous",
+})
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const t = await getTranslations("Metadata.layout")
@@ -83,7 +99,11 @@ export default async function RootLayout({
 
   return (
     // suppressHydrationWarning is needed for next-themes, see https://github.com/pacocoursey/next-themes?tab=readme-ov-file#with-app
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={cn(fontBody.variable, fontHeading.variable, fontGrade.variable)}
+      suppressHydrationWarning
+    >
       <body className="bg-background">
         <AuthSessionProvider initialAuthSession={authSession}>
           <PlausibleProvider domain="grades.no" pageviewProps={{ locale }}>
