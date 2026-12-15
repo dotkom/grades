@@ -16,12 +16,7 @@ import type {
 } from "./course-types"
 
 export interface CourseService {
-  findMany(
-    handle: DBHandle,
-    query: CourseFilterQuery,
-    offset: number,
-    limit: number
-  ): Promise<{ courses: CourseListItem[]; totalCount: number }>
+  findMany(handle: DBHandle, query: CourseFilterQuery, offset: number, limit: number): Promise<CourseListItem[]>
   findAll(handle: DBHandle): Promise<Course[]>
   find(handle: DBHandle, code: string): Promise<CourseDetail | null>
   findIdsByCodes(handle: DBHandle, codes: string[]): Promise<CourseIdCode[]>

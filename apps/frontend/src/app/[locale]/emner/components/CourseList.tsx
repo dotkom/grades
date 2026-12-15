@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useRef } from "react"
 import type { CourseListItem } from "@grades/backend/course"
+import { useEffect, useRef } from "react"
 import { CourseCard } from "../../components/CourseCard/CourseCard"
 import { CourseCardSkeleton } from "../../components/CourseCard/CourseCardSkeleton"
 import { CourseListEmptyState } from "./CourseListEmptyState"
@@ -49,16 +49,18 @@ export const CourseList = ({
   const showEmptyState = courses.length === 0 && (!isFetching || isInitialPageEmpty)
 
   return (
-    <section className="flex w-full flex-col gap-4" aria-busy={isFetchingNextPage || isFetching}>
-      {courses.map((course) => (
-        <CourseCard key={course.code} course={course} />
-      ))}
+    <>
+      <section className="flex w-full flex-col gap-4" aria-busy={isFetchingNextPage || isFetching}>
+        {courses.map((course) => (
+          <CourseCard key={course.code} course={course} />
+        ))}
 
-      {showEmptyState && <CourseListEmptyState />}
+        {showEmptyState && <CourseListEmptyState />}
 
-      {isFetchingNextPage && <CourseListSkeleton />}
+        {isFetchingNextPage && <CourseListSkeleton />}
+      </section>
       <div ref={loaderRef} />
-    </section>
+    </>
   )
 }
 
