@@ -1,9 +1,9 @@
 "use client"
 
 import { Link } from "@/i18n/navigation"
+import { getCourseLocalizedName, mapAverageGradeToLetterGrade, type CourseListItem } from "@grades/backend/course"
 import { cn } from "@heroui/react"
 import { useLocale, useTranslations } from "next-intl"
-import { getCourseLocalizedName, mapAverageGradeToLetterGrade, type CourseListItem } from "@grades/backend/course"
 import { roundPassRate } from "../../../lib/format-stats"
 
 interface Props {
@@ -49,16 +49,6 @@ export const CourseRow = ({ course, className }: Props) => {
       </div>
 
       <div className="flex shrink-0 items-center gap-2.5 sm:gap-3 self-center">
-        {isLetterGrade ? (
-          <span className="shrink-0 whitespace-nowrap text-xs font-medium text-muted sm:text-sm">
-            {t("CourseCard.passRate", { rate: passRateDisplay })}
-          </span>
-        ) : (
-          <span className="hidden sm:inline shrink-0 whitespace-nowrap text-xs font-medium text-muted sm:text-sm">
-            {t("CourseCard.passFail")}
-          </span>
-        )}
-
         <span
           className={cn(
             "min-w-7 sm:min-w-8 text-right leading-none tracking-tight tabular-nums text-foreground",

@@ -78,9 +78,7 @@
     "english": "English"
   },
   "CourseCard": {
-    "lastTaught": "Last taught {year}",
-    "passFail": "Pass / fail",
-    "passRate": "{rate}% passed"
+    "lastTaught": "Last taught {year}"
   },
   "Frontpage": {
     "heading": "Grade statistics for NTNU courses",
