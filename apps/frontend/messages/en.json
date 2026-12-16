@@ -81,18 +81,25 @@
     "lastTaught": "Last taught {year}"
   },
   "Frontpage": {
-    "heading": "Grade statistics for NTNU courses",
+    "heading": "Grade statistics for <accent>NTNU courses</accent>",
+    "subtitle": "Grade distributions, averages and pass rates for courses at NTNU.",
     "semesterCoursesTitle": {
       "SPRING": "Courses taught in spring",
       "AUTUMN": "Courses taught in autumn"
     },
     "popularCoursesTitle": "Most popular courses",
-    "searchPlaceholder": "Search by name or course code...",
-    "subheading": "Grade statistics for NTNU courses",
-    "seeMoreLabel": {
-      "popular": "See all popular courses",
-      "AUTUMN": "See all autumn courses",
-      "SPRING": "See all spring courses"
+    "searchPlaceholder": "Search for a course or course code...",
+    "yourCourses": "Your courses",
+    "recommendedTitle": "Recommended for you",
+    "recommendedSubtitle": "Popular courses in {department}",
+    "recommendedSubtitleGeneric": "Popular courses among students at NTNU",
+    "viewAll": "View all",
+    "viewAllAriaLabel": {
+      "yourCourses": "View all your courses",
+      "recommended": "View all recommended courses",
+      "SPRING": "View all courses offered this spring",
+      "AUTUMN": "View all courses offered this autumn",
+      "popular": "View all popular courses"
     }
   },
   "Footer": {
