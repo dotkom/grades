@@ -62,7 +62,9 @@
     "closeNavigation": "Close navigation",
     "theme": "Theme",
     "language": "Language",
-    "courseSearchPlaceholder": "Search for courses..."
+    "courseSearchPlaceholder": "Search for courses...",
+    "login": "Login",
+    "logout": "Logout"
   },
   "ThemePopover": {
     "ariaLabel": "Theme",

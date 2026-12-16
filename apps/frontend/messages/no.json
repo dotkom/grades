@@ -62,7 +62,9 @@
     "closeNavigation": "Lukk meny",
     "theme": "Fargetema",
     "language": "Språk",
-    "courseSearchPlaceholder": "Søk etter emner..."
+    "courseSearchPlaceholder": "Søk etter emner...",
+    "login": "Logg inn",
+    "logout": "Logg ut"
   },
   "ThemePopover": {
     "ariaLabel": "Fargetema",

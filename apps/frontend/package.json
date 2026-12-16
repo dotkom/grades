@@ -29,6 +29,7 @@
     "@trpc/client": "11.8.1",
     "@trpc/next": "11.8.1",
     "@trpc/tanstack-react-query": "11.8.1",
+    "better-auth": "^1.7.30",
     "core-js": "^3.45.1",
     "date-fns": "^4.1.0",
     "import-in-the-middle": "^3.0.1",

@@ -2,7 +2,7 @@ export const revalidate = 86400 // 24 hours
 
 import { env } from "@/env"
 import { getPathname } from "@/i18n/navigation"
-import { server } from "@/utils/trpc/server"
+import { staticServer } from "@/utils/trpc/server"
 import { toAbsoluteUrl } from "@grades/utils"
 import type { MetadataRoute } from "next"
 
@@ -10,7 +10,7 @@ import type { MetadataRoute } from "next"
 
 // biome-ignore lint/style/noDefaultExport: Sitemap must be a default export
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const courseSitemapEntries = await server.course.findManySitemapEntries.query()
+  const courseSitemapEntries = await staticServer.course.findManySitemapEntries.query()
 
   const coursesSitemap: MetadataRoute.Sitemap = courseSitemapEntries.map((courseSitemapEntry) => {
     const encodedCode = encodeURIComponent(courseSitemapEntry.code)

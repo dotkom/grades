@@ -71,3 +71,28 @@ export type CourseAlias = Prisma.CourseAliasModel
  * If a student has taken `overlapCourse`, they will get reduced credits by `reductionAmount` when taking `course`.
  */
 export type CreditReduction = Prisma.CreditReductionModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model Account
+ * 
+ */
+export type Account = Prisma.AccountModel
+/**
+ * Model Verification
+ * 
+ */
+export type Verification = Prisma.VerificationModel
+/**
+ * Model RateLimit
+ * 
+ */
+export type RateLimit = Prisma.RateLimitModel

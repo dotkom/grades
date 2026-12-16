@@ -1,9 +1,11 @@
 "use client"
 
+import { signIn, signOut } from "@/app/lib/auth-client"
+import { useAuthSession } from "@/app/lib/auth-session"
 import { Link, usePathname } from "@/i18n/navigation"
-import { cn } from "@heroui/react"
+import { Button, cn } from "@heroui/react"
 import { useTranslations } from "next-intl"
-import { useSelectedLayoutSegments } from "next/navigation"
+import { useRouter, useSelectedLayoutSegments } from "next/navigation"
 import { CourseAutocomplete } from "../course-autocomplete/CourseAutocomplete"
 import { LocalePopover } from "./LocalePopover"
 import { MobileNavigation } from "./MobileNavigation"
@@ -12,10 +14,11 @@ import { ThemePopover } from "./ThemePopover"
 export const Navbar = () => {
   const t = useTranslations("Navbar")
   const pathname = usePathname()
-
   const segments = useSelectedLayoutSegments()
   const isCourseListPageRoute = pathname === "/emner"
   const showCourseSearch = segments?.[0] === "emner" && segments?.[1] != null
+  const router = useRouter()
+  const { isSignedIn } = useAuthSession()
 
   return (
     <header
@@ -58,6 +61,28 @@ export const Navbar = () => {
           <LocalePopover />
           <ThemePopover />
         </div>
+
+        {isSignedIn ? (
+          <Button
+            className="hidden sm:block"
+            onPress={async () => {
+              await signOut()
+              router.refresh()
+            }}
+            variant="ghost"
+          >
+            {t("logout")}
+          </Button>
+        ) : (
+          <Button
+            onPress={async () => {
+              await signIn(window.location.href)
+            }}
+            variant="primary"
+          >
+            {t("login")}
+          </Button>
+        )}
 
         <MobileNavigation />
       </div>
