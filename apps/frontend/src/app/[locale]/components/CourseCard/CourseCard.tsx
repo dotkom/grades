@@ -117,7 +117,9 @@ export const CourseCard = ({ course, size = CourseCardSize.lg, showMetadata = tr
 const Kpi = ({ course, size = CourseCardSize.lg }: { course: CourseListItem; size?: CourseCardSize }) => {
   const locale = useLocale()
   const sizeClasses = SIZE_CLASSES[size]
-  const isLetterGrade = course.gradeType === "LETTER"
+
+  // If a course has an average grade of 3 the past three years, then it is no longer a letter graded course.
+  const isLetterGrade = course.gradeType === "LETTER" && course.averageGradeLastThreeYears > 0
 
   if (isLetterGrade) {
     const letterGrade = mapAverageGradeToLetterGrade(course.averageGradeLastThreeYears)
