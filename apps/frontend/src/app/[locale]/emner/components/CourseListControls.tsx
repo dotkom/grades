@@ -1,33 +1,35 @@
 "use client"
 
-import { CourseFilterParsers } from "@/app/[locale]/emner/course-filter-parsers"
+import { serializeCourseFilterQuery } from "@/app/[locale]/emner/course-filter-parsers"
 import { useRouter } from "@/i18n/navigation"
 import { useTRPC } from "@/utils/trpc/client"
 import type { CourseRouter } from "@grades/backend"
-import type { CourseFilterQuery } from "@grades/backend/course"
+import { CourseListView, type PublicCourseFilterQuery } from "@grades/backend/course"
+import { Typography } from "@heroui/react"
 import { useInfiniteQuery } from "@tanstack/react-query"
-import { createSerializer } from "nuqs"
+import { useTranslations } from "next-intl"
 import { useEffect, useMemo, useRef } from "react"
 import { FormProvider, useForm, useWatch } from "react-hook-form"
 import { useDebounce, useDebouncedCallback } from "use-debounce"
 import { CourseFilterChips } from "./CourseFilterChips"
 import { CourseFilters } from "./CourseFilters"
 import { CourseList } from "./CourseList"
+import { CourseListTabs } from "./CourseListTabs"
 import { CourseListToolbar } from "./CourseListToolbar"
-
-const serialize = createSerializer(CourseFilterParsers)
 
 type FindCoursesOutput = CourseRouter.FindCoursesOutput
 
 type Props = {
-  defaultValues: CourseFilterQuery
+  defaultValues: PublicCourseFilterQuery
   initialPage: FindCoursesOutput
+  isLoggedIn: boolean
 }
 
-export function CourseListControls({ defaultValues, initialPage }: Props) {
+export function CourseListControls({ defaultValues, initialPage, isLoggedIn }: Props) {
+  const t = useTranslations("CourseListPage")
   const router = useRouter()
-  const form = useForm<CourseFilterQuery>({ defaultValues })
-  const lastUrlRef = useRef(`/emner${serialize(defaultValues)}`)
+  const form = useForm<PublicCourseFilterQuery>({ defaultValues })
+  const lastUrlRef = useRef(`/emner${serializeCourseFilterQuery(defaultValues)}`)
   const skipUrlPushRef = useRef(false)
   const trpc = useTRPC()
 
@@ -42,8 +44,8 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
     [values, debouncedSearch]
   )
 
-  const pushUrl = useDebouncedCallback((next: CourseFilterQuery) => {
-    const url = `/emner${serialize(next)}`
+  const pushUrl = useDebouncedCallback((next: PublicCourseFilterQuery) => {
+    const url = `/emner${serializeCourseFilterQuery(next)}`
     if (lastUrlRef.current === url) {
       return
     }
@@ -53,7 +55,7 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
 
   // Sync form when URL changes externally
   useEffect(() => {
-    const url = `/emner${serialize(defaultValues)}`
+    const url = `/emner${serializeCourseFilterQuery(defaultValues)}`
     if (lastUrlRef.current === url) {
       return
     }
@@ -76,7 +78,7 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
   }, [form, pushUrl])
 
   // If the filter is the same as the default values, we can use the initial page data.
-  const isServerFilter = serialize(filter) === serialize(defaultValues)
+  const isServerFilter = serializeCourseFilterQuery(filter) === serializeCourseFilterQuery(defaultValues)
 
   const { data, fetchNextPage, isFetchingNextPage, hasNextPage, isFetching } = useInfiniteQuery(
     trpc.course.findCourses.infiniteQueryOptions(
@@ -91,22 +93,35 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
 
   const courses = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data])
   const isInitialPageEmpty = initialPage.items.length === 0
+  const view = values.view ?? CourseListView.ALL
 
   return (
     <FormProvider {...form}>
-      <div className="w-full flex flex-col md:flex-row gap-6">
-        <CourseFilters />
-        <div className="flex w-full flex-col gap-2 md:max-w-xl">
-          <CourseListToolbar />
-          <CourseFilterChips />
-          <CourseList
-            courses={courses}
-            fetchNextPage={fetchNextPage}
-            isFetchingNextPage={isFetchingNextPage}
-            hasNextPage={hasNextPage}
-            isFetching={isFetching}
-            isInitialPageEmpty={isInitialPageEmpty}
-          />
+      <div className="flex w-full max-w-[calc(16rem+1.5rem+36rem)] flex-col gap-5 sm:gap-6">
+        <div className="flex flex-col gap-3">
+          <Typography type="h1" className="text-xl font-bold tracking-tight sm:text-2xl">
+            {t(`title.${view}`)}
+          </Typography>
+          {isLoggedIn === true && <CourseListTabs />}
+        </div>
+        <div className="flex w-full flex-col gap-6 md:flex-row md:items-start">
+          <div className="hidden md:block md:w-64 md:shrink-0">
+            <CourseFilters />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-5">
+            <div className="flex flex-col gap-2.5">
+              <CourseListToolbar />
+              <CourseFilterChips />
+            </div>
+            <CourseList
+              courses={courses}
+              fetchNextPage={fetchNextPage}
+              isFetchingNextPage={isFetchingNextPage}
+              hasNextPage={hasNextPage}
+              isFetching={isFetching}
+              isInitialPageEmpty={isInitialPageEmpty}
+            />
+          </div>
         </div>
       </div>
     </FormProvider>

@@ -1,12 +1,13 @@
 "use client"
 
-import type { CourseFilterQuery } from "@grades/backend/course"
+import { CourseListView, type PublicCourseFilterQuery } from "@grades/backend/course"
 import { cn, ListBox, Select } from "@heroui/react"
 import { IconChevronDown } from "@tabler/icons-react"
 import { useTranslations } from "next-intl"
 import { useFormContext, useWatch } from "react-hook-form"
 import {
   COURSE_FILTER_SORT_OPTIONS,
+  CURRENT_FIRST_SORT_OPTION,
   findCourseFilterSortOption,
   parseCourseFilterSortValue,
   toCourseFilterSortValue,
@@ -32,10 +33,15 @@ type Props = {
 
 export function CourseSortSelect({ id, className }: Props) {
   const t = useTranslations()
-  const { control, getValues, reset } = useFormContext<CourseFilterQuery>()
+  const { control, getValues, reset } = useFormContext<PublicCourseFilterQuery>()
 
   const sortBy = useWatch({ control, name: "sortBy" })
   const orderBy = useWatch({ control, name: "orderBy" })
+  const view = useWatch({ control, name: "view" }) ?? CourseListView.ALL
+  const options =
+    view === CourseListView.MINE
+      ? [CURRENT_FIRST_SORT_OPTION, ...COURSE_FILTER_SORT_OPTIONS]
+      : COURSE_FILTER_SORT_OPTIONS
   const value = toCourseFilterSortValue(sortBy, orderBy)
   const selected = findCourseFilterSortOption(value)
   const selectedLabel = t(`CourseListToolbar.sortOptions.${selected.labelKey}`)
@@ -69,7 +75,7 @@ export function CourseSortSelect({ id, className }: Props) {
 
       <Select.Popover className={COURSE_FILTER_SELECT_POPOVER_CLASS}>
         <ListBox className="p-1">
-          {COURSE_FILTER_SORT_OPTIONS.map((option) => {
+          {options.map((option) => {
             const label = t(`CourseListToolbar.sortOptions.${option.labelKey}`)
 
             return (

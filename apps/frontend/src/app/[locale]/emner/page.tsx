@@ -3,15 +3,15 @@ import { getPathname } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { server } from "@/utils/trpc/server"
 import { toAbsoluteUrl } from "@grades/utils"
-import { Typography } from "@heroui/react"
 import type { Metadata } from "next"
 import { hasLocale } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { createLoader } from "nuqs/server"
-import { CourseFilterQuerySchema } from "@grades/backend/course"
+import { applyCourseListView, CourseListView } from "@grades/backend/course"
 import { CourseListControls } from "./components/CourseListControls"
 import { ScrollToTop } from "./components/ScrollToTop"
-import { CourseFilterParsers } from "./course-filter-parsers"
+import { getAuthSession } from "@/app/lib/get-auth-session"
+import { CourseFilterParsers, parseCourseFilterSearchParams } from "./course-filter-parsers"
 
 const loadSearchParams = createLoader(CourseFilterParsers)
 
@@ -20,10 +20,12 @@ export default async function CourseListPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
-  const t = await getTranslations("CourseListPage")
   const sp = await searchParams
   const parsed = loadSearchParams(sp)
-  const filterQuery = CourseFilterQuerySchema.parse(parsed)
+  const authSession = await getAuthSession()
+  const isLoggedIn = authSession !== null
+  const parsedFilter = parseCourseFilterSearchParams(parsed)
+  const filterQuery = isLoggedIn === true ? parsedFilter : applyCourseListView(parsedFilter, CourseListView.ALL)
 
   const initialPage = await server.course.findCourses.query({
     filter: filterQuery,
@@ -31,10 +33,7 @@ export default async function CourseListPage({
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6">
-      <Typography type="h1" className="text-xl sm:text-2xl font-bold tracking-tight">
-        {t("heading")}
-      </Typography>
-      <CourseListControls defaultValues={filterQuery} initialPage={initialPage} />
+      <CourseListControls defaultValues={filterQuery} initialPage={initialPage} isLoggedIn={isLoggedIn} />
       <ScrollToTop />
     </div>
   )

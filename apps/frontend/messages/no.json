@@ -82,11 +82,11 @@
   },
   "Frontpage": {
     "heading": "Karakterstatistikk for NTNU-emner",
-    "activeSemesterCoursesTitle": {
+    "semesterCoursesTitle": {
       "SPRING": "Emner som går til våren",
       "AUTUMN": "Emner som går til høsten"
     },
-    "largestCoursesTitle": "Mest populære emner",
+    "popularCoursesTitle": "Mest populære emner",
     "searchPlaceholder": "Søk etter navn eller emnekode...",
     "subheading": "Karakterstatistikk for NTNU-emner",
     "seeMoreLabel": {
@@ -139,6 +139,7 @@
   "CourseListToolbar": {
     "searchPlaceholder": "Søk etter emner...",
     "sortOptions": {
+      "currentFirst": "Pågående først",
       "mostCandidates": "Flest studenter",
       "highestGrade": "Høyest snitt",
       "highestPassRate": "Høyeste ståprosent",
@@ -148,7 +149,17 @@
     }
   },
   "CourseListPage": {
-    "heading": "Emneoversikt"
+    "scopeAriaLabel": "Visning",
+    "title": {
+      "ALL": "Emneoversikt",
+      "MINE": "Dine emner",
+      "RECOMMENDED": "Anbefalt for deg"
+    },
+    "scope": {
+      "ALL": "Alle",
+      "MINE": "Dine emner",
+      "RECOMMENDED": "Anbefalt"
+    }
   },
   "CoursePage": {
     "common": {

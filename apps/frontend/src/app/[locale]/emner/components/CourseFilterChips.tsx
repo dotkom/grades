@@ -1,21 +1,26 @@
 "use client"
 
-import type { CourseFilterQuery } from "@grades/backend/course"
+import {
+  isDefaultCourseListSort,
+  resolvePublicCourseFilter,
+  type PublicCourseFilterQuery,
+} from "@grades/backend/course"
 import { Button, cn, Separator } from "@heroui/react"
 import { IconX } from "@tabler/icons-react"
 import { useTranslations } from "next-intl"
 import { useFormContext, useWatch } from "react-hook-form"
 import {
-  DEFAULT_COURSE_FILTER_SORT,
   EMPTY_COURSE_FILTER_QUERY,
   findCourseFilterSortOption,
-  parseCourseFilterSortValue,
   toCourseFilterSortValue,
 } from "../course-filter-parsers"
 
-type ChipFilterKey = Exclude<keyof CourseFilterQuery, "orderBy">
+type ChipFilterKey = Exclude<
+  keyof PublicCourseFilterQuery,
+  "orderBy" | "view" | "byIsStillTaught" | "byFacultyId" | "byDepartmentId"
+>
 type Chip = { key: string; label: string; onClear: () => void }
-type Filters = Partial<CourseFilterQuery>
+type Filters = Partial<PublicCourseFilterQuery>
 
 function removeChips<T extends string>(
   values: T[] | undefined,
@@ -34,7 +39,7 @@ function removeChips<T extends string>(
 
 export const CourseFilterChips = () => {
   const t = useTranslations()
-  const { control, setValue, reset, getValues } = useFormContext<CourseFilterQuery>()
+  const { control, setValue, reset, getValues } = useFormContext<PublicCourseFilterQuery>()
   const filters = useWatch({ control })
 
   const chipSources = {
@@ -74,22 +79,18 @@ export const CourseFilterChips = () => {
           ]
         : [],
     sortBy: (p) => {
-      const value = toCourseFilterSortValue(p.sortBy, p.orderBy)
-      if (value === DEFAULT_COURSE_FILTER_SORT) {
+      if (isDefaultCourseListSort(p)) {
         return []
       }
 
+      const value = toCourseFilterSortValue(p.sortBy, p.orderBy)
       const option = findCourseFilterSortOption(value)
-      const defaults = parseCourseFilterSortValue(DEFAULT_COURSE_FILTER_SORT)
-      if (defaults == null) {
-        return []
-      }
 
       return [
         {
           key: "sortBy",
           label: t(`CourseListToolbar.sortOptions.${option.labelKey}`),
-          onClear: () => reset({ ...getValues(), ...defaults }),
+          onClear: () => reset(resolvePublicCourseFilter({ ...getValues(), sortBy: undefined, orderBy: undefined })),
         },
       ]
     },
@@ -109,7 +110,11 @@ export const CourseFilterChips = () => {
 
       <Separator orientation="vertical" className="mx-1 h-4 self-center bg-separator" aria-hidden />
 
-      <FilterChip onPress={() => reset(EMPTY_COURSE_FILTER_QUERY)} label={t("CourseFilters.clearAll")} isClearAll />
+      <FilterChip
+        onPress={() => reset(resolvePublicCourseFilter({ ...EMPTY_COURSE_FILTER_QUERY, view: getValues().view }))}
+        label={t("CourseFilters.clearAll")}
+        isClearAll
+      />
     </div>
   )
 }
