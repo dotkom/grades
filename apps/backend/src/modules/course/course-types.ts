@@ -1,8 +1,12 @@
 import { buildAnyOfFilter, buildSearchFilter, createSortOrder } from "@grades/utils"
 import z from "zod"
+import { UserCourseEnrollmentStatusSchema } from "../user/user-enrollment-status-types"
 
 export const SemesterSchema = z.enum(["SPRING", "SUMMER", "AUTUMN"])
 export type Semester = z.infer<typeof SemesterSchema>
+
+export const OrdinarySemesterSchema = SemesterSchema.exclude(["SUMMER"])
+export type OrdinarySemester = z.infer<typeof OrdinarySemesterSchema>
 
 export const StudyLevelSchema = z.enum([
   "FOUNDATION",
@@ -158,12 +162,13 @@ export const CourseAliasSchema = z.object({
 export type CourseAlias = z.infer<typeof CourseAliasSchema>
 
 export type CourseFilterSort = z.infer<typeof CourseFilterSortSchema>
-export const CourseFilterSortSchema = z.enum(["AVERAGE_GRADE", "PASS_RATE", "CANDIDATE_COUNT"])
+export const CourseFilterSortSchema = z.enum(["AVERAGE_GRADE", "PASS_RATE", "CANDIDATE_COUNT", "ENROLLMENT_END"])
 export const CourseFilterSort = CourseFilterSortSchema.enum
 
 export const MinLetterGradeFilterSchema = z.enum(["A", "B", "C", "D", "E"])
 export type MinLetterGradeFilter = z.infer<typeof MinLetterGradeFilterSchema>
 
+// Internal filter schema. Should never be used in public-facing APIs.
 export type CourseFilterQuery = z.infer<typeof CourseFilterQuerySchema>
 export const CourseFilterQuerySchema = z
   .object({
@@ -174,8 +179,63 @@ export const CourseFilterQuerySchema = z
     byTeachingLanguage: buildAnyOfFilter(TeachingLanguageSchema),
     byCampus: buildAnyOfFilter(CourseCampusSchema),
     byMinGrade: MinLetterGradeFilterSchema.nullish(),
+    byIsStillTaught: z.boolean().nullish(),
+    byUserEnrollment: z
+      .object({
+        userId: z.string(),
+        relation: z.enum(["ANY", "NONE"]).or(UserCourseEnrollmentStatusSchema),
+      })
+      .nullish(),
+    byFacultyId: buildAnyOfFilter(FacultySchema.shape.id),
+    byDepartmentId: buildAnyOfFilter(DepartmentSchema.shape.id),
+    byExcludedCourseId: buildAnyOfFilter(CourseSchema.shape.id),
   })
   .partial()
+
+export const PublicUserEnrollmentRelationSchema = z.enum(["ANY", "NONE", ...UserCourseEnrollmentStatusSchema.options])
+
+export const CourseListViewSchema = z.enum(["ALL", "MINE", "RECOMMENDED"])
+export const CourseListView = CourseListViewSchema.enum
+export type CourseListView = z.infer<typeof CourseListViewSchema>
+
+export const PublicCourseFilterQuerySchema = CourseFilterQuerySchema.omit({
+  byUserEnrollment: true,
+  byExcludedCourseId: true,
+}).extend({
+  view: CourseListViewSchema.optional(),
+})
+export type PublicCourseFilterQuery = z.infer<typeof PublicCourseFilterQuerySchema>
+
+const DEFAULT_COURSE_LIST_SORT = {
+  [CourseListView.ALL]: { sortBy: [CourseFilterSort.CANDIDATE_COUNT], orderBy: "desc" },
+  [CourseListView.MINE]: { sortBy: [CourseFilterSort.ENROLLMENT_END], orderBy: "desc" },
+  [CourseListView.RECOMMENDED]: { sortBy: [CourseFilterSort.CANDIDATE_COUNT], orderBy: "desc" },
+} satisfies Record<CourseListView, { sortBy: CourseFilterSort[]; orderBy: "asc" | "desc" }>
+
+export function resolvePublicCourseFilter(filter: PublicCourseFilterQuery = {}): PublicCourseFilterQuery {
+  const view = filter.view ?? CourseListView.ALL
+  const firstSort = filter.sortBy?.[0]
+  if (firstSort !== undefined && (firstSort !== CourseFilterSort.ENROLLMENT_END || view === CourseListView.MINE)) {
+    return { ...filter, view, orderBy: filter.orderBy ?? "desc" }
+  }
+
+  return { ...filter, view, ...DEFAULT_COURSE_LIST_SORT[view] }
+}
+
+export function isDefaultCourseListSort(filter: PublicCourseFilterQuery): boolean {
+  const resolved = resolvePublicCourseFilter(filter)
+  const defaults = DEFAULT_COURSE_LIST_SORT[resolved.view ?? CourseListView.ALL]
+
+  return resolved.sortBy?.[0] === defaults.sortBy[0] && resolved.orderBy === defaults.orderBy
+}
+
+export function applyCourseListView(filter: PublicCourseFilterQuery, view: CourseListView): PublicCourseFilterQuery {
+  if (isDefaultCourseListSort(filter)) {
+    return resolvePublicCourseFilter({ ...filter, view, sortBy: undefined, orderBy: undefined })
+  }
+
+  return resolvePublicCourseFilter({ ...filter, view })
+}
 
 export const CourseIdCodeSchema = CourseSchema.pick({
   id: true,

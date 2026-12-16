@@ -2,11 +2,20 @@
 -- @param {Int} $2:limit
 -- @param {String} $3:search?
 -- @param {String} $4:searchContains?
+-- @param $5:bySemester
+-- @param $6:byTeachingLanguage
+-- @param $7:byCampus
 -- @param {Float} $8:minAverageGrade?
 -- @param {String} $9:sortOrder
 -- @param {String} $10:firstSortBy?
 -- @param {String} $11:secondSortBy?
 -- @param {String} $12:thirdSortBy?
+-- @param {Boolean} $13:byIsStillTaught?
+-- @param {String} $14:enrollmentUserId?
+-- @param {String} $15:enrollmentRelation?
+-- @param $16:byFacultyId?
+-- @param $17:byDepartmentId?
+-- @param $18:byExcludedCourseId?
 
 -- DOCS: https://www.prisma.io/docs/orm/prisma-client/using-raw-sql/typedsql
 
@@ -72,6 +81,45 @@ filtered AS (
       OR course."average_grade_last_three_years" >= $8
     )
     AND course."candidate_count" > 0
+    AND (
+      $13::boolean IS NULL
+      OR (course."last_year_taught" IS NULL) = $13::boolean
+    )
+    AND (
+      $14::text IS NULL
+      OR (
+        $15 = 'NONE' AND NOT EXISTS (
+          SELECT 1 FROM "user_course" uc
+          WHERE uc."course_id" = course."id" AND uc."user_id" = $14
+        )
+        OR $15 = 'ANY' AND EXISTS (
+          SELECT 1 FROM "user_course" uc
+          WHERE uc."course_id" = course."id" AND uc."user_id" = $14
+        )
+        OR $15 IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED') AND EXISTS (
+          SELECT 1 FROM "user_course" uc
+          WHERE uc."course_id" = course."id"
+            AND uc."user_id" = $14
+            AND CASE
+              WHEN uc."start_date" IS NOT NULL AND uc."start_date" > now() THEN 'NOT_STARTED'
+              WHEN uc."end_date" IS NULL OR uc."end_date" > now() THEN 'IN_PROGRESS'
+              ELSE 'COMPLETED'
+            END = $15
+        ) 
+      )
+    )
+    AND (
+      cardinality($16::text[]) = 0
+      OR course."faculty_id" = ANY($16::text[])
+    )
+    AND (
+      cardinality($17::text[]) = 0
+      OR course."department_id" = ANY($17::text[])
+    )
+    AND (
+      cardinality($18::text[]) = 0
+      OR NOT (course."id" = ANY($18::text[]))
+    )
   UNION ALL
   SELECT
     course."id",
@@ -116,6 +164,45 @@ filtered AS (
       OR course."average_grade_last_three_years" >= $8
     )
     AND course."candidate_count" > 0
+    AND (
+      $13::boolean IS NULL
+      OR (course."last_year_taught" IS NULL) = $13::boolean
+    )
+    AND (
+      $14::text IS NULL
+      OR (
+        $15 = 'NONE' AND NOT EXISTS (
+          SELECT 1 FROM "user_course" uc
+          WHERE uc."course_id" = course."id" AND uc."user_id" = $14
+        )
+        OR $15 = 'ANY' AND EXISTS (
+          SELECT 1 FROM "user_course" uc
+          WHERE uc."course_id" = course."id" AND uc."user_id" = $14
+        )
+        OR $15 IN ('NOT_STARTED', 'IN_PROGRESS', 'COMPLETED') AND EXISTS (
+          SELECT 1 FROM "user_course" uc
+          WHERE uc."course_id" = course."id"
+            AND uc."user_id" = $14
+            AND CASE
+              WHEN uc."start_date" IS NOT NULL AND uc."start_date" > now() THEN 'NOT_STARTED'
+              WHEN uc."end_date" IS NULL OR uc."end_date" > now() THEN 'IN_PROGRESS'
+              ELSE 'COMPLETED'
+            END = $15
+        )
+      )
+    )
+    AND (
+      cardinality($16::text[]) = 0
+      OR course."faculty_id" = ANY($16::text[])
+    )
+    AND (
+      cardinality($17::text[]) = 0
+      OR course."department_id" = ANY($17::text[])
+    )
+    AND (
+      cardinality($18::text[]) = 0
+      OR NOT (course."id" = ANY($18::text[]))
+    )
 ),
 page AS (
   SELECT
@@ -134,6 +221,15 @@ page AS (
     filtered."teaching_languages",
     filtered."campuses"
   FROM filtered
+  LEFT JOIN "user_course" enrollment
+    ON $14::text IS NOT NULL
+    AND (
+      $10 = 'ENROLLMENT_END'
+      OR $11 = 'ENROLLMENT_END'
+      OR $12 = 'ENROLLMENT_END'
+    )
+    AND enrollment."course_id" = filtered."id"
+    AND enrollment."user_id" = $14
   ORDER BY
     (filtered."last_year_taught" IS NULL) DESC,
     CASE
@@ -146,6 +242,13 @@ page AS (
         $3
       )
     END DESC,
+
+    CASE WHEN $9 = 'desc' AND $10 = 'ENROLLMENT_END' THEN enrollment."end_date" END DESC NULLS FIRST,
+    CASE WHEN $9 = 'asc' AND $10 = 'ENROLLMENT_END' THEN enrollment."end_date" END ASC NULLS LAST,
+    CASE WHEN $9 = 'desc' AND $11 = 'ENROLLMENT_END' THEN enrollment."end_date" END DESC NULLS FIRST,
+    CASE WHEN $9 = 'asc' AND $11 = 'ENROLLMENT_END' THEN enrollment."end_date" END ASC NULLS LAST,
+    CASE WHEN $9 = 'desc' AND $12 = 'ENROLLMENT_END' THEN enrollment."end_date" END DESC NULLS FIRST,
+    CASE WHEN $9 = 'asc' AND $12 = 'ENROLLMENT_END' THEN enrollment."end_date" END ASC NULLS LAST,
 
     CASE WHEN $9 = 'asc' THEN
       CASE $10

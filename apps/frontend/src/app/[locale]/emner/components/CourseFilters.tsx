@@ -8,7 +8,7 @@ export function CourseFilters() {
   const t = useTranslations("CourseFilters")
 
   return (
-    <div className="hidden md:block md:w-64 md:shrink-0">
+    <div className="w-full">
       <section
         aria-label={t("ariaLabel")}
         className="h-fit w-full rounded-lg border border-border bg-overlay p-6 shadow-b-sm"

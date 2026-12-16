@@ -28,7 +28,7 @@ export default async function App() {
     { label: t(`Enums.Campus.ALESUND`), key: "byCampus", value: "ALESUND" },
   ] satisfies ReadonlyArray<FilterChip>
 
-  const { activeSemesterCourses, largestCourses, activeSemester } = await server.course.findFeaturedCourses.query()
+  const featured = await server.course.findFeaturedCourses.query({ limit: 6 })
 
   return (
     <div className="flex flex-col gap-10 sm:gap-12">
@@ -53,14 +53,14 @@ export default async function App() {
 
       <div className="flex flex-col gap-8 sm:gap-10">
         <CourseSection
-          courses={activeSemesterCourses}
-          title={t(`Frontpage.activeSemesterCoursesTitle.${activeSemester}`)}
-          seeMoreHref={`/emner${serialize({ bySemester: [activeSemester] })}`}
-          seeMoreLabel={t(`Frontpage.seeMoreLabel.${activeSemester}`)}
+          courses={featured.semesterCourses}
+          title={t(`Frontpage.semesterCoursesTitle.${featured.semester}`)}
+          seeMoreHref={`/emner${serialize({ bySemester: [featured.semester] })}`}
+          seeMoreLabel={t(`Frontpage.seeMoreLabel.${featured.semester}`)}
         />
         <CourseSection
-          courses={largestCourses}
-          title={t("Frontpage.largestCoursesTitle")}
+          courses={featured.popularCourses}
+          title={t("Frontpage.popularCoursesTitle")}
           seeMoreHref={`/emner${serialize({ sortBy: ["CANDIDATE_COUNT"] })}`}
           seeMoreLabel={t("Frontpage.seeMoreLabel.popular")}
         />

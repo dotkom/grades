@@ -1,21 +1,26 @@
-import { getCurrentUTC } from "@grades/utils"
 import type { inferProcedureOutput } from "@trpc/server"
+import { withAuthentication } from "../../middlewares"
 import z from "zod"
 import { procedure, t } from "../../trpc"
-import { CourseFilterQuerySchema, type Semester } from "./course-types"
+import { PublicCourseFilterQuerySchema } from "./course-types"
 
 export type FindCoursesOutput = inferProcedureOutput<typeof findCoursesProcedure>
 const findCoursesProcedure = procedure
   .input(
     z.object({
-      filter: CourseFilterQuerySchema.optional(),
+      filter: PublicCourseFilterQuerySchema.optional(),
       // Tanstack InfiniteQuery expects offset to be called cursor
       cursor: z.int().min(0).default(0),
       limit: z.int().min(1).max(100).default(20),
     })
   )
   .query(async ({ input, ctx }) => {
-    const items = await ctx.courseService.findMany(ctx.prisma, input.filter ?? {}, input.cursor, input.limit)
+    const filter = await ctx.courseService.resolveFindManyQuery(
+      ctx.prisma,
+      input.filter,
+      ctx.principal?.subject ?? null
+    )
+    const items = await ctx.courseService.findMany(ctx.prisma, filter, input.cursor, input.limit)
 
     const nextCursor = items.length === input.limit ? input.cursor + input.limit : undefined
 
@@ -44,47 +49,26 @@ const findManySitemapEntriesProcedure = procedure.query(async ({ ctx }) => {
   return await ctx.courseService.findManySitemapEntries(ctx.prisma)
 })
 
-const findFeaturedCoursesProcedure = procedure.query(async ({ ctx }) => {
-  const currentMonth = getCurrentUTC().getMonth()
-  const maxCoursesPerSection = 5
+const findFeaturedCoursesProcedure = procedure
+  .input(
+    z.object({
+      limit: z.int().min(1).max(100).default(6),
+    })
+  )
+  .query(async ({ input, ctx }) => {
+    return ctx.courseService.findFeaturedCourses(ctx.prisma, input.limit)
+  })
 
-  // May-November is autumn, December-April is spring
-  const activeSemester: Semester = currentMonth >= 4 && currentMonth <= 10 ? "AUTUMN" : "SPRING"
-
-  const coursesToFetch = maxCoursesPerSection * 2
-
-  const [activeSemesterCourses, largestCourses] = await Promise.all([
-    ctx.courseService.findMany(
-      ctx.prisma,
-      {
-        bySemester: [activeSemester],
-        sortBy: ["CANDIDATE_COUNT"],
-      },
-      0,
-      coursesToFetch
-    ),
-    ctx.courseService.findMany(
-      ctx.prisma,
-      {
-        sortBy: ["CANDIDATE_COUNT"],
-      },
-      0,
-      coursesToFetch
-    ),
-  ])
-
-  // Dedupe courses so the sections don't show the same course twice
-  const resolvedLargestCourses = largestCourses.slice(0, maxCoursesPerSection)
-  const resolvedActiveSemesterCourses = activeSemesterCourses
-    .filter((course) => !resolvedLargestCourses.some((c) => c.id === course.id))
-    .slice(0, maxCoursesPerSection)
-
-  return {
-    activeSemesterCourses: resolvedActiveSemesterCourses,
-    largestCourses: resolvedLargestCourses,
-    activeSemester,
-  }
-})
+const findRecommendedCoursesProcedure = procedure
+  .input(
+    z.object({
+      limit: z.int().min(1).max(100).default(4),
+    })
+  )
+  .use(withAuthentication())
+  .query(async ({ input, ctx }) => {
+    return ctx.courseService.findRecommendedCourses(ctx.prisma, ctx.principal.subject, input.limit)
+  })
 
 export const courseRouter = t.router({
   findCourses: findCoursesProcedure,
@@ -93,4 +77,5 @@ export const courseRouter = t.router({
   findDepartments: findDepartmentsProcedure,
   findManySitemapEntries: findManySitemapEntriesProcedure,
   findFeaturedCourses: findFeaturedCoursesProcedure,
+  findRecommendedCourses: findRecommendedCoursesProcedure,
 })

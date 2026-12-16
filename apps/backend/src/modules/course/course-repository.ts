@@ -6,6 +6,8 @@ import {
   type CourseCreditReductionWrite,
   type CourseFilterQuery,
   type CourseId,
+  type CourseIdCode,
+  CourseIdCodeSchema,
   type CourseListItem,
   CourseListItemSchema,
   CourseSchema,
@@ -19,8 +21,6 @@ import {
   type Faculty,
   FacultySchema,
   mapLetterGradeFilterToMinAverageGrade,
-  type CourseIdCode,
-  CourseIdCodeSchema,
 } from "./course-types"
 
 export interface CourseRepository {
@@ -50,6 +50,12 @@ export function getCourseRepository(): CourseRepository {
       const byCampus = query.byCampus ?? []
       const byMinGrade = query.byMinGrade
       const minAverageGrade = byMinGrade != null ? mapLetterGradeFilterToMinAverageGrade(byMinGrade) : null
+      const byIsStillTaught = query.byIsStillTaught ?? null
+      const byEnrollmentUserId = query.byUserEnrollment?.userId ?? null
+      const byEnrollmentRelation = query.byUserEnrollment?.relation ?? null
+      const byFacultyId = query.byFacultyId ?? []
+      const byDepartmentId = query.byDepartmentId ?? []
+      const byExcludedCourseId = query.byExcludedCourseId ?? []
 
       const rows = await handle.$queryRawTyped(
         sql.findManyCourses(
@@ -64,7 +70,13 @@ export function getCourseRepository(): CourseRepository {
           sortOrder,
           sortBy[0] ?? null,
           sortBy[1] ?? null,
-          sortBy[2] ?? null
+          sortBy[2] ?? null,
+          byIsStillTaught,
+          byEnrollmentUserId,
+          byEnrollmentRelation,
+          byFacultyId,
+          byDepartmentId,
+          byExcludedCourseId
         )
       )
 

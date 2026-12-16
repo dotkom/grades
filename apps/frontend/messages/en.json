@@ -82,11 +82,11 @@
   },
   "Frontpage": {
     "heading": "Grade statistics for NTNU courses",
-    "activeSemesterCoursesTitle": {
+    "semesterCoursesTitle": {
       "SPRING": "Courses taught in spring",
       "AUTUMN": "Courses taught in autumn"
     },
-    "largestCoursesTitle": "Most popular courses",
+    "popularCoursesTitle": "Most popular courses",
     "searchPlaceholder": "Search by name or course code...",
     "subheading": "Grade statistics for NTNU courses",
     "seeMoreLabel": {
@@ -139,6 +139,7 @@
   "CourseListToolbar": {
     "searchPlaceholder": "Search for courses...",
     "sortOptions": {
+      "currentFirst": "Current first",
       "mostCandidates": "Most students",
       "highestGrade": "Highest average",
       "highestPassRate": "Highest pass rate",
@@ -148,7 +149,17 @@
     }
   },
   "CourseListPage": {
-    "heading": "Browse courses"
+    "scopeAriaLabel": "View",
+    "title": {
+      "ALL": "All courses",
+      "MINE": "Your courses",
+      "RECOMMENDED": "Recommended for you"
+    },
+    "scope": {
+      "ALL": "All",
+      "MINE": "Your courses",
+      "RECOMMENDED": "Recommended"
+    }
   },
   "CoursePage": {
     "common": {

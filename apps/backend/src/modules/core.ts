@@ -20,11 +20,11 @@ export function createThirdPartyClients(configuration: Configuration) {
 export async function createServiceLayer(clients: ReturnType<typeof createThirdPartyClients>) {
   const courseRepository = getCourseRepository()
   const gradeDistributionRepository = getGradeDistributionRepository()
-  const courseService = getCourseService(courseRepository)
   const gradeDistributionService = getGradeDistributionService(gradeDistributionRepository)
 
   const userRepository = getUserRepository()
   const userService = getUserService(userRepository, clients.feideGroupsRepository, courseRepository)
+  const courseService = getCourseService(courseRepository, userService)
 
   return {
     courseService,

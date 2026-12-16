@@ -1,6 +1,6 @@
 "use client"
 
-import type { CourseFilterQuery } from "@grades/backend/course"
+import { resolvePublicCourseFilter, type PublicCourseFilterQuery } from "@grades/backend/course"
 import { Button, Typography } from "@heroui/react"
 import { IconSearchOff } from "@tabler/icons-react"
 import { useTranslations } from "next-intl"
@@ -8,8 +8,8 @@ import { useFormContext } from "react-hook-form"
 import { EMPTY_COURSE_FILTER_QUERY } from "../course-filter-parsers"
 
 export const CourseListEmptyState = () => {
-  const t = useTranslations()
-  const { reset } = useFormContext<CourseFilterQuery>()
+  const t = useTranslations("CourseList.empty")
+  const { reset, getValues } = useFormContext<PublicCourseFilterQuery>()
 
   return (
     <div className="flex flex-col items-center gap-4 rounded-lg px-6 py-10 text-center" role="status">
@@ -19,15 +19,21 @@ export const CourseListEmptyState = () => {
 
       <div className="flex max-w-xs flex-col gap-1">
         <Typography type="body" className="text-base font-medium text-neutral-800 dark:text-stone-100">
-          {t("CourseList.empty.title")}
+          {t("title")}
         </Typography>
         <Typography type="body-sm" className="text-muted">
-          {t("CourseList.empty.hint")}
+          {t("hint")}
         </Typography>
       </div>
 
-      <Button variant="outline" size="sm" onPress={() => reset(EMPTY_COURSE_FILTER_QUERY)}>
-        {t("CourseList.empty.clearFilters")}
+      <Button
+        variant="outline"
+        size="sm"
+        onPress={() => {
+          reset(resolvePublicCourseFilter({ ...EMPTY_COURSE_FILTER_QUERY, view: getValues().view }))
+        }}
+      >
+        {t("clearFilters")}
       </Button>
     </div>
   )

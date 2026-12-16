@@ -5,7 +5,7 @@ import {
   MinLetterGradeFilterSchema,
   SemesterSchema,
   TeachingLanguageSchema,
-  type CourseFilterQuery,
+  type PublicCourseFilterQuery,
 } from "@grades/backend/course"
 import { Checkbox, cn, Label, ListBox, Select } from "@heroui/react"
 import { IconChevronDown } from "@tabler/icons-react"
@@ -33,7 +33,7 @@ type Props = {
 
 export function CourseFiltersForm({ idPrefix, showSort = false, className }: Props) {
   const t = useTranslations()
-  const { control, setValue } = useFormContext<CourseFilterQuery>()
+  const { control, setValue } = useFormContext<PublicCourseFilterQuery>()
 
   const bySemester = useWatch({ control, name: "bySemester" }) ?? []
   const byTeachingLanguage = useWatch({ control, name: "byTeachingLanguage" }) ?? []
@@ -114,7 +114,7 @@ export function CourseFiltersForm({ idPrefix, showSort = false, className }: Pro
               return
             }
 
-            setValue("byMinGrade", value as NonNullable<CourseFilterQuery["byMinGrade"]>)
+            setValue("byMinGrade", value as NonNullable<PublicCourseFilterQuery["byMinGrade"]>)
           }}
         >
           <Select.Trigger id={fieldId("byMinGrade")} className={COURSE_FILTER_FIELD_TRIGGER_CLASS}>

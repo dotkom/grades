@@ -3,7 +3,7 @@
 import { CourseFilterParsers } from "@/app/[locale]/emner/course-filter-parsers"
 import { useRouter } from "@/i18n/navigation"
 import { useTRPC } from "@/utils/trpc/client"
-import { CourseFilterSort, type CourseFilterQuery } from "@grades/backend/course"
+import { CourseFilterSort, type PublicCourseFilterQuery } from "@grades/backend/course"
 import { cn, ComboBox, Input, ListBox } from "@heroui/react"
 import { IconArrowRight, IconSearch } from "@tabler/icons-react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
@@ -23,7 +23,7 @@ interface Props {
   className?: string
   size?: SearchFieldSize
   placeholder?: string
-  defaultValues: CourseFilterQuery
+  defaultValues: PublicCourseFilterQuery
 }
 
 export const CourseAutocomplete = ({ className, size = SearchFieldSize.sm, placeholder, defaultValues }: Props) => {
