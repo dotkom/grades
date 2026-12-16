@@ -3,15 +3,13 @@
 import { CourseFilterParsers } from "@/app/[locale]/emner/course-filter-parsers"
 import { useRouter } from "@/i18n/navigation"
 import { useTRPC } from "@/utils/trpc/client"
-import { Typography } from "@heroui/react"
+import type { CourseRouter } from "@grades/backend"
+import type { CourseFilterQuery } from "@grades/backend/course"
 import { useInfiniteQuery } from "@tanstack/react-query"
-import { useTranslations } from "next-intl"
 import { createSerializer } from "nuqs"
 import { useEffect, useMemo, useRef } from "react"
 import { FormProvider, useForm, useWatch } from "react-hook-form"
 import { useDebounce, useDebouncedCallback } from "use-debounce"
-import type { CourseRouter } from "@grades/backend"
-import type { CourseFilterQuery } from "@grades/backend/course"
 import { CourseFilterChips } from "./CourseFilterChips"
 import { CourseFilters } from "./CourseFilters"
 import { CourseList } from "./CourseList"
@@ -31,7 +29,6 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
   const form = useForm<CourseFilterQuery>({ defaultValues })
   const lastUrlRef = useRef(`/emner${serialize(defaultValues)}`)
   const skipUrlPushRef = useRef(false)
-  const t = useTranslations("CourseListToolbar")
   const trpc = useTRPC()
 
   const values = useWatch({ control: form.control })
@@ -93,9 +90,6 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
   )
 
   const courses = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data])
-
-  const totalCount = data?.pages[0].totalCount ?? 0
-
   const isInitialPageEmpty = initialPage.items.length === 0
 
   return (
@@ -104,17 +98,7 @@ export function CourseListControls({ defaultValues, initialPage }: Props) {
         <CourseFilters />
         <div className="flex w-full flex-col gap-2 md:max-w-xl">
           <CourseListToolbar />
-          <div className="flex min-h-7 flex-row gap-4 items-end">
-            <div className="min-w-0 flex-1">
-              <CourseFilterChips />
-            </div>
-
-            {totalCount > 0 && (
-              <Typography type="body-sm" className="mb-1 shrink-0 text-muted">
-                {t("totalCount", { totalCount })}
-              </Typography>
-            )}
-          </div>
+          <CourseFilterChips />
           <CourseList
             courses={courses}
             fetchNextPage={fetchNextPage}

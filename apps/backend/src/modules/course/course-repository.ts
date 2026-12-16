@@ -24,12 +24,7 @@ import {
 } from "./course-types"
 
 export interface CourseRepository {
-  findMany(
-    handle: DBHandle,
-    query: CourseFilterQuery,
-    offset: number,
-    limit: number
-  ): Promise<{ courses: CourseListItem[]; totalCount: number }>
+  findMany(handle: DBHandle, query: CourseFilterQuery, offset: number, limit: number): Promise<CourseListItem[]>
   findAll(handle: DBHandle): Promise<Course[]>
   find(handle: DBHandle, code: string): Promise<CourseDetail | null>
   findIdsByCodes(handle: DBHandle, codes: string[]): Promise<CourseIdCode[]>
@@ -73,10 +68,7 @@ export function getCourseRepository(): CourseRepository {
         )
       )
 
-      const totalCount = rows[0]?.totalCount ?? 0
-      const courses = parseOrReport(CourseListItemSchema.array(), rows)
-
-      return { courses, totalCount }
+      return parseOrReport(CourseListItemSchema.array(), rows)
     },
 
     async findAll(handle) {

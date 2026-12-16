@@ -1,8 +1,8 @@
 import { getCurrentUTC } from "@grades/utils"
+import type { inferProcedureOutput } from "@trpc/server"
 import z from "zod"
 import { procedure, t } from "../../trpc"
 import { CourseFilterQuerySchema, type Semester } from "./course-types"
-import type { inferProcedureOutput } from "@trpc/server"
 
 export type FindCoursesOutput = inferProcedureOutput<typeof findCoursesProcedure>
 const findCoursesProcedure = procedure
@@ -15,19 +15,13 @@ const findCoursesProcedure = procedure
     })
   )
   .query(async ({ input, ctx }) => {
-    const { courses: items, totalCount } = await ctx.courseService.findMany(
-      ctx.prisma,
-      input.filter ?? {},
-      input.cursor,
-      input.limit
-    )
+    const items = await ctx.courseService.findMany(ctx.prisma, input.filter ?? {}, input.cursor, input.limit)
 
     const nextCursor = items.length === input.limit ? input.cursor + input.limit : undefined
 
     return {
       items,
       nextCursor,
-      totalCount,
     }
   })
 
@@ -80,8 +74,8 @@ const findFeaturedCoursesProcedure = procedure.query(async ({ ctx }) => {
   ])
 
   // Dedupe courses so the sections don't show the same course twice
-  const resolvedLargestCourses = largestCourses.courses.slice(0, maxCoursesPerSection)
-  const resolvedActiveSemesterCourses = activeSemesterCourses.courses
+  const resolvedLargestCourses = largestCourses.slice(0, maxCoursesPerSection)
+  const resolvedActiveSemesterCourses = activeSemesterCourses
     .filter((course) => !resolvedLargestCourses.some((c) => c.id === course.id))
     .slice(0, maxCoursesPerSection)
 

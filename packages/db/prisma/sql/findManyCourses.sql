@@ -132,8 +132,7 @@ page AS (
     filtered."pass_rate_last_three_years",
     filtered."taught_semesters",
     filtered."teaching_languages",
-    filtered."campuses",
-    COUNT(*) OVER()::int AS total_count
+    filtered."campuses"
   FROM filtered
   ORDER BY
     (filtered."last_year_taught" IS NULL) DESC,
@@ -211,6 +210,5 @@ SELECT
   page."pass_rate_last_three_years" AS "passRateLastThreeYears",
   to_jsonb(page."taught_semesters") AS "taughtSemesters",
   to_jsonb(page."teaching_languages") AS "teachingLanguages",
-  to_jsonb(page."campuses") AS "campuses",
-  page.total_count AS "totalCount"
+  to_jsonb(page."campuses") AS "campuses"
 FROM page;
