@@ -89,13 +89,13 @@
     },
     "popularCoursesTitle": "Most popular courses",
     "searchPlaceholder": "Search for a course or course code...",
-    "yourCourses": "Your courses",
+    "myCourses": "My courses",
     "recommendedTitle": "Recommended for you",
     "recommendedSubtitle": "Popular courses in {department}",
     "recommendedSubtitleGeneric": "Popular courses among students at NTNU",
     "viewAll": "View all",
     "viewAllAriaLabel": {
-      "yourCourses": "View all your courses",
+      "myCourses": "View all my courses",
       "recommended": "View all recommended courses",
       "SPRING": "View all courses offered this spring",
       "AUTUMN": "View all courses offered this autumn",
@@ -159,12 +159,12 @@
     "scopeAriaLabel": "View",
     "title": {
       "ALL": "All courses",
-      "MINE": "Your courses",
+      "MINE": "My courses",
       "RECOMMENDED": "Recommended for you"
     },
     "scope": {
       "ALL": "All",
-      "MINE": "Your courses",
+      "MINE": "My courses",
       "RECOMMENDED": "Recommended"
     }
   },

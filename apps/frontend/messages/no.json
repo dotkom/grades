@@ -89,13 +89,13 @@
     },
     "popularCoursesTitle": "Mest populære emner",
     "searchPlaceholder": "Søk etter emne eller emnekode...",
-    "yourCourses": "Dine emner",
+    "myCourses": "Mine emner",
     "recommendedTitle": "Anbefalt for deg",
     "recommendedSubtitle": "Populære emner på {department}",
     "recommendedSubtitleGeneric": "Populære emner blant studenter ved NTNU",
     "viewAll": "Se alle",
     "viewAllAriaLabel": {
-      "yourCourses": "Se alle emnene dine",
+      "myCourses": "Se alle mine emner",
       "recommended": "Se alle anbefalte emner",
       "SPRING": "Se alle emner som går til våren",
       "AUTUMN": "Se alle emner som går til høsten",
@@ -159,12 +159,12 @@
     "scopeAriaLabel": "Visning",
     "title": {
       "ALL": "Emneoversikt",
-      "MINE": "Dine emner",
+      "MINE": "Mine emner",
       "RECOMMENDED": "Anbefalt for deg"
     },
     "scope": {
       "ALL": "Alle",
-      "MINE": "Dine emner",
+      "MINE": "Mine emner",
       "RECOMMENDED": "Anbefalt"
     }
   },

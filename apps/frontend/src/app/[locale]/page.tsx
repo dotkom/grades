@@ -35,9 +35,9 @@ export default async function App() {
       <>
         <CourseSection
           courses={userCourses.items}
-          title={t("Frontpage.yourCourses")}
+          title={t("Frontpage.myCourses")}
           seeMoreHref={`/emner${serializeCourseFilterQuery({ view: CourseListView.MINE })}`}
-          seeMoreAriaLabel={t("Frontpage.viewAllAriaLabel.yourCourses")}
+          seeMoreAriaLabel={t("Frontpage.viewAllAriaLabel.myCourses")}
         />
         {userCourses.items.length > 0 && <SectionDivider />}
         <CourseSection
