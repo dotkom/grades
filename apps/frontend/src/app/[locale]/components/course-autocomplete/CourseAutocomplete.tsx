@@ -3,15 +3,15 @@
 import { CourseFilterParsers } from "@/app/[locale]/emner/course-filter-parsers"
 import { useRouter } from "@/i18n/navigation"
 import { useTRPC } from "@/utils/trpc/client"
-import type { CourseFilterQuery } from "@grades/backend/course"
+import { CourseFilterSort, type CourseFilterQuery } from "@grades/backend/course"
 import { cn, ComboBox, Input, ListBox } from "@heroui/react"
 import { IconArrowRight, IconSearch } from "@tabler/icons-react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import { createSerializer } from "nuqs"
-import { useRef, useState, type FormEvent, type KeyboardEvent, type Key } from "react"
+import { useRef, useState, type FormEvent, type Key, type KeyboardEvent } from "react"
 import { useDebounce } from "use-debounce"
-import { searchFieldGroupClassName } from "../SearchInput"
+import { SearchFieldSize, searchFieldSizeClassNames } from "../search-field-size"
 import { CourseAutocompleteSuggestionSkeleton } from "./CourseAutocompleteSuggestionSkeleton"
 import { CourseAutocompleteSuggestions, suggestionItemClassName } from "./CourseAutocompleteSuggestions"
 
@@ -21,12 +21,12 @@ const SEE_ALL_RESULTS_KEY = "__see_all__"
 
 interface Props {
   className?: string
-  inputClassName?: string
+  size?: SearchFieldSize
   placeholder?: string
   defaultValues: CourseFilterQuery
 }
 
-export const CourseAutocomplete = ({ className, inputClassName, placeholder, defaultValues }: Props) => {
+export const CourseAutocomplete = ({ className, size = SearchFieldSize.sm, placeholder, defaultValues }: Props) => {
   const trpc = useTRPC()
   const router = useRouter()
   const t = useTranslations("CourseAutocomplete")
@@ -41,7 +41,7 @@ export const CourseAutocomplete = ({ className, inputClassName, placeholder, def
       {
         filter: {
           bySearch: debouncedSearch,
-          sortBy: ["CANDIDATE_COUNT"],
+          sortBy: [CourseFilterSort.CANDIDATE_COUNT],
           orderBy: "desc",
         },
         limit: 5,
@@ -56,6 +56,7 @@ export const CourseAutocomplete = ({ className, inputClassName, placeholder, def
   const isShowingSkeleton = isLoading || suggestions === undefined
   const resolvedPlaceholder = placeholder ?? t("placeholder")
   const resultsHref = `/emner${serialize({ bySearch: searchValue.trim() })}`
+  const sizeClassNames = searchFieldSizeClassNames[size]
 
   // Selection restores focus to the input; with menuTrigger="focus" that would reopen the menu.
   // ComboBox does not support controlled isOpen — blur closes it instead.
@@ -116,11 +117,7 @@ export const CourseAutocomplete = ({ className, inputClassName, placeholder, def
         defaultFilter={() => true}
       >
         <ComboBox.InputGroup
-          className={cn(
-            searchFieldGroupClassName,
-            "h-8 w-full min-w-0 cursor-text overflow-hidden pe-0",
-            inputClassName
-          )}
+          className={cn(sizeClassNames.group, "w-full min-w-0 cursor-text overflow-hidden pe-0")}
           onClick={(event) => {
             const target = event.target
             if (!(target instanceof Node)) {
@@ -146,7 +143,8 @@ export const CourseAutocomplete = ({ className, inputClassName, placeholder, def
               "h-full min-h-0 min-w-0 flex-1 cursor-text overflow-hidden border-0 bg-transparent pe-3 ps-2 shadow-none",
               "text-ellipsis outline-none",
               "focus:border-0 focus:bg-transparent focus:shadow-none focus:ring-0",
-              "data-[focus]:border-0 data-[focus]:bg-transparent data-[focus]:shadow-none"
+              "data-[focus]:border-0 data-[focus]:bg-transparent data-[focus]:shadow-none",
+              sizeClassNames.input
             )}
           />
           <ComboBox.Trigger className="hidden" />

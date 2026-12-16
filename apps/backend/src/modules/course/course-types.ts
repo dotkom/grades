@@ -159,6 +159,7 @@ export type CourseAlias = z.infer<typeof CourseAliasSchema>
 
 export type CourseFilterSort = z.infer<typeof CourseFilterSortSchema>
 export const CourseFilterSortSchema = z.enum(["AVERAGE_GRADE", "PASS_RATE", "CANDIDATE_COUNT"])
+export const CourseFilterSort = CourseFilterSortSchema.enum
 
 export const MinLetterGradeFilterSchema = z.enum(["A", "B", "C", "D", "E"])
 export type MinLetterGradeFilter = z.infer<typeof MinLetterGradeFilterSchema>

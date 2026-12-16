@@ -31,7 +31,6 @@ export function CourseListToolbar({ className }: Props) {
             placeholder={t("CourseListToolbar.searchPlaceholder")}
             autoComplete="off"
             className="flex-1"
-            inputClassName="text-sm h-9"
           />
         )}
       />
