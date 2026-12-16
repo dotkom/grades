@@ -77,6 +77,26 @@ export type CreditReduction = Prisma.CreditReductionModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model UserCourse
+ * 
+ */
+export type UserCourse = Prisma.UserCourseModel
+/**
+ * Model UserStudyProgramme
+ * 
+ */
+export type UserStudyProgramme = Prisma.UserStudyProgrammeModel
+/**
+ * Model StudyProgramme
+ * 
+ */
+export type StudyProgramme = Prisma.StudyProgrammeModel
+/**
+ * Model StudySpecialization
+ * 
+ */
+export type StudySpecialization = Prisma.StudySpecializationModel
+/**
  * Model Session
  * 
  */

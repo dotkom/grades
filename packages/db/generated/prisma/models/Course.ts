@@ -416,6 +416,7 @@ export type CourseWhereInput = {
   creditReductions?: Prisma.CreditReductionListRelationFilter
   creditReductionsAsOverlap?: Prisma.CreditReductionListRelationFilter
   aliases?: Prisma.CourseAliasListRelationFilter
+  userCourses?: Prisma.UserCourseListRelationFilter
   faculty?: Prisma.XOR<Prisma.FacultyNullableScalarRelationFilter, Prisma.FacultyWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
 }
@@ -453,6 +454,7 @@ export type CourseOrderByWithRelationInput = {
   creditReductions?: Prisma.CreditReductionOrderByRelationAggregateInput
   creditReductionsAsOverlap?: Prisma.CreditReductionOrderByRelationAggregateInput
   aliases?: Prisma.CourseAliasOrderByRelationAggregateInput
+  userCourses?: Prisma.UserCourseOrderByRelationAggregateInput
   faculty?: Prisma.FacultyOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
 }
@@ -493,6 +495,7 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   creditReductions?: Prisma.CreditReductionListRelationFilter
   creditReductionsAsOverlap?: Prisma.CreditReductionListRelationFilter
   aliases?: Prisma.CourseAliasListRelationFilter
+  userCourses?: Prisma.UserCourseListRelationFilter
   faculty?: Prisma.XOR<Prisma.FacultyNullableScalarRelationFilter, Prisma.FacultyWhereInput> | null
   department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
 }, "id" | "code">
@@ -598,6 +601,7 @@ export type CourseCreateInput = {
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
@@ -635,6 +639,7 @@ export type CourseUncheckedCreateInput = {
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUpdateInput = {
@@ -668,6 +673,7 @@ export type CourseUpdateInput = {
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
@@ -705,6 +711,7 @@ export type CourseUncheckedUpdateInput = {
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateManyInput = {
@@ -1163,6 +1170,20 @@ export type CourseUpdateOneRequiredWithoutCreditReductionsAsOverlapNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutCreditReductionsAsOverlapInput, Prisma.CourseUpdateWithoutCreditReductionsAsOverlapInput>, Prisma.CourseUncheckedUpdateWithoutCreditReductionsAsOverlapInput>
 }
 
+export type CourseCreateNestedOneWithoutUserCoursesInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutUserCoursesInput, Prisma.CourseUncheckedCreateWithoutUserCoursesInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutUserCoursesInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneRequiredWithoutUserCoursesNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutUserCoursesInput, Prisma.CourseUncheckedCreateWithoutUserCoursesInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutUserCoursesInput
+  upsert?: Prisma.CourseUpsertWithoutUserCoursesInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutUserCoursesInput, Prisma.CourseUpdateWithoutUserCoursesInput>, Prisma.CourseUncheckedUpdateWithoutUserCoursesInput>
+}
+
 export type CourseCreateWithoutGradeDistributionsInput = {
   id?: string
   code: string
@@ -1193,6 +1214,7 @@ export type CourseCreateWithoutGradeDistributionsInput = {
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
@@ -1229,6 +1251,7 @@ export type CourseUncheckedCreateWithoutGradeDistributionsInput = {
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutGradeDistributionsInput = {
@@ -1277,6 +1300,7 @@ export type CourseUpdateWithoutGradeDistributionsInput = {
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
@@ -1313,6 +1337,7 @@ export type CourseUncheckedUpdateWithoutGradeDistributionsInput = {
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutFacultyInput = {
@@ -1346,6 +1371,7 @@ export type CourseCreateWithoutFacultyInput = {
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
 
@@ -1381,6 +1407,7 @@ export type CourseUncheckedCreateWithoutFacultyInput = {
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutFacultyInput = {
@@ -1474,6 +1501,7 @@ export type CourseCreateWithoutDepartmentInput = {
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
 }
 
@@ -1509,6 +1537,7 @@ export type CourseUncheckedCreateWithoutDepartmentInput = {
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutDepartmentInput = {
@@ -1567,6 +1596,7 @@ export type CourseCreateWithoutAliasesInput = {
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
@@ -1603,6 +1633,7 @@ export type CourseUncheckedCreateWithoutAliasesInput = {
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutAliasesInput = {
@@ -1651,6 +1682,7 @@ export type CourseUpdateWithoutAliasesInput = {
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
@@ -1687,6 +1719,7 @@ export type CourseUncheckedUpdateWithoutAliasesInput = {
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutCreditReductionsInput = {
@@ -1719,6 +1752,7 @@ export type CourseCreateWithoutCreditReductionsInput = {
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
@@ -1755,6 +1789,7 @@ export type CourseUncheckedCreateWithoutCreditReductionsInput = {
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutCreditReductionsInput = {
@@ -1792,6 +1827,7 @@ export type CourseCreateWithoutCreditReductionsAsOverlapInput = {
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
   department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
@@ -1828,6 +1864,7 @@ export type CourseUncheckedCreateWithoutCreditReductionsAsOverlapInput = {
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutCreditReductionsAsOverlapInput = {
@@ -1876,6 +1913,7 @@ export type CourseUpdateWithoutCreditReductionsInput = {
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
@@ -1912,6 +1950,7 @@ export type CourseUncheckedUpdateWithoutCreditReductionsInput = {
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUpsertWithoutCreditReductionsAsOverlapInput = {
@@ -1955,6 +1994,7 @@ export type CourseUpdateWithoutCreditReductionsAsOverlapInput = {
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
@@ -1990,6 +2030,163 @@ export type CourseUncheckedUpdateWithoutCreditReductionsAsOverlapInput = {
   latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
+  aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutUserCoursesInput = {
+  id?: string
+  code: string
+  nameNo: string
+  nameEn?: string | null
+  credits?: number | null
+  studyLevel: $Enums.StudyLevel
+  gradeType: $Enums.GradeType
+  firstYearTaught: number
+  lastYearTaught?: number | null
+  contentNo?: string | null
+  contentEn?: string | null
+  teachingMethodsNo?: string | null
+  teachingMethodsEn?: string | null
+  learningOutcomesNo?: string | null
+  learningOutcomesEn?: string | null
+  examTypeNo?: string | null
+  examTypeEn?: string | null
+  candidateCount: number
+  averageGradeLastThreeYears: number
+  passRateLastThreeYears: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
+  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
+  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
+  latestYearCheckedForNtnuData?: number | null
+  gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
+  aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
+  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
+}
+
+export type CourseUncheckedCreateWithoutUserCoursesInput = {
+  id?: string
+  code: string
+  nameNo: string
+  nameEn?: string | null
+  credits?: number | null
+  studyLevel: $Enums.StudyLevel
+  gradeType: $Enums.GradeType
+  firstYearTaught: number
+  lastYearTaught?: number | null
+  contentNo?: string | null
+  contentEn?: string | null
+  teachingMethodsNo?: string | null
+  teachingMethodsEn?: string | null
+  learningOutcomesNo?: string | null
+  learningOutcomesEn?: string | null
+  examTypeNo?: string | null
+  examTypeEn?: string | null
+  candidateCount: number
+  averageGradeLastThreeYears: number
+  passRateLastThreeYears: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
+  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
+  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
+  facultyId?: string | null
+  departmentId?: string | null
+  latestYearCheckedForNtnuData?: number | null
+  gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
+  aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutUserCoursesInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutUserCoursesInput, Prisma.CourseUncheckedCreateWithoutUserCoursesInput>
+}
+
+export type CourseUpsertWithoutUserCoursesInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutUserCoursesInput, Prisma.CourseUncheckedUpdateWithoutUserCoursesInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutUserCoursesInput, Prisma.CourseUncheckedCreateWithoutUserCoursesInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutUserCoursesInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutUserCoursesInput, Prisma.CourseUncheckedUpdateWithoutUserCoursesInput>
+}
+
+export type CourseUpdateWithoutUserCoursesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
+  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
+  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
+  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
+  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
+  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
+  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
+  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
+  aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
+  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutUserCoursesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
+  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
+  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
+  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
+  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
+  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
+  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
+  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
 }
 
@@ -2054,6 +2251,7 @@ export type CourseUpdateWithoutFacultyInput = {
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
 
@@ -2089,6 +2287,7 @@ export type CourseUncheckedUpdateWithoutFacultyInput = {
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateManyWithoutFacultyInput = {
@@ -2182,6 +2381,7 @@ export type CourseUpdateWithoutDepartmentInput = {
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
 }
 
@@ -2217,6 +2417,7 @@ export type CourseUncheckedUpdateWithoutDepartmentInput = {
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateManyWithoutDepartmentInput = {
@@ -2259,6 +2460,7 @@ export type CourseCountOutputType = {
   creditReductions: number
   creditReductionsAsOverlap: number
   aliases: number
+  userCourses: number
 }
 
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2266,6 +2468,7 @@ export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   creditReductions?: boolean | CourseCountOutputTypeCountCreditReductionsArgs
   creditReductionsAsOverlap?: boolean | CourseCountOutputTypeCountCreditReductionsAsOverlapArgs
   aliases?: boolean | CourseCountOutputTypeCountAliasesArgs
+  userCourses?: boolean | CourseCountOutputTypeCountUserCoursesArgs
 }
 
 /**
@@ -2306,6 +2509,13 @@ export type CourseCountOutputTypeCountAliasesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.CourseAliasWhereInput
 }
 
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountUserCoursesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserCourseWhereInput
+}
+
 
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2340,6 +2550,7 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   creditReductions?: boolean | Prisma.Course$creditReductionsArgs<ExtArgs>
   creditReductionsAsOverlap?: boolean | Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>
   aliases?: boolean | Prisma.Course$aliasesArgs<ExtArgs>
+  userCourses?: boolean | Prisma.Course$userCoursesArgs<ExtArgs>
   faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
   department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
@@ -2448,6 +2659,7 @@ export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   creditReductions?: boolean | Prisma.Course$creditReductionsArgs<ExtArgs>
   creditReductionsAsOverlap?: boolean | Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>
   aliases?: boolean | Prisma.Course$aliasesArgs<ExtArgs>
+  userCourses?: boolean | Prisma.Course$userCoursesArgs<ExtArgs>
   faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
   department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
@@ -2468,6 +2680,7 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     creditReductions: Prisma.$CreditReductionPayload<ExtArgs>[]
     creditReductionsAsOverlap: Prisma.$CreditReductionPayload<ExtArgs>[]
     aliases: Prisma.$CourseAliasPayload<ExtArgs>[]
+    userCourses: Prisma.$UserCoursePayload<ExtArgs>[]
     faculty: Prisma.$FacultyPayload<ExtArgs> | null
     department: Prisma.$DepartmentPayload<ExtArgs> | null
   }
@@ -2901,6 +3114,7 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
   creditReductions<T extends Prisma.Course$creditReductionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$creditReductionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   creditReductionsAsOverlap<T extends Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aliases<T extends Prisma.Course$aliasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$aliasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseAliasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userCourses<T extends Prisma.Course$userCoursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$userCoursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   faculty<T extends Prisma.Course$facultyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$facultyArgs<ExtArgs>>): Prisma.Prisma__FacultyClient<runtime.Types.Result.GetResult<Prisma.$FacultyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.Course$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -3463,6 +3677,30 @@ export type Course$aliasesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.CourseAliasScalarFieldEnum | Prisma.CourseAliasScalarFieldEnum[]
+}
+
+/**
+ * Course.userCourses
+ */
+export type Course$userCoursesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCourse
+   */
+  select?: Prisma.UserCourseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserCourse
+   */
+  omit?: Prisma.UserCourseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserCourseInclude<ExtArgs> | null
+  where?: Prisma.UserCourseWhereInput
+  orderBy?: Prisma.UserCourseOrderByWithRelationInput | Prisma.UserCourseOrderByWithRelationInput[]
+  cursor?: Prisma.UserCourseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserCourseScalarFieldEnum | Prisma.UserCourseScalarFieldEnum[]
 }
 
 /**

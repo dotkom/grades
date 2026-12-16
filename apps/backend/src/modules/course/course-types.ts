@@ -176,6 +176,12 @@ export const CourseFilterQuerySchema = z
   })
   .partial()
 
+export const CourseIdCodeSchema = CourseSchema.pick({
+  id: true,
+  code: true,
+})
+export type CourseIdCode = z.infer<typeof CourseIdCodeSchema>
+
 export type SemesterKey = { year: number; semester: Semester }
 
 export type SerializedSemesterKey = `${number}-${Semester}`
