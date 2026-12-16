@@ -81,18 +81,25 @@
     "lastTaught": "Sist undervist {year}"
   },
   "Frontpage": {
-    "heading": "Karakterstatistikk for NTNU-emner",
+    "heading": "Karakterstatistikk for <accent>NTNU-emner</accent>",
+    "subtitle": "Karakterfordeling, snitt og beståttandel for emner ved NTNU.",
     "semesterCoursesTitle": {
       "SPRING": "Emner som går til våren",
       "AUTUMN": "Emner som går til høsten"
     },
     "popularCoursesTitle": "Mest populære emner",
-    "searchPlaceholder": "Søk etter navn eller emnekode...",
-    "subheading": "Karakterstatistikk for NTNU-emner",
-    "seeMoreLabel": {
-      "popular": "Se alle populære emner",
-      "AUTUMN": "Se alle høstemner",
-      "SPRING": "Se alle våremner"
+    "searchPlaceholder": "Søk etter emne eller emnekode...",
+    "yourCourses": "Dine emner",
+    "recommendedTitle": "Anbefalt for deg",
+    "recommendedSubtitle": "Populære emner på {department}",
+    "recommendedSubtitleGeneric": "Populære emner blant studenter ved NTNU",
+    "viewAll": "Se alle",
+    "viewAllAriaLabel": {
+      "yourCourses": "Se alle emnene dine",
+      "recommended": "Se alle anbefalte emner",
+      "SPRING": "Se alle emner som går til våren",
+      "AUTUMN": "Se alle emner som går til høsten",
+      "popular": "Se alle populære emner"
     }
   },
   "Footer": {

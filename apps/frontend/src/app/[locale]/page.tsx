@@ -1,130 +1,174 @@
 import { Link } from "@/i18n/navigation"
 import { server } from "@/utils/trpc/server"
-import { cn } from "@heroui/react"
+import { CourseListView, pickLocalized, type CourseListItem } from "@grades/backend/course"
+import { cn, Heading, Paragraph, Typography } from "@heroui/react"
 import { IconArrowRight } from "@tabler/icons-react"
-import { getTranslations } from "next-intl/server"
-import { Typography } from "@heroui/react"
-import { createSerializer } from "nuqs/server"
-import type { CourseCampus, CourseListItem, Semester, TeachingLanguage } from "@grades/backend/course"
+import { getLocale, getTranslations } from "next-intl/server"
+import { getAuthSession } from "../lib/get-auth-session"
+import { CourseCard } from "./components/CourseCard/CourseCard"
 import { CourseAutocomplete } from "./components/course-autocomplete/CourseAutocomplete"
-import { CourseRow } from "./components/CourseRow/CourseRow"
-import { CourseFilterParsers } from "./emner/course-filter-parsers"
-
-const serialize = createSerializer(CourseFilterParsers)
-
-type FilterChip =
-  | { label: string; key: "bySemester"; value: Semester }
-  | { label: string; key: "byCampus"; value: CourseCampus }
-  | { label: string; key: "byTeachingLanguage"; value: TeachingLanguage }
+import { serializeCourseFilterQuery } from "./emner/course-filter-parsers"
 
 export default async function App() {
   const t = await getTranslations()
+  const authSession = await getAuthSession()
+  const locale = await getLocale()
+  const isLoggedIn = authSession !== null
 
-  const filterChips = [
-    { label: t(`Enums.Semester.SPRING`), key: "bySemester", value: "SPRING" },
-    { label: t(`Enums.Semester.AUTUMN`), key: "bySemester", value: "AUTUMN" },
-    { label: t(`Enums.Campus.TRONDHEIM`), key: "byCampus", value: "TRONDHEIM" },
-    { label: t(`Enums.Campus.GJOVIK`), key: "byCampus", value: "GJOVIK" },
-    { label: t(`Enums.Campus.ALESUND`), key: "byCampus", value: "ALESUND" },
-  ] satisfies ReadonlyArray<FilterChip>
+  let courseSections = <></>
+  if (isLoggedIn) {
+    const [userCourses, recommended] = await Promise.all([
+      server.course.findCourses.query({ filter: { view: CourseListView.MINE }, limit: 4 }),
+      server.course.findRecommendedCourses.query({ limit: 6 }),
+    ])
 
-  const featured = await server.course.findFeaturedCourses.query({ limit: 6 })
+    const recommendedDescription =
+      recommended.department !== null
+        ? t("Frontpage.recommendedSubtitle", {
+            department:
+              pickLocalized(locale, recommended.department.nameNo, recommended.department.nameEn) ??
+              recommended.department.nameNo,
+          })
+        : t("Frontpage.recommendedSubtitleGeneric")
 
-  return (
-    <div className="flex flex-col gap-10 sm:gap-12">
-      <div className="flex flex-col gap-5 sm:gap-6">
-        <div className="flex flex-col gap-1.5 max-w-2xl">
-          <Typography type="h1" className="text-xl sm:text-2xl font-bold tracking-tight">
-            {t("Frontpage.heading")}
-          </Typography>
-        </div>
+    courseSections = (
+      <>
+        <CourseSection
+          courses={userCourses.items}
+          title={t("Frontpage.yourCourses")}
+          seeMoreHref={`/emner${serializeCourseFilterQuery({ view: CourseListView.MINE })}`}
+          seeMoreAriaLabel={t("Frontpage.viewAllAriaLabel.yourCourses")}
+        />
+        {userCourses.items.length > 0 && <SectionDivider />}
+        <CourseSection
+          courses={recommended.courses}
+          title={t("Frontpage.recommendedTitle")}
+          description={recommendedDescription}
+          seeMoreHref={`/emner${serializeCourseFilterQuery({ view: CourseListView.RECOMMENDED })}`}
+          seeMoreAriaLabel={t("Frontpage.viewAllAriaLabel.recommended")}
+          shouldShowMetadata
+        />
+      </>
+    )
+  } else {
+    const featured = await server.course.findFeaturedCourses.query({ limit: 6 })
 
-        <div className="flex flex-col gap-2.5 max-w-2xl">
-          <CourseAutocomplete defaultValues={{}} placeholder={t("Frontpage.searchPlaceholder")} className="w-full" />
-          <div className="flex flex-row flex-wrap gap-2">
-            {filterChips.map((chip) => {
-              const href = `/emner${serialize({ [chip.key]: [chip.value] })}`
-
-              return <FilterChipLink key={href} href={href} label={chip.label} />
-            })}
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-8 sm:gap-10">
+    courseSections = (
+      <>
         <CourseSection
           courses={featured.semesterCourses}
           title={t(`Frontpage.semesterCoursesTitle.${featured.semester}`)}
-          seeMoreHref={`/emner${serialize({ bySemester: [featured.semester] })}`}
-          seeMoreLabel={t(`Frontpage.seeMoreLabel.${featured.semester}`)}
+          seeMoreHref={`/emner${serializeCourseFilterQuery({ bySemester: [featured.semester] })}`}
+          seeMoreAriaLabel={t(`Frontpage.viewAllAriaLabel.${featured.semester}`)}
+          shouldShowMetadata
         />
+        {featured.semesterCourses.length > 0 && <SectionDivider />}
         <CourseSection
           courses={featured.popularCourses}
           title={t("Frontpage.popularCoursesTitle")}
-          seeMoreHref={`/emner${serialize({ sortBy: ["CANDIDATE_COUNT"] })}`}
-          seeMoreLabel={t("Frontpage.seeMoreLabel.popular")}
+          seeMoreHref={`/emner${serializeCourseFilterQuery({})}`}
+          seeMoreAriaLabel={t("Frontpage.viewAllAriaLabel.popular")}
+          shouldShowMetadata
         />
-      </div>
+      </>
+    )
+  }
+
+  return (
+    <div className="mt-0 flex flex-col gap-10 sm:mt-4 sm:gap-16">
+      <HeroSection />
+
+      <div className="flex flex-col">{courseSections}</div>
     </div>
   )
 }
 
-interface FilterChipLinkProps {
-  href: string
-  label: string
+const HeroSection = async () => {
+  const t = await getTranslations()
+
+  return (
+    <div className="flex flex-col gap-5 sm:gap-7">
+      <div className="flex flex-col gap-2 sm:gap-2.5">
+        <Heading
+          level={1}
+          className="text-3xl font-bold leading-[1.12] tracking-tight text-balance text-neutral-800 dark:text-foreground sm:text-5xl"
+        >
+          {t.rich("Frontpage.heading", { accent: (chunks) => <span className="text-accent-soft">{chunks}</span> })}
+        </Heading>
+        <Paragraph size="base" className="max-w-xl text-sm text-muted text-pretty sm:text-lg">
+          {t("Frontpage.subtitle")}
+        </Paragraph>
+      </div>
+
+      <CourseAutocomplete
+        defaultValues={{}}
+        placeholder={t("Frontpage.searchPlaceholder")}
+        className="w-full max-w-[46rem]"
+        size="lg"
+      />
+    </div>
+  )
 }
 
-const FilterChipLink = ({ href, label }: FilterChipLinkProps) => {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "shrink-0 rounded-lg border px-2 py-1 text-xs font-medium outline-none transition-colors sm:px-2.5 sm:py-1.5 sm:text-sm",
-        "border-border bg-overlay text-neutral-700 dark:text-stone-300",
-        "hover:border-neutral-300 hover:bg-neutral-50",
-        "focus-visible:border-neutral-400",
-        "dark:hover:border-stone-600 dark:hover:bg-default",
-        "dark:focus-visible:border-stone-500"
-      )}
-    >
-      {label}
-    </Link>
-  )
+const SectionDivider = () => {
+  return <div aria-hidden className="my-6 h-px bg-neutral-950/10 dark:bg-white/8" />
 }
 
 interface CourseSectionProps {
   courses: CourseListItem[]
   title: string
+  description?: string
   seeMoreHref: string
-  seeMoreLabel: string
+  seeMoreAriaLabel: string
+  shouldShowMetadata?: boolean
 }
 
-const CourseSection = ({ courses, title, seeMoreHref, seeMoreLabel }: CourseSectionProps) => {
+const CourseSection = async ({
+  courses,
+  title,
+  description,
+  seeMoreHref,
+  seeMoreAriaLabel,
+  shouldShowMetadata = false,
+}: CourseSectionProps) => {
+  const t = await getTranslations()
   if (courses.length === 0) {
     return null
   }
 
+  const hasDescription = description !== undefined && description !== ""
+
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex flex-row justify-between items-center gap-3">
-        <Typography type="h2" className="min-w-0 text-lg font-semibold">
-          {title}
-        </Typography>
+      <div
+        className={cn(
+          "flex flex-row justify-between gap-3",
+          hasDescription ? "items-start sm:items-end" : "items-center"
+        )}
+      >
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <Typography type="h2" className="text-xl font-semibold">
+            {title}
+          </Typography>
+          {hasDescription && <p className="text-xs leading-4 text-muted sm:text-sm sm:leading-5">{description}</p>}
+        </div>
         <Link
           href={seeMoreHref}
+          aria-label={seeMoreAriaLabel}
           className="p-1 rounded-lg group flex shrink-0 whitespace-nowrap items-center gap-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 focus:text-neutral-900 dark:text-stone-400 dark:hover:text-stone-200 dark:focus:text-stone-200 transition-colors"
         >
-          {seeMoreLabel}
+          {t("Frontpage.viewAll")}
           <IconArrowRight
             size={16}
+            aria-hidden
             className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus:translate-x-1"
           />
         </Link>
       </div>
 
-      <div className="rounded-xl border border-border divide-y divide-border [&>a:first-child]:rounded-t-xl [&>a:last-child]:rounded-b-xl">
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
         {courses.map((course) => (
-          <CourseRow key={course.id} course={course} />
+          <CourseCard key={course.id} course={course} size="sm" showMetadata={shouldShowMetadata} />
         ))}
       </div>
     </section>
