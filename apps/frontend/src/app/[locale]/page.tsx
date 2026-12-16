@@ -40,12 +40,7 @@ export default async function App() {
         </div>
 
         <div className="flex flex-col gap-2.5 max-w-2xl">
-          <CourseAutocomplete
-            defaultValues={{}}
-            placeholder={t("Frontpage.searchPlaceholder")}
-            className="w-full"
-            inputClassName="h-11 text-base md:text-base!"
-          />
+          <CourseAutocomplete defaultValues={{}} placeholder={t("Frontpage.searchPlaceholder")} className="w-full" />
           <div className="flex flex-row flex-wrap gap-2">
             {filterChips.map((chip) => {
               const href = `/emner${serialize({ [chip.key]: [chip.value] })}`
