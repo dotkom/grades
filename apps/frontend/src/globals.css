@@ -190,6 +190,13 @@
   --warning-foreground: oklch(21.03% 0.0059 75.47);
   --chart-history: #a3a3a3;
 
+  --grade-a: #977025;
+  --grade-b: #526faf;
+  --grade-c: #527e60;
+  --grade-d: #7a756e;
+  --grade-e: #a36650;
+  --grade-f: #b45656;
+
   --radius: 0.5rem;
   --field-radius: var(--radius);
 }
@@ -237,6 +244,13 @@
   --warning: oklch(82.03% 0.1388 79.48);
   --warning-foreground: oklch(21.03% 0.0059 79.48);
   --chart-history: var(--muted);
+
+  --grade-a: #f5cf65;
+  --grade-b: #7aa4f8;
+  --grade-c: #71a380;
+  --grade-d: #827d77;
+  --grade-e: #c47e64;
+  --grade-f: #d96868;
 
   --radius: 0.5rem;
   --field-radius: var(--radius);

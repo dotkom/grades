@@ -78,9 +78,7 @@
     "english": "English"
   },
   "CourseCard": {
-    "lastTaught": "Sist undervist {year}",
-    "passFail": "Bestått / ikke bestått",
-    "passRate": "{rate}% bestått"
+    "lastTaught": "Sist undervist {year}"
   },
   "Frontpage": {
     "heading": "Karakterstatistikk for NTNU-emner",
