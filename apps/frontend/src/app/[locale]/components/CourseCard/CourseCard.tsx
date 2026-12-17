@@ -71,7 +71,7 @@ export const CourseCard = ({ course, size = CourseCardSize.lg, showMetadata = tr
       prefetch={false}
       href={`/emner/${encodeURIComponent(course.code)}`}
       className={cn(
-        "grid w-full border border-border bg-overlay text-neutral-950 dark:text-stone-200",
+        "relative isolate grid w-full overflow-hidden border border-border bg-overlay text-neutral-950 dark:text-stone-200",
         "motion-safe:transition-all motion-safe:duration-200",
         "hover:border-neutral-300 hover:bg-neutral-50 hover:shadow-md",
         "dark:hover:border-stone-600 dark:hover:bg-default",
@@ -128,6 +128,8 @@ const Kpi = ({ course, size = CourseCardSize.lg }: { course: CourseListItem; siz
       <span
         className={cn(
           "col-start-1 row-start-1 flex items-center justify-center font-grade leading-none tracking-tight tabular-nums text-foreground",
+          "before:absolute before:inset-0 before:-z-10 before:bg-current before:opacity-8 dark:before:opacity-12",
+          "before:mask-[linear-gradient(to_right,black,rgba(0,0,0,0.25)_30%,transparent_65%)]",
           sizeClasses.kpi,
           sizeClasses.letter,
           letterGrade !== undefined && LETTER_GRADE_COLOR_CLASSES[letterGrade]
