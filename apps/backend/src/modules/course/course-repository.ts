@@ -28,6 +28,7 @@ export interface CourseRepository {
   findAll(handle: DBHandle): Promise<Course[]>
   find(handle: DBHandle, code: string): Promise<CourseDetail | null>
   findIdsByCodes(handle: DBHandle, codes: string[]): Promise<CourseIdCode[]>
+  findCourseIdsWithReducedCreditsForUser(handle: DBHandle, userId: string): Promise<CourseId[]>
   create(handle: DBHandle, data: CourseWrite): Promise<Course>
   update(handle: DBHandle, id: CourseId, data: Partial<CourseWrite>): Promise<Course>
   findManyFaculties(handle: DBHandle): Promise<Faculty[]>
@@ -124,6 +125,31 @@ export function getCourseRepository(): CourseRepository {
       })
 
       return parseOrReport(CourseIdCodeSchema.array(), courses)
+    },
+
+    async findCourseIdsWithReducedCreditsForUser(handle, userId) {
+      const courses = await handle.course.findMany({
+        where: {
+          creditReductions: {
+            some: {
+              overlapCourse: {
+                userCourses: {
+                  some: {
+                    userId,
+                  },
+                },
+              },
+            },
+          },
+        },
+        select: {
+          id: true,
+        },
+      })
+
+      const courseIds = parseOrReport(CourseSchema.pick({ id: true }).array(), courses)
+
+      return courseIds.map((course) => course.id)
     },
 
     async create(handle, data) {

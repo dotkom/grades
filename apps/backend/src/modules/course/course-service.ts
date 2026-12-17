@@ -188,7 +188,11 @@ export function getCourseService(courseRepository: CourseRepository, userService
     department: Department | null
     semester: OrdinarySemester
   }> {
-    const department = await userService.findUserPrimaryDepartment(handle, userId)
+    const [department, excludedCourseIds] = await Promise.all([
+      userService.findUserPrimaryDepartment(handle, userId),
+      courseRepository.findCourseIdsWithReducedCreditsForUser(handle, userId),
+    ])
+
     const semester = getOrdinarySemester()
     const preset = getRecommendedCourseFilterPreset(department, semester)
     const query = toCourseFilterQuery(mergeRecommendedCourseFilter(preset, overlay), userId)
@@ -196,6 +200,7 @@ export function getCourseService(courseRepository: CourseRepository, userService
     return {
       query: {
         ...query,
+        byExcludedCourseId: excludedCourseIds,
         byUserEnrollment: {
           userId,
           relation: PublicUserEnrollmentRelationEnum.NONE,
