@@ -130,6 +130,8 @@ const Kpi = ({ course, size = CourseCardSize.lg }: { course: CourseListItem; siz
           "col-start-1 row-start-1 flex items-center justify-center font-grade leading-none tracking-tight tabular-nums text-foreground",
           "before:absolute before:inset-0 before:-z-10 before:bg-current before:opacity-8 dark:before:opacity-12",
           "before:mask-[linear-gradient(to_right,black,rgba(0,0,0,0.25)_30%,transparent_65%)]",
+          "[--grade-glow-opacity:22%] dark:[--grade-glow-opacity:15%]",
+          "[text-shadow:0_0_0.25em_color-mix(in_srgb,currentColor_var(--grade-glow-opacity),transparent)]",
           sizeClasses.kpi,
           sizeClasses.letter,
           letterGrade !== undefined && LETTER_GRADE_COLOR_CLASSES[letterGrade]
