@@ -47,7 +47,7 @@
       "description": "Søk etter emner ved NTNU. Se snitt, karakterfordeling og ståprosent."
     },
     "coursePage": {
-      "title": "{courseCode} - {courseName}{aliasSuffix} | Grades.no",
+      "title": "{courseCode} {courseName}{aliasSuffix} - NTNU | Grades.no",
       "description": "Karakterstatistikk for {courseCode} {courseName} ved NTNU. Snitt, karakterfordeling og ståprosent.",
       "notFound": {
         "title": "Emne ikke funnet | Grades.no",

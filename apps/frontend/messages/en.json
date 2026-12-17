@@ -47,7 +47,7 @@
       "description": "Search for courses at NTNU and see averages, grade distributions and pass rates."
     },
     "coursePage": {
-      "title": "{courseCode} - {courseName}{aliasSuffix} | Grades.no",
+      "title": "{courseCode} {courseName}{aliasSuffix} - NTNU | Grades.no",
       "description": "Grade statistics for {courseCode} {courseName} at NTNU. Averages, grade distributions and pass rates.",
       "notFound": {
         "title": "Course not found | Grades.no",
