@@ -31,7 +31,7 @@
     "migrate:dev-with-fixtures": "doppler run --config dev --project grades-backend --preserve-env -- pnpm -F @grades/db prisma migrate dev && doppler run --config dev --project grades-backend --preserve-env -- pnpm -F @grades/db apply-fixtures",
     "migrate:deploy": "doppler run --config prd --project grades-backend --preserve-env -- pnpm -F @grades/db prisma migrate deploy",
     "migrate:prod": "doppler run --config prd --project grades-backend -- pnpm migrate:deploy",
-    "sync:dev": "doppler run --config dev --project grades-backend --preserve-env -- pnpm -F @grades/backend sync-grades",
+    "sync:dev": "doppler run --config dev --project grades-backend --preserve-env -- pnpm -F @grades/backend sync",
     "migrate-old-grades-data:dev": "doppler run --config dev --project grades-backend --preserve-env -- pnpm -F @grades/backend migrate-old-grades-data",
     "seed-aliases:dev": "doppler run --config dev --project grades-backend --preserve-env -- pnpm -F @grades/backend seed-aliases",
     "seed-aliases:prod": "doppler run --config prd --project grades-backend --preserve-env -- pnpm -F @grades/backend seed-aliases",
