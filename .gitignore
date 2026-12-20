@@ -83,6 +83,9 @@ dist/
 build/
 coverage/
 
+# Staged sync snapshots
+apps/backend/src/sync/data/
+
 # OS files
 .DS_Store
 

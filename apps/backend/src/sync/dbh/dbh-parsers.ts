@@ -1,9 +1,9 @@
 import { z } from "zod"
 import type { Semester, StudyLevel, TeachingLanguage } from "@grades/backend/course"
 import { NTNU_DBH_INSTITUTION_ID } from "./dbh-filters"
-import type { DbhCourseStatus, DbhSemesterResultGradeSchema } from "./dbh-types"
+import type { DbhCourseStatus, DbhGrade } from "./dbh-types"
 
-export const parseGradeString = (grade: string): DbhSemesterResultGradeSchema => {
+export const parseGradeString = (grade: string): DbhGrade => {
   switch (grade) {
     case "A":
       return "A"

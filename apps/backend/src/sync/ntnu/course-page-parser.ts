@@ -1,10 +1,14 @@
 import * as cheerio from "cheerio"
 import type { Element } from "domhandler"
 import sanitizeHtml from "sanitize-html"
-import type { z } from "zod"
+import { z } from "zod"
 import type { StudyLevel, TeachingLanguage } from "@grades/backend/course"
 import {
+  CourseCampusSchema,
+  GradeTypeSchema,
   SemesterSchema,
+  StudyLevelSchema,
+  TeachingLanguageSchema,
   type CourseCampus,
   type CourseCode,
   type GradeType,
@@ -14,22 +18,29 @@ import {
 export const NtnuCourseSemesterSchema = SemesterSchema.extract(["AUTUMN", "SPRING"])
 export type NtnuCourseSemester = z.infer<typeof NtnuCourseSemesterSchema>
 
-export type NtnuCourse = {
-  code: CourseCode
-  name: string
-  credits: number | null
-  studyLevel: StudyLevel
-  gradeType: GradeType | null
-  content: string
-  teachingMethods: string
-  learningOutcomes: string
-  examType: string | null
-  taughtSemesters: NtnuCourseSemester[]
-  teachingLanguages: TeachingLanguage[]
-  campuses: CourseCampus[]
-  creditReductions: CreditsReduction[]
-  yearFetchedFor: number | null
-}
+export const CreditsReductionSchema = z.object({
+  overlapCourseCode: z.string(),
+  reductionCredits: z.number(),
+})
+export type CreditsReduction = z.infer<typeof CreditsReductionSchema>
+
+export const NtnuCourseSchema = z.object({
+  code: z.string(),
+  name: z.string(),
+  credits: z.number().nullable(),
+  studyLevel: StudyLevelSchema,
+  gradeType: GradeTypeSchema.nullable(),
+  content: z.string(),
+  teachingMethods: z.string(),
+  learningOutcomes: z.string(),
+  examType: z.string().nullable(),
+  taughtSemesters: z.array(NtnuCourseSemesterSchema),
+  teachingLanguages: z.array(TeachingLanguageSchema),
+  campuses: z.array(CourseCampusSchema),
+  creditReductions: z.array(CreditsReductionSchema),
+  yearFetchedFor: z.number().nullable(),
+})
+export type NtnuCourse = z.infer<typeof NtnuCourseSchema>
 
 export type NtnuCoursePageParseResult = {
   course: NtnuCourse | null
@@ -130,11 +141,6 @@ const STUDY_LEVEL_MAPPINGS: Record<Locale, Record<string, StudyLevel>> = {
     "examen philosophicum": "FOUNDATION",
     "examen facultatum": "FOUNDATION",
   },
-}
-
-export type CreditsReduction = {
-  overlapCourseCode: string
-  reductionCredits: number
 }
 
 export function parseNtnuCoursePage(
