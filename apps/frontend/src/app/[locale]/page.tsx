@@ -95,7 +95,7 @@ const HeroSection = async () => {
         >
           {t.rich("Frontpage.heading", { accent: (chunks) => <span className="text-accent-soft">{chunks}</span> })}
         </Heading>
-        <Paragraph size="base" className="max-w-xl text-sm text-muted text-pretty sm:text-lg">
+        <Paragraph size="base" className="max-w-xl text-muted text-pretty text-sm sm:text-lg leading-normal">
           {t("Frontpage.subtitle")}
         </Paragraph>
       </div>
