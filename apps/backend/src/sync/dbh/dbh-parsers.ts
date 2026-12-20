@@ -1,5 +1,5 @@
-import { z } from "zod"
 import type { Semester, StudyLevel, TeachingLanguage } from "@grades/backend/course"
+import { z } from "zod"
 import { NTNU_DBH_INSTITUTION_ID } from "./dbh-filters"
 import type { DbhCourseStatus, DbhGrade } from "./dbh-types"
 
@@ -91,11 +91,27 @@ export const parseFacultyOrDepartmentCode = (code: number) => {
   return Number(codeStrWithoutInstitutionId)
 }
 
-export const DbhOrgUnitCodeSchema = z.union([z.string(), z.number()]).transform((val) => {
+const DbhOrgUnitCodeSchema = z.union([z.string(), z.number()]).transform((val) => {
   const prefix = NTNU_DBH_INSTITUTION_ID.toString()
   const str = val.toString()
 
   const cleaned = str.startsWith(prefix) ? str.slice(prefix.length) : str
 
   return Number(cleaned)
+})
+
+export const DbhDepartmentCodeSchema = z.union([z.string(), z.number()]).transform((val) => {
+  return DbhOrgUnitCodeSchema.parse(val)
+})
+
+/**
+ * Converts a DBH org unit code to a faculty code.
+ * Example: 271770 -> 271000
+ */
+export const DbhFacultyCodeSchema = z.union([z.string(), z.number()]).transform((val) => {
+  const cleaned = DbhOrgUnitCodeSchema.parse(val)
+
+  const firstThreeDigits = cleaned.toString().slice(0, 3)
+
+  return Number(`${firstThreeDigits}000`)
 })
