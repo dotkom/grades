@@ -1,7 +1,8 @@
 import { z } from "zod"
 import { SemesterSchema, StudyLevelSchema, TeachingLanguageSchema } from "../../modules/course/course-types"
 import {
-  DbhOrgUnitCodeSchema,
+  DbhDepartmentCodeSchema,
+  DbhFacultyCodeSchema,
   parseGradeString,
   parseSemester,
   parseStatus,
@@ -38,8 +39,8 @@ export const DbhCourseRecordSchema = ApiCourseSchema.transform((input) => {
     studyLevel: parseStudyLevel(input.Nivåkode),
     teachingLanguage: parseTeachingLanguage(input["Underv.språk"]),
     status: parseStatus(input.Status),
-    facultyCode: DbhOrgUnitCodeSchema.parse(input.Avdelingskode),
-    departmentCode: DbhOrgUnitCodeSchema.parse(input.Avdelingskode),
+    facultyCode: DbhFacultyCodeSchema.parse(input.Avdelingskode),
+    departmentCode: DbhDepartmentCodeSchema.parse(input.Avdelingskode),
     credits: input.Studiepoeng,
   }
 })
