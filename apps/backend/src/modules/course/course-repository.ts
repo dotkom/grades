@@ -18,8 +18,10 @@ import {
   CreditReductionSchema,
   type Department,
   DepartmentSchema,
+  type DepartmentWrite,
   type Faculty,
   FacultySchema,
+  type FacultyWrite,
   mapLetterGradeFilterToMinAverageGrade,
 } from "./course-types"
 
@@ -35,6 +37,8 @@ export interface CourseRepository {
   findManyDepartments(handle: DBHandle): Promise<Department[]>
   findManySitemapEntries(handle: DBHandle): Promise<CourseSitemapEntry[]>
   upsertCreditReduction(handle: DBHandle, data: CourseCreditReductionWrite): Promise<CreditReduction>
+  upsertDepartment(handle: DBHandle, data: DepartmentWrite): Promise<Department>
+  upsertFaculty(handle: DBHandle, data: FacultyWrite): Promise<Faculty>
 }
 
 export function getCourseRepository(): CourseRepository {
@@ -190,7 +194,7 @@ export function getCourseRepository(): CourseRepository {
       return parseOrReport(CourseSitemapEntrySchema.array(), courses)
     },
 
-    async upsertCreditReduction(handle, data: CourseCreditReductionWrite): Promise<CreditReduction> {
+    async upsertCreditReduction(handle, data) {
       const creditReduction = await handle.creditReduction.upsert({
         where: {
           courseId_overlapCourseId: {
@@ -209,6 +213,30 @@ export function getCourseRepository(): CourseRepository {
       })
 
       return parseOrReport(CreditReductionSchema, creditReduction)
+    },
+
+    async upsertDepartment(handle, data) {
+      const department = await handle.department.upsert({
+        where: {
+          code: data.code,
+        },
+        create: data,
+        update: data,
+      })
+
+      return parseOrReport(DepartmentSchema, department)
+    },
+
+    async upsertFaculty(handle, data) {
+      const faculty = await handle.faculty.upsert({
+        where: {
+          code: data.code,
+        },
+        create: data,
+        update: data,
+      })
+
+      return parseOrReport(FacultySchema, faculty)
     },
   }
 }

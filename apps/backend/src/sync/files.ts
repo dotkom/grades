@@ -7,8 +7,9 @@ const DATA_DIR = path.join(import.meta.dirname, "data")
 export const DBH_GRADES_FILENAME = "grades.json"
 export const DBH_COURSES_FILENAME = "courses.json"
 export const NTNU_COURSES_FILENAME = "ntnu-courses.jsonl"
+export const ORG_UNITS_FILENAME = "org-units.json"
 
-const STAGED_FILENAMES = [DBH_GRADES_FILENAME, DBH_COURSES_FILENAME, NTNU_COURSES_FILENAME]
+const STAGED_FILENAMES = [DBH_GRADES_FILENAME, DBH_COURSES_FILENAME, NTNU_COURSES_FILENAME, ORG_UNITS_FILENAME]
 
 function ensureDataDirExists() {
   fs.mkdirSync(DATA_DIR, { recursive: true })

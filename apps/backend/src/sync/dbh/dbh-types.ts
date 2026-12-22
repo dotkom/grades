@@ -1,8 +1,14 @@
 import { z } from "zod"
-import { SemesterSchema, StudyLevelSchema, TeachingLanguageSchema } from "../../modules/course/course-types"
+import {
+  SemesterSchema,
+  stripOrgUnitNameSuffix,
+  StudyLevelSchema,
+  TeachingLanguageSchema,
+} from "../../modules/course/course-types"
 import {
   DbhDepartmentCodeSchema,
   DbhFacultyCodeSchema,
+  OrgUnitValidToSchema,
   parseGradeString,
   parseSemester,
   parseStatus,
@@ -90,6 +96,27 @@ export const DbhSemesterGradeSchema = z.object({
   grade: DbhGradeSchema.exclude(["BLANK", "ABSENT"]),
 })
 export type DbhSemesterGrade = z.infer<typeof DbhSemesterGradeSchema>
+
+export const DbhOrgUnitSchema = z
+  .object({
+    Avdelingskode: z.coerce.number(),
+    Avdelingsnavn: z.string(),
+    "fagkode avdeling": z.string(),
+    Fakultetskode: z.coerce.number(),
+    Fakultetsnavn: z.string(),
+    "Gyldig til": z.coerce.number(),
+  })
+  .transform((input) => {
+    return {
+      departmentCode: input.Avdelingskode,
+      departmentName: stripOrgUnitNameSuffix(input.Avdelingsnavn),
+      subjectCode: input["fagkode avdeling"],
+      facultyCode: DbhFacultyCodeSchema.parse(input.Fakultetskode),
+      facultyName: stripOrgUnitNameSuffix(input.Fakultetsnavn),
+      validTo: OrgUnitValidToSchema.parse(input["Gyldig til"]),
+    }
+  })
+export type DbhOrgUnit = z.infer<typeof DbhOrgUnitSchema>
 
 /**
  * Removes versioning from DBH course codes, e.g. "TDT4100-1" becomes "TDT4100"

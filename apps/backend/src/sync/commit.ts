@@ -1,11 +1,13 @@
 import { commitCourse } from "./commit/course"
 import { commitCreditReductions } from "./commit/credit-reductions"
+import { commitOrgUnits } from "./commit/org-units"
 import { DbhSemesterGradeSchema, StoredDbhCourseRecordSchema } from "./dbh/dbh-types"
 import {
   DBH_COURSES_FILENAME,
   DBH_GRADES_FILENAME,
   isJsonLinesFileComplete,
   NTNU_COURSES_FILENAME,
+  ORG_UNITS_FILENAME,
   readJson,
   readJsonLines,
 } from "./files"
@@ -16,6 +18,7 @@ import {
   type NtnuCourseScrapeResult,
 } from "./ntnu/ntnu-course-page-scraper"
 import { listCourseCodesToSync } from "./resolve/course-codes"
+import { StagedOrgUnitSchema } from "./stage/org-units"
 import type { SyncContext } from "./sync"
 
 const EMPTY_NTNU_SCRAPE_RESULT: NtnuCourseScrapeResult = { no: null, en: null }
@@ -27,7 +30,10 @@ export async function commit(context: SyncContext) {
 
   const dbhGrades = readJson(DBH_GRADES_FILENAME, DbhSemesterGradeSchema.array())
   const dbhCourses = readJson(DBH_COURSES_FILENAME, StoredDbhCourseRecordSchema.array())
+  const orgUnits = readJson(ORG_UNITS_FILENAME, StagedOrgUnitSchema.array())
   const ntnuCoursesByCode = readNtnuCoursesByCode()
+
+  await commitOrgUnits(context, orgUnits)
 
   const existingCourses = await context.courseService.findAll(context.dbHandle)
   const existingGradeDistributions = await context.gradeDistributionService.findMany(context.dbHandle)

@@ -2,7 +2,7 @@ import type { DBHandle } from "@grades/db"
 import { getLogger } from "@grades/logger"
 import { compareDesc, isFuture } from "date-fns"
 import type { CourseRepository } from "../course/course-repository"
-import type { Department } from "../course/course-types"
+import { stripOrgUnitNameSuffix, type Department } from "../course/course-types"
 import type {
   FeideGroupsRepository,
   FeideStudyProgramme,
@@ -80,13 +80,31 @@ export function getUserService(
       }
 
       // Feide department ids doesn't match the department ids from DBH which is what we store in the database, so we need to match on the displayName
-      const userPrimaryDepartment = departments.find(
-        (department) => department.nameNo === primaryOrgUnit.name || department.nameEn === primaryOrgUnit.name
+      const userPrimaryDepartments = departments.filter(
+        (department) =>
+          stripOrgUnitNameSuffix(department.nameNo).toLowerCase() ===
+            stripOrgUnitNameSuffix(primaryOrgUnit.name).toLowerCase() ||
+          (department.nameEn !== null &&
+            stripOrgUnitNameSuffix(department.nameEn).toLowerCase() ===
+              stripOrgUnitNameSuffix(primaryOrgUnit.name).toLowerCase())
       )
 
-      if (userPrimaryDepartment === undefined) {
+      if (userPrimaryDepartments.length === 0) {
         logger.warn("No department found for primary organizational unit %s for user %s", primaryOrgUnit.name, userId)
         return
+      }
+
+      let userPrimaryDepartment: Department | null = null
+      if (userPrimaryDepartments.length === 1) {
+        userPrimaryDepartment = userPrimaryDepartments[0]
+      } else {
+        logger.warn(
+          "Multiple departments found for primary organizational unit %s for user %s: %s. Using the first active",
+          primaryOrgUnit.name,
+          userId,
+          userPrimaryDepartments.map((department) => department.nameNo).join(", ")
+        )
+        userPrimaryDepartment = userPrimaryDepartments.sort(compareDepartmentsForPrimaryMatch)[0]
       }
 
       await userRepository.updateUser(handle, userId, { primaryDepartmentId: userPrimaryDepartment.id })
@@ -200,5 +218,20 @@ export function getUserService(
     }
 
     return 0
+  }
+
+  function compareDepartmentsForPrimaryMatch(a: Department, b: Department) {
+    const aIsActive = a.lastValidYear === null
+    const bIsActive = b.lastValidYear === null
+
+    if (aIsActive !== bIsActive) {
+      return aIsActive ? -1 : 1
+    }
+
+    if (a.lastValidYear === null || b.lastValidYear === null) {
+      return 0
+    }
+
+    return b.lastValidYear - a.lastValidYear
   }
 }
