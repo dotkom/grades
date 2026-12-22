@@ -1,4 +1,4 @@
-import type { DBHandle } from "@grades/db"
+import type { DBHandle, Faculty } from "@grades/db"
 import { getLogger } from "@grades/logger"
 import { compareDesc, isFuture } from "date-fns"
 import type { CourseRepository } from "../course/course-repository"
@@ -18,8 +18,9 @@ const UserCourseEnrollmentStatusEnum = UserCourseEnrollmentStatusSchema.enum
 export interface UserService {
   findCurrentUserStudyProgramme(handle: DBHandle, userId: string): Promise<UserStudyProgramme | null>
   findUserPrimaryDepartment(handle: DBHandle, userId: string): Promise<Department | null>
+  findUserPrimaryFaculty(handle: DBHandle, userId: string): Promise<Faculty | null>
   syncFeideGroups(handle: DBHandle, userId: string, accessToken: string): Promise<void>
-  syncUserPrimaryDepartment(handle: DBHandle, userId: string, orgUnits: NTNUOrgUnitGroup[]): Promise<void>
+  syncUserPrimaryOrgUnit(handle: DBHandle, userId: string, orgUnits: NTNUOrgUnitGroup[]): Promise<void>
   syncUserCourses(handle: DBHandle, userId: string, courses: NTNUGroup[]): Promise<void>
   syncUserStudyProgrammes(handle: DBHandle, userId: string, programmes: FeideStudyProgramme[]): Promise<void>
 }
@@ -47,6 +48,9 @@ export function getUserService(
     async findUserPrimaryDepartment(handle, userId) {
       return await userRepository.findUserPrimaryDepartment(handle, userId)
     },
+    async findUserPrimaryFaculty(handle, userId) {
+      return await userRepository.findUserPrimaryFaculty(handle, userId)
+    },
     async syncFeideGroups(handle, userId, accessToken) {
       const studentInformation = await feideGroupsRepository.findStudentInformation(accessToken)
       if (studentInformation === null) {
@@ -55,14 +59,15 @@ export function getUserService(
       }
 
       await Promise.all([
-        this.syncUserPrimaryDepartment(handle, userId, studentInformation.orgUnits),
+        this.syncUserPrimaryOrgUnit(handle, userId, studentInformation.orgUnits),
         this.syncUserCourses(handle, userId, studentInformation.courses),
         this.syncUserStudyProgrammes(handle, userId, studentInformation.studyProgrammes),
       ])
     },
 
-    async syncUserPrimaryDepartment(handle, userId, orgUnits) {
+    async syncUserPrimaryOrgUnit(handle, userId, orgUnits) {
       const departments = await courseRepository.findManyDepartments(handle)
+      const faculties = await courseRepository.findManyFaculties(handle)
 
       const primaryOrgUnits = orgUnits.filter((orgUnit) => orgUnit.isPrimaryOrgUnit)
       if (primaryOrgUnits.length > 1) {
@@ -73,41 +78,75 @@ export function getUserService(
         )
       }
 
-      // TODO: Maybe we should store all primary org units
+      // TODO: Maybe we should store all org units
       const primaryOrgUnit = primaryOrgUnits.at(0)
       if (primaryOrgUnit === undefined) {
         return
       }
 
       // Feide department ids doesn't match the department ids from DBH which is what we store in the database, so we need to match on the displayName
-      const userPrimaryDepartments = departments.filter(
-        (department) =>
-          stripOrgUnitNameSuffix(department.nameNo).toLowerCase() ===
-            stripOrgUnitNameSuffix(primaryOrgUnit.name).toLowerCase() ||
-          (department.nameEn !== null &&
-            stripOrgUnitNameSuffix(department.nameEn).toLowerCase() ===
-              stripOrgUnitNameSuffix(primaryOrgUnit.name).toLowerCase())
-      )
+      const primaryDepartments = departments
+        .filter(
+          (department) =>
+            areOrgUnitNamesEqual(department.nameNo, primaryOrgUnit.name) ||
+            areOrgUnitNamesEqual(department.nameEn, primaryOrgUnit.name)
+        )
+        .toSorted(compareFacultiesOrDepartmentsForPrimaryMatch)
 
-      if (userPrimaryDepartments.length === 0) {
-        logger.warn("No department found for primary organizational unit %s for user %s", primaryOrgUnit.name, userId)
+      const primaryFaculties = faculties
+        .filter(
+          (faculty) =>
+            areOrgUnitNamesEqual(faculty.nameNo, primaryOrgUnit.name) ||
+            areOrgUnitNamesEqual(faculty.nameEn, primaryOrgUnit.name)
+        )
+        .toSorted(compareFacultiesOrDepartmentsForPrimaryMatch)
+
+      if (primaryDepartments.length === 0 && primaryFaculties.length === 0) {
+        logger.warn(
+          "No department or faculty found for primary organizational unit %s for user %s",
+          primaryOrgUnit.name,
+          userId
+        )
+
+        await userRepository.updateUser(handle, userId, {
+          primaryDepartmentId: null,
+          primaryFacultyId: null,
+        })
+
         return
       }
 
-      let userPrimaryDepartment: Department | null = null
-      if (userPrimaryDepartments.length === 1) {
-        userPrimaryDepartment = userPrimaryDepartments[0]
-      } else {
+      if (primaryDepartments.length + primaryFaculties.length > 1) {
         logger.warn(
-          "Multiple departments found for primary organizational unit %s for user %s: %s. Using the first active",
+          "Multiple departments or faculties found for primary organizational unit %s for user %s, departments: %s, faculties: %s. Using the first active",
           primaryOrgUnit.name,
           userId,
-          userPrimaryDepartments.map((department) => department.nameNo).join(", ")
+          primaryDepartments.map((department) => department.nameNo).join(", "),
+          primaryFaculties.map((faculty) => faculty.nameNo).join(", ")
         )
-        userPrimaryDepartment = userPrimaryDepartments.sort(compareDepartmentsForPrimaryMatch)[0]
       }
 
-      await userRepository.updateUser(handle, userId, { primaryDepartmentId: userPrimaryDepartment.id })
+      const primaryDepartment = primaryDepartments.at(0)
+
+      // Prioritize department over faculty. If there are multiple, use the first active.
+      if (primaryDepartment !== undefined) {
+        await userRepository.updateUser(handle, userId, {
+          primaryDepartmentId: primaryDepartment.id,
+          primaryFacultyId: null,
+        })
+        return
+      }
+
+      // Sanity check. This should never happen.
+      const primaryFaculty = primaryFaculties.at(0)
+      if (primaryFaculty === undefined) {
+        return
+      }
+
+      await userRepository.updateUser(handle, userId, {
+        primaryDepartmentId: null,
+        primaryFacultyId: primaryFaculty.id,
+      })
     },
 
     async syncUserCourses(handle, userId, courses) {
@@ -220,7 +259,10 @@ export function getUserService(
     return 0
   }
 
-  function compareDepartmentsForPrimaryMatch(a: Department, b: Department) {
+  function compareFacultiesOrDepartmentsForPrimaryMatch(
+    a: { lastValidYear: number | null },
+    b: { lastValidYear: number | null }
+  ) {
     const aIsActive = a.lastValidYear === null
     const bIsActive = b.lastValidYear === null
 
@@ -233,5 +275,13 @@ export function getUserService(
     }
 
     return b.lastValidYear - a.lastValidYear
+  }
+
+  function areOrgUnitNamesEqual(a: string | null, b: string | null) {
+    if (a === null || b === null) {
+      return false
+    }
+
+    return stripOrgUnitNameSuffix(a).toLowerCase() === stripOrgUnitNameSuffix(b).toLowerCase()
   }
 }

@@ -17,11 +17,13 @@ export const UserSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
   primaryDepartmentId: z.string().nullable(),
+  primaryFacultyId: z.string().nullable(),
 })
 export type User = z.infer<typeof UserSchema>
 
 export const UserUpdateSchema = UserSchema.pick({
   primaryDepartmentId: true,
+  primaryFacultyId: true,
 })
 export type UserUpdate = z.infer<typeof UserUpdateSchema>
 

@@ -1,6 +1,6 @@
 import type { DBHandle } from "@grades/db"
 import { parseOrReport } from "../../invariant"
-import { type Department, DepartmentSchema } from "../course/course-types"
+import { type Department, DepartmentSchema, type Faculty, FacultySchema } from "../course/course-types"
 import {
   type StudyProgramme,
   StudyProgrammeSchema,
@@ -19,6 +19,7 @@ export interface UserRepository {
   updateUser(handle: DBHandle, userId: string, data: UserUpdate): Promise<void>
   findManyUserStudyProgrammes(handle: DBHandle, userId: string): Promise<UserStudyProgramme[]>
   findUserPrimaryDepartment(handle: DBHandle, userId: string): Promise<Department | null>
+  findUserPrimaryFaculty(handle: DBHandle, userId: string): Promise<Faculty | null>
   upsertUserCourse(handle: DBHandle, userId: string, data: UserCourseWrite): Promise<void>
   upsertUserStudyProgramme(handle: DBHandle, userId: string, data: UserStudyProgrammeWrite): Promise<void>
   upsertStudyProgramme(handle: DBHandle, data: StudyProgrammeWrite): Promise<StudyProgramme>
@@ -51,6 +52,14 @@ export function getUserRepository(): UserRepository {
       })
 
       return parseOrReport(DepartmentSchema.nullable(), result?.primaryDepartment)
+    },
+    findUserPrimaryFaculty: async (handle, userId) => {
+      const result = await handle.user.findUnique({
+        where: { id: userId },
+        include: { primaryFaculty: true },
+      })
+
+      return parseOrReport(FacultySchema.nullable(), result?.primaryFaculty)
     },
     upsertUserCourse: async (handle, userId, data) => {
       const { courseId, startDate, endDate } = data

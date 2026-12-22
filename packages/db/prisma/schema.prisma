@@ -147,6 +147,7 @@ model Faculty {
 
   courses     Course[]
   departments Department[]
+  users       User[] @relation("user_primary_faculty")
 
   @@map("faculty")
 }
@@ -217,12 +218,16 @@ model User {
   primaryDepartmentId String?     @map("primary_department_id")
   primaryDepartment   Department? @relation("user_primary_department", fields: [primaryDepartmentId], references: [id], onDelete: SetNull)
 
+  primaryFacultyId String?  @map("primary_faculty_id")
+  primaryFaculty   Faculty? @relation("user_primary_faculty", fields: [primaryFacultyId], references: [id], onDelete: SetNull)
+
   courses         UserCourse[]
   studyProgrammes UserStudyProgramme[]
   sessions        Session[]
   accounts        Account[]
 
   @@index([primaryDepartmentId])
+  @@index([primaryFacultyId])
   @@map("user")
 }
 

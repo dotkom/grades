@@ -1685,7 +1685,8 @@ export const UserScalarFieldEnum = {
   image: 'image',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  primaryDepartmentId: 'primaryDepartmentId'
+  primaryDepartmentId: 'primaryDepartmentId',
+  primaryFacultyId: 'primaryFacultyId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
