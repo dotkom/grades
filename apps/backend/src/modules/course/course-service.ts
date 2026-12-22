@@ -17,7 +17,9 @@ import {
   type CourseWrite,
   type CreditReduction,
   type Department,
+  type DepartmentWrite,
   type Faculty,
+  type FacultyWrite,
   type OrdinarySemester,
   OrdinarySemesterSchema,
   type PublicCourseFilterQuery,
@@ -60,6 +62,8 @@ export interface CourseService {
   findManyDepartments(handle: DBHandle): Promise<Department[]>
   findManySitemapEntries(handle: DBHandle): Promise<CourseSitemapEntry[]>
   upsertCreditReduction(handle: DBHandle, data: CourseCreditReductionWrite): Promise<CreditReduction>
+  upsertDepartment(handle: DBHandle, data: DepartmentWrite): Promise<Department>
+  upsertFaculty(handle: DBHandle, data: FacultyWrite): Promise<Faculty>
 }
 
 export function getCourseService(courseRepository: CourseRepository, userService: UserService): CourseService {
@@ -154,6 +158,14 @@ export function getCourseService(courseRepository: CourseRepository, userService
 
     async upsertCreditReduction(handle, data) {
       return courseRepository.upsertCreditReduction(handle, data)
+    },
+
+    async upsertDepartment(handle, data) {
+      return courseRepository.upsertDepartment(handle, data)
+    },
+
+    async upsertFaculty(handle, data) {
+      return courseRepository.upsertFaculty(handle, data)
     },
   }
 

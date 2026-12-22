@@ -1637,6 +1637,7 @@ export const FacultyScalarFieldEnum = {
   id: 'id',
   nameNo: 'nameNo',
   nameEn: 'nameEn',
+  lastValidYear: 'lastValidYear',
   code: 'code'
 } as const
 
@@ -1647,6 +1648,7 @@ export const DepartmentScalarFieldEnum = {
   id: 'id',
   nameNo: 'nameNo',
   nameEn: 'nameEn',
+  lastValidYear: 'lastValidYear',
   code: 'code',
   facultyId: 'facultyId'
 } as const

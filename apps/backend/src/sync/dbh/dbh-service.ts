@@ -1,9 +1,11 @@
 import * as z from "zod"
-import { filterSchema, institutionFilter, taskFilter } from "./dbh-filters"
+import { buildLevelFilter, filterSchema, institutionFilter, taskFilter } from "./dbh-filters"
 import {
   DbhCourseRecordSchema,
+  DbhOrgUnitSchema,
   ParsedDbhSemesterGradeSchema,
   type DbhCourseRecord,
+  type DbhOrgUnit,
   type DbhSemesterGrade,
   type ParsedDbhSemesterGrade,
 } from "./dbh-types"
@@ -29,6 +31,15 @@ const QuerySchema = z.object({
   begrensning: z.coerce.string().optional(),
 })
 
+const DBH_TABLE_IDS = {
+  course: 208,
+  grades: 308,
+  faculties: 210,
+  departments: 210,
+} as const
+
+type DbhTable = keyof typeof DBH_TABLE_IDS
+
 /**
 API documentation can be found at:
 https://dbh.hkdir.no/static/files/dokumenter/api/api_dokumentasjon.pdf
@@ -39,6 +50,8 @@ https://dbh.hkdir.no/datainnhold/tabell-dokumentasjon
 export interface DbhService {
   getAllDbhGrades: () => Promise<DbhSemesterGrade[]>
   getAllCourseRecords: () => Promise<DbhCourseRecord[]>
+  getAllFaculties: () => Promise<DbhOrgUnit[]>
+  getAllDepartments: () => Promise<DbhOrgUnit[]>
 }
 
 export function getDbhService(): DbhService {
@@ -48,7 +61,7 @@ export function getDbhService(): DbhService {
       const sortBy = ["Emnekode", "Årstall", "Semester"]
       const filters = [institutionFilter]
 
-      const dbhGrades = await fetchData("grade", sortBy, { groupBy, filters })
+      const dbhGrades = await fetchData("grades", sortBy, { groupBy, filters })
       const parsedDbhGrades = z.array(ParsedDbhSemesterGradeSchema).parse(dbhGrades)
 
       return parsedDbhGrades.filter(isValidDbhGrade)
@@ -61,24 +74,50 @@ export function getDbhService(): DbhService {
 
       return z.array(DbhCourseRecordSchema).parse(courses)
     },
+    async getAllFaculties() {
+      const sortBy = ["Gyldig til"]
+      const filters = [
+        institutionFilter,
+        buildLevelFilter({
+          values: ["2"],
+          exclude: [],
+        }),
+      ]
+
+      const rawFaculties = await fetchData("faculties", sortBy, { filters })
+      return z.array(DbhOrgUnitSchema).parse(rawFaculties)
+    },
+    async getAllDepartments() {
+      const sortBy = ["Gyldig til"]
+      const filters = [
+        institutionFilter,
+        buildLevelFilter({
+          values: ["3"],
+          exclude: [],
+        }),
+      ]
+
+      const rawDepartments = await fetchData("departments", sortBy, { filters })
+      return z.array(DbhOrgUnitSchema).parse(rawDepartments)
+    },
   }
 
   async function fetchData(
-    dataSource: "course" | "grade",
+    dataSource: DbhTable,
     sortBy: string[],
     options?: {
       groupBy?: string[]
       filters?: z.infer<typeof filterSchema>[]
     }
   ) {
-    const tableId = dataSource === "course" ? 208 : 308
+    const tableId = DBH_TABLE_IDS[dataSource]
 
     const query = QuerySchema.parse({
       tabell_id: tableId,
       sortBy,
       ...(options?.filters !== undefined ? { filter: options.filters } : {}),
       ...(options?.groupBy !== undefined ? { groupBy: options.groupBy } : {}),
-      ...(dataSource === "course" ? { variabler: ["*"] } : {}),
+      ...(options?.groupBy === undefined || options?.groupBy.length === 0 ? { variabler: ["*"] } : {}),
     })
 
     const res = await fetch(TABLE_BASE_URL, {

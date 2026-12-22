@@ -27,10 +27,12 @@ export type AggregateDepartment = {
 }
 
 export type DepartmentAvgAggregateOutputType = {
+  lastValidYear: number | null
   code: number | null
 }
 
 export type DepartmentSumAggregateOutputType = {
+  lastValidYear: number | null
   code: number | null
 }
 
@@ -38,6 +40,7 @@ export type DepartmentMinAggregateOutputType = {
   id: string | null
   nameNo: string | null
   nameEn: string | null
+  lastValidYear: number | null
   code: number | null
   facultyId: string | null
 }
@@ -46,6 +49,7 @@ export type DepartmentMaxAggregateOutputType = {
   id: string | null
   nameNo: string | null
   nameEn: string | null
+  lastValidYear: number | null
   code: number | null
   facultyId: string | null
 }
@@ -54,6 +58,7 @@ export type DepartmentCountAggregateOutputType = {
   id: number
   nameNo: number
   nameEn: number
+  lastValidYear: number
   code: number
   facultyId: number
   _all: number
@@ -61,10 +66,12 @@ export type DepartmentCountAggregateOutputType = {
 
 
 export type DepartmentAvgAggregateInputType = {
+  lastValidYear?: true
   code?: true
 }
 
 export type DepartmentSumAggregateInputType = {
+  lastValidYear?: true
   code?: true
 }
 
@@ -72,6 +79,7 @@ export type DepartmentMinAggregateInputType = {
   id?: true
   nameNo?: true
   nameEn?: true
+  lastValidYear?: true
   code?: true
   facultyId?: true
 }
@@ -80,6 +88,7 @@ export type DepartmentMaxAggregateInputType = {
   id?: true
   nameNo?: true
   nameEn?: true
+  lastValidYear?: true
   code?: true
   facultyId?: true
 }
@@ -88,6 +97,7 @@ export type DepartmentCountAggregateInputType = {
   id?: true
   nameNo?: true
   nameEn?: true
+  lastValidYear?: true
   code?: true
   facultyId?: true
   _all?: true
@@ -182,7 +192,8 @@ export type DepartmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type DepartmentGroupByOutputType = {
   id: string
   nameNo: string
-  nameEn: string
+  nameEn: string | null
+  lastValidYear: number | null
   code: number
   facultyId: string
   _count: DepartmentCountAggregateOutputType | null
@@ -213,7 +224,8 @@ export type DepartmentWhereInput = {
   NOT?: Prisma.DepartmentWhereInput | Prisma.DepartmentWhereInput[]
   id?: Prisma.StringFilter<"Department"> | string
   nameNo?: Prisma.StringFilter<"Department"> | string
-  nameEn?: Prisma.StringFilter<"Department"> | string
+  nameEn?: Prisma.StringNullableFilter<"Department"> | string | null
+  lastValidYear?: Prisma.IntNullableFilter<"Department"> | number | null
   code?: Prisma.IntFilter<"Department"> | number
   facultyId?: Prisma.StringFilter<"Department"> | string
   courses?: Prisma.CourseListRelationFilter
@@ -224,7 +236,8 @@ export type DepartmentWhereInput = {
 export type DepartmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrder
+  nameEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastValidYear?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   facultyId?: Prisma.SortOrder
   courses?: Prisma.CourseOrderByRelationAggregateInput
@@ -239,7 +252,8 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DepartmentWhereInput[]
   NOT?: Prisma.DepartmentWhereInput | Prisma.DepartmentWhereInput[]
   nameNo?: Prisma.StringFilter<"Department"> | string
-  nameEn?: Prisma.StringFilter<"Department"> | string
+  nameEn?: Prisma.StringNullableFilter<"Department"> | string | null
+  lastValidYear?: Prisma.IntNullableFilter<"Department"> | number | null
   facultyId?: Prisma.StringFilter<"Department"> | string
   courses?: Prisma.CourseListRelationFilter
   users?: Prisma.UserListRelationFilter
@@ -249,7 +263,8 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
 export type DepartmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrder
+  nameEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastValidYear?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   facultyId?: Prisma.SortOrder
   _count?: Prisma.DepartmentCountOrderByAggregateInput
@@ -265,7 +280,8 @@ export type DepartmentScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DepartmentScalarWhereWithAggregatesInput | Prisma.DepartmentScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Department"> | string
   nameNo?: Prisma.StringWithAggregatesFilter<"Department"> | string
-  nameEn?: Prisma.StringWithAggregatesFilter<"Department"> | string
+  nameEn?: Prisma.StringNullableWithAggregatesFilter<"Department"> | string | null
+  lastValidYear?: Prisma.IntNullableWithAggregatesFilter<"Department"> | number | null
   code?: Prisma.IntWithAggregatesFilter<"Department"> | number
   facultyId?: Prisma.StringWithAggregatesFilter<"Department"> | string
 }
@@ -273,7 +289,8 @@ export type DepartmentScalarWhereWithAggregatesInput = {
 export type DepartmentCreateInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserCreateNestedManyWithoutPrimaryDepartmentInput
@@ -283,7 +300,8 @@ export type DepartmentCreateInput = {
 export type DepartmentUncheckedCreateInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   facultyId: string
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
@@ -293,7 +311,8 @@ export type DepartmentUncheckedCreateInput = {
 export type DepartmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -303,7 +322,8 @@ export type DepartmentUpdateInput = {
 export type DepartmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   facultyId?: Prisma.StringFieldUpdateOperationsInput | string
   courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -313,7 +333,8 @@ export type DepartmentUncheckedUpdateInput = {
 export type DepartmentCreateManyInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   facultyId: string
 }
@@ -321,14 +342,16 @@ export type DepartmentCreateManyInput = {
 export type DepartmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type DepartmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   facultyId?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -352,11 +375,13 @@ export type DepartmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nameNo?: Prisma.SortOrder
   nameEn?: Prisma.SortOrder
+  lastValidYear?: Prisma.SortOrder
   code?: Prisma.SortOrder
   facultyId?: Prisma.SortOrder
 }
 
 export type DepartmentAvgOrderByAggregateInput = {
+  lastValidYear?: Prisma.SortOrder
   code?: Prisma.SortOrder
 }
 
@@ -364,6 +389,7 @@ export type DepartmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nameNo?: Prisma.SortOrder
   nameEn?: Prisma.SortOrder
+  lastValidYear?: Prisma.SortOrder
   code?: Prisma.SortOrder
   facultyId?: Prisma.SortOrder
 }
@@ -372,11 +398,13 @@ export type DepartmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   nameNo?: Prisma.SortOrder
   nameEn?: Prisma.SortOrder
+  lastValidYear?: Prisma.SortOrder
   code?: Prisma.SortOrder
   facultyId?: Prisma.SortOrder
 }
 
 export type DepartmentSumOrderByAggregateInput = {
+  lastValidYear?: Prisma.SortOrder
   code?: Prisma.SortOrder
 }
 
@@ -457,7 +485,8 @@ export type DepartmentUpdateOneWithoutUsersNestedInput = {
 export type DepartmentCreateWithoutCoursesInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   users?: Prisma.UserCreateNestedManyWithoutPrimaryDepartmentInput
   faculty: Prisma.FacultyCreateNestedOneWithoutDepartmentsInput
@@ -466,7 +495,8 @@ export type DepartmentCreateWithoutCoursesInput = {
 export type DepartmentUncheckedCreateWithoutCoursesInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   facultyId: string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -491,7 +521,8 @@ export type DepartmentUpdateToOneWithWhereWithoutCoursesInput = {
 export type DepartmentUpdateWithoutCoursesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutPrimaryDepartmentNestedInput
   faculty?: Prisma.FacultyUpdateOneRequiredWithoutDepartmentsNestedInput
@@ -500,7 +531,8 @@ export type DepartmentUpdateWithoutCoursesInput = {
 export type DepartmentUncheckedUpdateWithoutCoursesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   facultyId?: Prisma.StringFieldUpdateOperationsInput | string
   users?: Prisma.UserUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -509,7 +541,8 @@ export type DepartmentUncheckedUpdateWithoutCoursesInput = {
 export type DepartmentCreateWithoutFacultyInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserCreateNestedManyWithoutPrimaryDepartmentInput
@@ -518,7 +551,8 @@ export type DepartmentCreateWithoutFacultyInput = {
 export type DepartmentUncheckedCreateWithoutFacultyInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
@@ -556,7 +590,8 @@ export type DepartmentScalarWhereInput = {
   NOT?: Prisma.DepartmentScalarWhereInput | Prisma.DepartmentScalarWhereInput[]
   id?: Prisma.StringFilter<"Department"> | string
   nameNo?: Prisma.StringFilter<"Department"> | string
-  nameEn?: Prisma.StringFilter<"Department"> | string
+  nameEn?: Prisma.StringNullableFilter<"Department"> | string | null
+  lastValidYear?: Prisma.IntNullableFilter<"Department"> | number | null
   code?: Prisma.IntFilter<"Department"> | number
   facultyId?: Prisma.StringFilter<"Department"> | string
 }
@@ -564,7 +599,8 @@ export type DepartmentScalarWhereInput = {
 export type DepartmentCreateWithoutUsersInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
   faculty: Prisma.FacultyCreateNestedOneWithoutDepartmentsInput
@@ -573,7 +609,8 @@ export type DepartmentCreateWithoutUsersInput = {
 export type DepartmentUncheckedCreateWithoutUsersInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
   facultyId: string
   courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
@@ -598,7 +635,8 @@ export type DepartmentUpdateToOneWithWhereWithoutUsersInput = {
 export type DepartmentUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
   faculty?: Prisma.FacultyUpdateOneRequiredWithoutDepartmentsNestedInput
@@ -607,7 +645,8 @@ export type DepartmentUpdateWithoutUsersInput = {
 export type DepartmentUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   facultyId?: Prisma.StringFieldUpdateOperationsInput | string
   courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
@@ -616,14 +655,16 @@ export type DepartmentUncheckedUpdateWithoutUsersInput = {
 export type DepartmentCreateManyFacultyInput = {
   id?: string
   nameNo: string
-  nameEn: string
+  nameEn?: string | null
+  lastValidYear?: number | null
   code: number
 }
 
 export type DepartmentUpdateWithoutFacultyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -632,7 +673,8 @@ export type DepartmentUpdateWithoutFacultyInput = {
 export type DepartmentUncheckedUpdateWithoutFacultyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
@@ -641,7 +683,8 @@ export type DepartmentUncheckedUpdateWithoutFacultyInput = {
 export type DepartmentUncheckedUpdateManyWithoutFacultyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -689,6 +732,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   nameNo?: boolean
   nameEn?: boolean
+  lastValidYear?: boolean
   code?: boolean
   facultyId?: boolean
   courses?: boolean | Prisma.Department$coursesArgs<ExtArgs>
@@ -701,6 +745,7 @@ export type DepartmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   nameNo?: boolean
   nameEn?: boolean
+  lastValidYear?: boolean
   code?: boolean
   facultyId?: boolean
   faculty?: boolean | Prisma.FacultyDefaultArgs<ExtArgs>
@@ -710,6 +755,7 @@ export type DepartmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   nameNo?: boolean
   nameEn?: boolean
+  lastValidYear?: boolean
   code?: boolean
   facultyId?: boolean
   faculty?: boolean | Prisma.FacultyDefaultArgs<ExtArgs>
@@ -719,11 +765,12 @@ export type DepartmentSelectScalar = {
   id?: boolean
   nameNo?: boolean
   nameEn?: boolean
+  lastValidYear?: boolean
   code?: boolean
   facultyId?: boolean
 }
 
-export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nameNo" | "nameEn" | "code" | "facultyId", ExtArgs["result"]["department"]>
+export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nameNo" | "nameEn" | "lastValidYear" | "code" | "facultyId", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   courses?: boolean | Prisma.Department$coursesArgs<ExtArgs>
   users?: boolean | Prisma.Department$usersArgs<ExtArgs>
@@ -747,7 +794,8 @@ export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     nameNo: string
-    nameEn: string
+    nameEn: string | null
+    lastValidYear: number | null
     /**
      * DBH code for department, for example "230240"
      */
@@ -1182,6 +1230,7 @@ export interface DepartmentFieldRefs {
   readonly id: Prisma.FieldRef<"Department", 'String'>
   readonly nameNo: Prisma.FieldRef<"Department", 'String'>
   readonly nameEn: Prisma.FieldRef<"Department", 'String'>
+  readonly lastValidYear: Prisma.FieldRef<"Department", 'Int'>
   readonly code: Prisma.FieldRef<"Department", 'Int'>
   readonly facultyId: Prisma.FieldRef<"Department", 'String'>
 }

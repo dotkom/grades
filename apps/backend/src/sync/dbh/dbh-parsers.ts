@@ -115,3 +115,22 @@ export const DbhFacultyCodeSchema = z.union([z.string(), z.number()]).transform(
 
   return Number(`${firstThreeDigits}000`)
 })
+
+/**
+ * Converts a DBH org unit's `valid to` field to a year and semester.
+ * Example: 20161 -> { year: 2016, semester: "SPRING" }
+ */
+export const OrgUnitValidToSchema = z.coerce.number().transform((val) => {
+  const year = val.toString().slice(0, 4)
+  const semester = val.toString().slice(4, 5)
+
+  // 9999 means the org unit is valid indefinitely
+  if (year === "9999") {
+    return null
+  }
+
+  return {
+    year: Number(year),
+    semester: parseSemester(Number(semester)),
+  }
+})

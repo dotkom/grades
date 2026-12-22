@@ -44,6 +44,7 @@ const department = (extras: Partial<Department> = {}): Department => ({
   nameEn: "Department of Computer Science",
   code: 123,
   facultyId: "fac-1",
+  lastValidYear: null,
   ...extras,
 })
 
@@ -227,7 +228,7 @@ describe("syncUserPrimaryDepartment", () => {
       },
     })
 
-    await userService.syncUserPrimaryDepartment(handle, userId, [orgUnit(idi.nameEn, { isPrimaryOrgUnit: true })])
+    await userService.syncUserPrimaryDepartment(handle, userId, [orgUnit(idi.nameEn ?? "", { isPrimaryOrgUnit: true })])
 
     expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, { primaryDepartmentId: idi.id })
   })

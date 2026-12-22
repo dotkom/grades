@@ -8,6 +8,7 @@ import { getDbhService, type DbhService } from "./dbh/dbh-service"
 import { deleteStagedFiles } from "./files"
 import { getNtnuCoursePageScraper, type NtnuCoursePageScraper } from "./ntnu/ntnu-course-page-scraper"
 import { stage } from "./stage"
+import { getNtnuOrganizationsScraper, type NtnuOrganizationsScraper } from "./ntnu/ntnu-organizations-scraper"
 
 /*
 This script is divided into two steps: stage and commit.
@@ -24,6 +25,7 @@ Reads the staged files and writes the data to the database.
 export interface SyncContext {
   dbhService: DbhService
   ntnuCoursePageScraper: NtnuCoursePageScraper
+  ntnuOrganizationsPageScraper: NtnuOrganizationsScraper
   gradeDistributionService: GradeDistributionService
   courseService: CourseService
   dbHandle: DBHandle
@@ -47,6 +49,7 @@ async function createSyncContext(): Promise<SyncContext> {
   return {
     dbhService: getDbhService(),
     ntnuCoursePageScraper: getNtnuCoursePageScraper(),
+    ntnuOrganizationsPageScraper: getNtnuOrganizationsScraper(),
     gradeDistributionService: serviceLayer.gradeDistributionService,
     courseService: serviceLayer.courseService,
     dbHandle: prisma,

@@ -31,19 +31,27 @@ export type CourseCampus = z.infer<typeof CourseCampusSchema>
 export const FacultySchema = z.object({
   id: z.string(),
   nameNo: z.string(),
-  nameEn: z.string(),
+  nameEn: z.string().nullable(),
   code: z.int(),
+  lastValidYear: z.int().nullable(),
 })
 export type Faculty = z.infer<typeof FacultySchema>
+
+export const FacultyWriteSchema = FacultySchema.omit({ id: true })
+export type FacultyWrite = z.infer<typeof FacultyWriteSchema>
 
 export const DepartmentSchema = z.object({
   id: z.string(),
   nameNo: z.string(),
-  nameEn: z.string(),
+  nameEn: z.string().nullable(),
   code: z.int(),
   facultyId: z.string(),
+  lastValidYear: z.int().nullable(),
 })
 export type Department = z.infer<typeof DepartmentSchema>
+
+export const DepartmentWriteSchema = DepartmentSchema.omit({ id: true })
+export type DepartmentWrite = z.infer<typeof DepartmentWriteSchema>
 
 export const CourseSchema = z.object({
   id: z.string(),
@@ -323,4 +331,12 @@ export function parseSemesterKey(value: string): SemesterKey | null {
   }
 
   return { year, semester: semester.data }
+}
+
+/**
+ * Strips the suffix from an org unit name.
+ * "Avdeling for informatikk (INF)" becomes "Avdeling for informatikk"
+ */
+export function stripOrgUnitNameSuffix(name: string): string {
+  return name.replace(/\s*\([^)]*\)\s*$/, "").trim()
 }
