@@ -1,7 +1,7 @@
 import type { DBHandle } from "@grades/db"
 import { describe, expect, it, vi } from "vitest"
 import type { CourseRepository } from "../course/course-repository"
-import type { Department } from "../course/course-types"
+import type { Department, Faculty } from "../course/course-types"
 import type {
   FeideGroupsRepository,
   FeideStudyProgramme,
@@ -48,6 +48,15 @@ const department = (extras: Partial<Department> = {}): Department => ({
   ...extras,
 })
 
+const faculty = (extras: Partial<Faculty> = {}): Faculty => ({
+  id: "fac-ie",
+  nameNo: "Fakultet for informasjonsteknologi og elektroteknikk",
+  nameEn: "Faculty of Information Technology and Electrical Engineering",
+  code: 273000,
+  lastValidYear: null,
+  ...extras,
+})
+
 const orgUnit = (name: string, extras: Partial<NTNUOrgUnitGroup> = {}): NTNUOrgUnitGroup => ({
   name,
   isPrimaryOrgUnit: false,
@@ -85,6 +94,7 @@ function createService(overrides?: {
   const courseRepository = {
     findIdsByCodes: vi.fn().mockResolvedValue([]),
     findManyDepartments: vi.fn().mockResolvedValue([]),
+    findManyFaculties: vi.fn().mockResolvedValue([]),
     ...overrides?.courseRepository,
   } as CourseRepository
 
@@ -108,7 +118,7 @@ describe("syncFeideGroups", () => {
     expect(feideGroupsRepository.findStudentInformation).toHaveBeenCalledWith("token")
   })
 
-  it("syncs courses, programmes, and primary department from Groups in one call", async () => {
+  it("syncs courses, programmes, and primary org unit from Groups in one call", async () => {
     const idi = department()
     const { userService, userRepository, courseRepository } = createService({
       feideGroupsRepository: {
@@ -136,7 +146,10 @@ describe("syncFeideGroups", () => {
       startDate: null,
       endDate: null,
     })
-    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, { primaryDepartmentId: idi.id })
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: idi.id,
+      primaryFacultyId: null,
+    })
     expect(userRepository.upsertStudyProgramme).toHaveBeenCalledWith(handle, {
       name: "Informatikk",
       code: "MSIT",
@@ -203,7 +216,7 @@ describe("syncUserCourses", () => {
   })
 })
 
-describe("syncUserPrimaryDepartment", () => {
+describe("syncUserPrimaryOrgUnit", () => {
   it("stores the department whose Norwegian name matches the primary org unit", async () => {
     const idi = department()
     const { userService, userRepository } = createService({
@@ -212,12 +225,15 @@ describe("syncUserPrimaryDepartment", () => {
       },
     })
 
-    await userService.syncUserPrimaryDepartment(handle, userId, [
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [
       orgUnit("Some faculty"),
       orgUnit(idi.nameNo, { isPrimaryOrgUnit: true }),
     ])
 
-    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, { primaryDepartmentId: idi.id })
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: idi.id,
+      primaryFacultyId: null,
+    })
   })
 
   it("matches the English department name", async () => {
@@ -228,9 +244,105 @@ describe("syncUserPrimaryDepartment", () => {
       },
     })
 
-    await userService.syncUserPrimaryDepartment(handle, userId, [orgUnit(idi.nameEn ?? "", { isPrimaryOrgUnit: true })])
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [orgUnit(idi.nameEn ?? "", { isPrimaryOrgUnit: true })])
 
-    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, { primaryDepartmentId: idi.id })
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: idi.id,
+      primaryFacultyId: null,
+    })
+  })
+
+  it("stores the faculty whose Norwegian name matches the primary org unit", async () => {
+    const ie = faculty()
+    const { userService, userRepository } = createService({
+      courseRepository: {
+        findManyFaculties: vi.fn().mockResolvedValue([ie]),
+      },
+    })
+
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [orgUnit(ie.nameNo, { isPrimaryOrgUnit: true })])
+
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: null,
+      primaryFacultyId: ie.id,
+    })
+  })
+
+  it("matches the English faculty name", async () => {
+    const ie = faculty()
+    const { userService, userRepository } = createService({
+      courseRepository: {
+        findManyFaculties: vi.fn().mockResolvedValue([ie]),
+      },
+    })
+
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [orgUnit(ie.nameEn ?? "", { isPrimaryOrgUnit: true })])
+
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: null,
+      primaryFacultyId: ie.id,
+    })
+  })
+
+  it("prefers a matching department over a matching faculty", async () => {
+    const libraryDepartment = department({
+      id: "dept-library",
+      nameNo: "Universitetsbiblioteket",
+      nameEn: "University Library",
+      code: 120215,
+    })
+    const libraryFaculty = faculty({
+      id: "fac-library",
+      nameNo: "Universitetsbiblioteket",
+      nameEn: "University Library",
+      code: 310000,
+    })
+    const { userService, userRepository } = createService({
+      courseRepository: {
+        findManyDepartments: vi.fn().mockResolvedValue([libraryDepartment]),
+        findManyFaculties: vi.fn().mockResolvedValue([libraryFaculty]),
+      },
+    })
+
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [
+      orgUnit("Universitetsbiblioteket", { isPrimaryOrgUnit: true }),
+    ])
+
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: libraryDepartment.id,
+      primaryFacultyId: null,
+    })
+  })
+
+  it("uses the first active department when several share the same name", async () => {
+    const inactiveEconomics = department({
+      id: "dept-econ-old",
+      nameNo: "Institutt for samfunnsøkonomi",
+      nameEn: null,
+      code: 210620,
+      lastValidYear: 2016,
+    })
+    const activeEconomics = department({
+      id: "dept-econ",
+      nameNo: "Institutt for samfunnsøkonomi",
+      nameEn: "Department of Economics",
+      code: 230230,
+      lastValidYear: null,
+    })
+    const { userService, userRepository } = createService({
+      courseRepository: {
+        findManyDepartments: vi.fn().mockResolvedValue([inactiveEconomics, activeEconomics]),
+      },
+    })
+
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [
+      orgUnit("Institutt for samfunnsøkonomi", { isPrimaryOrgUnit: true }),
+    ])
+
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: activeEconomics.id,
+      primaryFacultyId: null,
+    })
   })
 
   it("uses the first primary org unit when Feide returns several", async () => {
@@ -246,13 +358,16 @@ describe("syncUserPrimaryDepartment", () => {
       },
     })
 
-    await userService.syncUserPrimaryDepartment(handle, userId, [
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [
       orgUnit(idi.nameNo, { isPrimaryOrgUnit: true }),
       orgUnit(math.nameNo, { isPrimaryOrgUnit: true }),
     ])
 
     expect(userRepository.updateUser).toHaveBeenCalledTimes(1)
-    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, { primaryDepartmentId: idi.id })
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: idi.id,
+      primaryFacultyId: null,
+    })
   })
 
   it("does nothing when there is no primary org unit", async () => {
@@ -262,24 +377,26 @@ describe("syncUserPrimaryDepartment", () => {
       },
     })
 
-    await userService.syncUserPrimaryDepartment(handle, userId, [orgUnit("Institutt for datateknologi og informatikk")])
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [orgUnit("Institutt for datateknologi og informatikk")])
 
     expect(courseRepository.findManyDepartments).toHaveBeenCalled()
     expect(userRepository.updateUser).not.toHaveBeenCalled()
   })
 
-  it("does nothing when no catalog department matches the primary org unit name", async () => {
+  it("clears the stored primary org unit when no catalog department or faculty matches the primary org unit name", async () => {
     const { userService, userRepository } = createService({
       courseRepository: {
         findManyDepartments: vi.fn().mockResolvedValue([department()]),
+        findManyFaculties: vi.fn().mockResolvedValue([faculty()]),
       },
     })
 
-    await userService.syncUserPrimaryDepartment(handle, userId, [
-      orgUnit("Unknown institute", { isPrimaryOrgUnit: true }),
-    ])
+    await userService.syncUserPrimaryOrgUnit(handle, userId, [orgUnit("Unknown institute", { isPrimaryOrgUnit: true })])
 
-    expect(userRepository.updateUser).not.toHaveBeenCalled()
+    expect(userRepository.updateUser).toHaveBeenCalledWith(handle, userId, {
+      primaryDepartmentId: null,
+      primaryFacultyId: null,
+    })
   })
 })
 

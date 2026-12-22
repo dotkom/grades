@@ -91,7 +91,7 @@
     "searchPlaceholder": "Søk etter emne eller emnekode...",
     "myCourses": "Mine emner",
     "recommendedTitle": "Anbefalt for deg",
-    "recommendedSubtitle": "Populære emner på {department}",
+    "recommendedSubtitle": "Populære emner på {orgUnit}",
     "recommendedSubtitleGeneric": "Populære emner blant studenter ved NTNU",
     "viewAll": "Se alle",
     "viewAllAriaLabel": {

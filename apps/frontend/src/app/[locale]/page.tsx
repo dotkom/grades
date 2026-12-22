@@ -22,14 +22,13 @@ export default async function App() {
       server.course.findRecommendedCourses.query({ limit: 6 }),
     ])
 
-    const recommendedDescription =
-      recommended.department !== null
-        ? t("Frontpage.recommendedSubtitle", {
-            department:
-              pickLocalized(locale, recommended.department.nameNo, recommended.department.nameEn) ??
-              recommended.department.nameNo,
-          })
-        : t("Frontpage.recommendedSubtitleGeneric")
+    let recommendedDescription = t("Frontpage.recommendedSubtitleGeneric")
+    if (recommended.orgUnit !== null) {
+      recommendedDescription = t("Frontpage.recommendedSubtitle", {
+        orgUnit:
+          pickLocalized(locale, recommended.orgUnit.nameNo, recommended.orgUnit.nameEn) ?? recommended.orgUnit.nameNo,
+      })
+    }
 
     courseSections = (
       <>

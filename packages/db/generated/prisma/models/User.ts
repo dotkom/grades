@@ -34,6 +34,7 @@ export type UserMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   primaryDepartmentId: string | null
+  primaryFacultyId: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type UserMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   primaryDepartmentId: string | null
+  primaryFacultyId: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type UserCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   primaryDepartmentId: number
+  primaryFacultyId: number
   _all: number
 }
 
@@ -72,6 +75,7 @@ export type UserMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   primaryDepartmentId?: true
+  primaryFacultyId?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -84,6 +88,7 @@ export type UserMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   primaryDepartmentId?: true
+  primaryFacultyId?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type UserCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   primaryDepartmentId?: true
+  primaryFacultyId?: true
   _all?: true
 }
 
@@ -181,6 +187,7 @@ export type UserGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   primaryDepartmentId: string | null
+  primaryFacultyId: string | null
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -214,7 +221,9 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   primaryDepartmentId?: Prisma.StringNullableFilter<"User"> | string | null
+  primaryFacultyId?: Prisma.StringNullableFilter<"User"> | string | null
   primaryDepartment?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  primaryFaculty?: Prisma.XOR<Prisma.FacultyNullableScalarRelationFilter, Prisma.FacultyWhereInput> | null
   courses?: Prisma.UserCourseListRelationFilter
   studyProgrammes?: Prisma.UserStudyProgrammeListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
@@ -231,7 +240,9 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  primaryFacultyId?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryDepartment?: Prisma.DepartmentOrderByWithRelationInput
+  primaryFaculty?: Prisma.FacultyOrderByWithRelationInput
   courses?: Prisma.UserCourseOrderByRelationAggregateInput
   studyProgrammes?: Prisma.UserStudyProgrammeOrderByRelationAggregateInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
@@ -251,7 +262,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   primaryDepartmentId?: Prisma.StringNullableFilter<"User"> | string | null
+  primaryFacultyId?: Prisma.StringNullableFilter<"User"> | string | null
   primaryDepartment?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  primaryFaculty?: Prisma.XOR<Prisma.FacultyNullableScalarRelationFilter, Prisma.FacultyWhereInput> | null
   courses?: Prisma.UserCourseListRelationFilter
   studyProgrammes?: Prisma.UserStudyProgrammeListRelationFilter
   sessions?: Prisma.SessionListRelationFilter
@@ -268,6 +281,7 @@ export type UserOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  primaryFacultyId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -286,6 +300,7 @@ export type UserScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   primaryDepartmentId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  primaryFacultyId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
 }
 
 export type UserCreateInput = {
@@ -298,6 +313,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  primaryFaculty?: Prisma.FacultyCreateNestedOneWithoutUsersInput
   courses?: Prisma.UserCourseCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -314,6 +330,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartmentId?: string | null
+  primaryFacultyId?: string | null
   courses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -330,6 +347,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  primaryFaculty?: Prisma.FacultyUpdateOneWithoutUsersNestedInput
   courses?: Prisma.UserCourseUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -346,6 +364,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courses?: Prisma.UserCourseUncheckedUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -362,6 +381,7 @@ export type UserCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartmentId?: string | null
+  primaryFacultyId?: string | null
 }
 
 export type UserUpdateManyMutationInput = {
@@ -385,6 +405,7 @@ export type UserUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserListRelationFilter = {
@@ -407,6 +428,7 @@ export type UserCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrder
+  primaryFacultyId?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -419,6 +441,7 @@ export type UserMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrder
+  primaryFacultyId?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -431,11 +454,54 @@ export type UserMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   primaryDepartmentId?: Prisma.SortOrder
+  primaryFacultyId?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserCreateNestedManyWithoutPrimaryFacultyInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPrimaryFacultyInput, Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput> | Prisma.UserCreateWithoutPrimaryFacultyInput[] | Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput | Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput[]
+  createMany?: Prisma.UserCreateManyPrimaryFacultyInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUncheckedCreateNestedManyWithoutPrimaryFacultyInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPrimaryFacultyInput, Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput> | Prisma.UserCreateWithoutPrimaryFacultyInput[] | Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput | Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput[]
+  createMany?: Prisma.UserCreateManyPrimaryFacultyInputEnvelope
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+}
+
+export type UserUpdateManyWithoutPrimaryFacultyNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPrimaryFacultyInput, Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput> | Prisma.UserCreateWithoutPrimaryFacultyInput[] | Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput | Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutPrimaryFacultyInput | Prisma.UserUpsertWithWhereUniqueWithoutPrimaryFacultyInput[]
+  createMany?: Prisma.UserCreateManyPrimaryFacultyInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutPrimaryFacultyInput | Prisma.UserUpdateWithWhereUniqueWithoutPrimaryFacultyInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutPrimaryFacultyInput | Prisma.UserUpdateManyWithWhereWithoutPrimaryFacultyInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+}
+
+export type UserUncheckedUpdateManyWithoutPrimaryFacultyNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPrimaryFacultyInput, Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput> | Prisma.UserCreateWithoutPrimaryFacultyInput[] | Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput[]
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput | Prisma.UserCreateOrConnectWithoutPrimaryFacultyInput[]
+  upsert?: Prisma.UserUpsertWithWhereUniqueWithoutPrimaryFacultyInput | Prisma.UserUpsertWithWhereUniqueWithoutPrimaryFacultyInput[]
+  createMany?: Prisma.UserCreateManyPrimaryFacultyInputEnvelope
+  set?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  disconnect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  delete?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  connect?: Prisma.UserWhereUniqueInput | Prisma.UserWhereUniqueInput[]
+  update?: Prisma.UserUpdateWithWhereUniqueWithoutPrimaryFacultyInput | Prisma.UserUpdateWithWhereUniqueWithoutPrimaryFacultyInput[]
+  updateMany?: Prisma.UserUpdateManyWithWhereWithoutPrimaryFacultyInput | Prisma.UserUpdateManyWithWhereWithoutPrimaryFacultyInput[]
+  deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
 export type UserCreateNestedManyWithoutPrimaryDepartmentInput = {
@@ -536,6 +602,80 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateWithoutPrimaryFacultyInput = {
+  id?: string
+  name: string
+  email: string
+  feideSubject: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  courses?: Prisma.UserCourseCreateNestedManyWithoutUserInput
+  studyProgrammes?: Prisma.UserStudyProgrammeCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPrimaryFacultyInput = {
+  id?: string
+  name: string
+  email: string
+  feideSubject: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryDepartmentId?: string | null
+  courses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutUserInput
+  studyProgrammes?: Prisma.UserStudyProgrammeUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPrimaryFacultyInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPrimaryFacultyInput, Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput>
+}
+
+export type UserCreateManyPrimaryFacultyInputEnvelope = {
+  data: Prisma.UserCreateManyPrimaryFacultyInput | Prisma.UserCreateManyPrimaryFacultyInput[]
+  skipDuplicates?: boolean
+}
+
+export type UserUpsertWithWhereUniqueWithoutPrimaryFacultyInput = {
+  where: Prisma.UserWhereUniqueInput
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPrimaryFacultyInput, Prisma.UserUncheckedUpdateWithoutPrimaryFacultyInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPrimaryFacultyInput, Prisma.UserUncheckedCreateWithoutPrimaryFacultyInput>
+}
+
+export type UserUpdateWithWhereUniqueWithoutPrimaryFacultyInput = {
+  where: Prisma.UserWhereUniqueInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPrimaryFacultyInput, Prisma.UserUncheckedUpdateWithoutPrimaryFacultyInput>
+}
+
+export type UserUpdateManyWithWhereWithoutPrimaryFacultyInput = {
+  where: Prisma.UserScalarWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutPrimaryFacultyInput>
+}
+
+export type UserScalarWhereInput = {
+  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  OR?: Prisma.UserScalarWhereInput[]
+  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
+  id?: Prisma.StringFilter<"User"> | string
+  name?: Prisma.StringFilter<"User"> | string
+  email?: Prisma.StringFilter<"User"> | string
+  feideSubject?: Prisma.StringFilter<"User"> | string
+  emailVerified?: Prisma.BoolFilter<"User"> | boolean
+  image?: Prisma.StringNullableFilter<"User"> | string | null
+  createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  primaryDepartmentId?: Prisma.StringNullableFilter<"User"> | string | null
+  primaryFacultyId?: Prisma.StringNullableFilter<"User"> | string | null
+}
+
 export type UserCreateWithoutPrimaryDepartmentInput = {
   id?: string
   name: string
@@ -545,6 +685,7 @@ export type UserCreateWithoutPrimaryDepartmentInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  primaryFaculty?: Prisma.FacultyCreateNestedOneWithoutUsersInput
   courses?: Prisma.UserCourseCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -560,6 +701,7 @@ export type UserUncheckedCreateWithoutPrimaryDepartmentInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  primaryFacultyId?: string | null
   courses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -592,21 +734,6 @@ export type UserUpdateManyWithWhereWithoutPrimaryDepartmentInput = {
   data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyWithoutPrimaryDepartmentInput>
 }
 
-export type UserScalarWhereInput = {
-  AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
-  OR?: Prisma.UserScalarWhereInput[]
-  NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
-  id?: Prisma.StringFilter<"User"> | string
-  name?: Prisma.StringFilter<"User"> | string
-  email?: Prisma.StringFilter<"User"> | string
-  feideSubject?: Prisma.StringFilter<"User"> | string
-  emailVerified?: Prisma.BoolFilter<"User"> | boolean
-  image?: Prisma.StringNullableFilter<"User"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  primaryDepartmentId?: Prisma.StringNullableFilter<"User"> | string | null
-}
-
 export type UserCreateWithoutCoursesInput = {
   id?: string
   name: string
@@ -617,6 +744,7 @@ export type UserCreateWithoutCoursesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  primaryFaculty?: Prisma.FacultyCreateNestedOneWithoutUsersInput
   studyProgrammes?: Prisma.UserStudyProgrammeCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -632,6 +760,7 @@ export type UserUncheckedCreateWithoutCoursesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartmentId?: string | null
+  primaryFacultyId?: string | null
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -663,6 +792,7 @@ export type UserUpdateWithoutCoursesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  primaryFaculty?: Prisma.FacultyUpdateOneWithoutUsersNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -678,6 +808,7 @@ export type UserUncheckedUpdateWithoutCoursesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -693,6 +824,7 @@ export type UserCreateWithoutStudyProgrammesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  primaryFaculty?: Prisma.FacultyCreateNestedOneWithoutUsersInput
   courses?: Prisma.UserCourseCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -708,6 +840,7 @@ export type UserUncheckedCreateWithoutStudyProgrammesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartmentId?: string | null
+  primaryFacultyId?: string | null
   courses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -739,6 +872,7 @@ export type UserUpdateWithoutStudyProgrammesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  primaryFaculty?: Prisma.FacultyUpdateOneWithoutUsersNestedInput
   courses?: Prisma.UserCourseUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -754,6 +888,7 @@ export type UserUncheckedUpdateWithoutStudyProgrammesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courses?: Prisma.UserCourseUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -769,6 +904,7 @@ export type UserCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  primaryFaculty?: Prisma.FacultyCreateNestedOneWithoutUsersInput
   courses?: Prisma.UserCourseCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
@@ -784,6 +920,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartmentId?: string | null
+  primaryFacultyId?: string | null
   courses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
@@ -815,6 +952,7 @@ export type UserUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  primaryFaculty?: Prisma.FacultyUpdateOneWithoutUsersNestedInput
   courses?: Prisma.UserCourseUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
@@ -830,6 +968,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courses?: Prisma.UserCourseUncheckedUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
@@ -845,6 +984,7 @@ export type UserCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartment?: Prisma.DepartmentCreateNestedOneWithoutUsersInput
+  primaryFaculty?: Prisma.FacultyCreateNestedOneWithoutUsersInput
   courses?: Prisma.UserCourseCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
@@ -860,6 +1000,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   primaryDepartmentId?: string | null
+  primaryFacultyId?: string | null
   courses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutUserInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
@@ -891,6 +1032,7 @@ export type UserUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartment?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  primaryFaculty?: Prisma.FacultyUpdateOneWithoutUsersNestedInput
   courses?: Prisma.UserCourseUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -906,9 +1048,66 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courses?: Prisma.UserCourseUncheckedUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateManyPrimaryFacultyInput = {
+  id?: string
+  name: string
+  email: string
+  feideSubject: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryDepartmentId?: string | null
+}
+
+export type UserUpdateWithoutPrimaryFacultyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  feideSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryDepartment?: Prisma.DepartmentUpdateOneWithoutUsersNestedInput
+  courses?: Prisma.UserCourseUpdateManyWithoutUserNestedInput
+  studyProgrammes?: Prisma.UserStudyProgrammeUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPrimaryFacultyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  feideSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  courses?: Prisma.UserCourseUncheckedUpdateManyWithoutUserNestedInput
+  studyProgrammes?: Prisma.UserStudyProgrammeUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateManyWithoutPrimaryFacultyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  feideSubject?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryDepartmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type UserCreateManyPrimaryDepartmentInput = {
@@ -920,6 +1119,7 @@ export type UserCreateManyPrimaryDepartmentInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  primaryFacultyId?: string | null
 }
 
 export type UserUpdateWithoutPrimaryDepartmentInput = {
@@ -931,6 +1131,7 @@ export type UserUpdateWithoutPrimaryDepartmentInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryFaculty?: Prisma.FacultyUpdateOneWithoutUsersNestedInput
   courses?: Prisma.UserCourseUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
@@ -946,6 +1147,7 @@ export type UserUncheckedUpdateWithoutPrimaryDepartmentInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   courses?: Prisma.UserCourseUncheckedUpdateManyWithoutUserNestedInput
   studyProgrammes?: Prisma.UserStudyProgrammeUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
@@ -961,6 +1163,7 @@ export type UserUncheckedUpdateManyWithoutPrimaryDepartmentInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryFacultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1031,7 +1234,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   primaryDepartmentId?: boolean
+  primaryFacultyId?: boolean
   primaryDepartment?: boolean | Prisma.User$primaryDepartmentArgs<ExtArgs>
+  primaryFaculty?: boolean | Prisma.User$primaryFacultyArgs<ExtArgs>
   courses?: boolean | Prisma.User$coursesArgs<ExtArgs>
   studyProgrammes?: boolean | Prisma.User$studyProgrammesArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -1049,7 +1254,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   primaryDepartmentId?: boolean
+  primaryFacultyId?: boolean
   primaryDepartment?: boolean | Prisma.User$primaryDepartmentArgs<ExtArgs>
+  primaryFaculty?: boolean | Prisma.User$primaryFacultyArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1062,7 +1269,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   updatedAt?: boolean
   primaryDepartmentId?: boolean
+  primaryFacultyId?: boolean
   primaryDepartment?: boolean | Prisma.User$primaryDepartmentArgs<ExtArgs>
+  primaryFaculty?: boolean | Prisma.User$primaryFacultyArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1075,11 +1284,13 @@ export type UserSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   primaryDepartmentId?: boolean
+  primaryFacultyId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "feideSubject" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "primaryDepartmentId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "feideSubject" | "emailVerified" | "image" | "createdAt" | "updatedAt" | "primaryDepartmentId" | "primaryFacultyId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryDepartment?: boolean | Prisma.User$primaryDepartmentArgs<ExtArgs>
+  primaryFaculty?: boolean | Prisma.User$primaryFacultyArgs<ExtArgs>
   courses?: boolean | Prisma.User$coursesArgs<ExtArgs>
   studyProgrammes?: boolean | Prisma.User$studyProgrammesArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
@@ -1088,15 +1299,18 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryDepartment?: boolean | Prisma.User$primaryDepartmentArgs<ExtArgs>
+  primaryFaculty?: boolean | Prisma.User$primaryFacultyArgs<ExtArgs>
 }
 export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryDepartment?: boolean | Prisma.User$primaryDepartmentArgs<ExtArgs>
+  primaryFaculty?: boolean | Prisma.User$primaryFacultyArgs<ExtArgs>
 }
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
     primaryDepartment: Prisma.$DepartmentPayload<ExtArgs> | null
+    primaryFaculty: Prisma.$FacultyPayload<ExtArgs> | null
     courses: Prisma.$UserCoursePayload<ExtArgs>[]
     studyProgrammes: Prisma.$UserStudyProgrammePayload<ExtArgs>[]
     sessions: Prisma.$SessionPayload<ExtArgs>[]
@@ -1112,6 +1326,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdAt: Date
     updatedAt: Date
     primaryDepartmentId: string | null
+    primaryFacultyId: string | null
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1507,6 +1722,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   primaryDepartment<T extends Prisma.User$primaryDepartmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$primaryDepartmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  primaryFaculty<T extends Prisma.User$primaryFacultyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$primaryFacultyArgs<ExtArgs>>): Prisma.Prisma__FacultyClient<runtime.Types.Result.GetResult<Prisma.$FacultyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   courses<T extends Prisma.User$coursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$coursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studyProgrammes<T extends Prisma.User$studyProgrammesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyProgrammesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserStudyProgrammePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1549,6 +1765,7 @@ export interface UserFieldRefs {
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly primaryDepartmentId: Prisma.FieldRef<"User", 'String'>
+  readonly primaryFacultyId: Prisma.FieldRef<"User", 'String'>
 }
     
 
@@ -1975,6 +2192,25 @@ export type User$primaryDepartmentArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.DepartmentInclude<ExtArgs> | null
   where?: Prisma.DepartmentWhereInput
+}
+
+/**
+ * User.primaryFaculty
+ */
+export type User$primaryFacultyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Faculty
+   */
+  select?: Prisma.FacultySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Faculty
+   */
+  omit?: Prisma.FacultyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacultyInclude<ExtArgs> | null
+  where?: Prisma.FacultyWhereInput
 }
 
 /**

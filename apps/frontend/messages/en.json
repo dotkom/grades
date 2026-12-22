@@ -91,7 +91,7 @@
     "searchPlaceholder": "Search for a course or course code...",
     "myCourses": "My courses",
     "recommendedTitle": "Recommended for you",
-    "recommendedSubtitle": "Popular courses in {department}",
+    "recommendedSubtitle": "Popular courses in {orgUnit}",
     "recommendedSubtitleGeneric": "Popular courses among students at NTNU",
     "viewAll": "View all",
     "viewAllAriaLabel": {

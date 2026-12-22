@@ -53,7 +53,7 @@ export interface CourseService {
     limit: number
   ): Promise<{
     courses: CourseListItem[]
-    department: Department | null
+    orgUnit: { nameNo: string; nameEn: string | null } | null
     semester: OrdinarySemester
   }>
   create(handle: DBHandle, data: CourseWrite): Promise<Course>
@@ -130,10 +130,15 @@ export function getCourseService(courseRepository: CourseRepository, userService
 
     async findRecommendedCourses(handle, userId, limit) {
       // TODO: scrape prerequisites and compare against user's study programme to only show courses they are eligible for
-      const { query, department, semester } = await buildRecommendedCourseFilter(handle, userId)
+      const { query, department, faculty, semester } = await buildRecommendedCourseFilter(handle, userId)
       const courses = await courseRepository.findMany(handle, query, 0, limit)
+      const orgUnit = department ?? faculty
 
-      return { courses, department, semester }
+      return {
+        courses,
+        orgUnit: orgUnit === null ? null : { nameNo: orgUnit.nameNo, nameEn: orgUnit.nameEn },
+        semester,
+      }
     },
 
     async create(handle, data) {
@@ -198,15 +203,17 @@ export function getCourseService(courseRepository: CourseRepository, userService
   ): Promise<{
     query: CourseFilterQuery
     department: Department | null
+    faculty: Faculty | null
     semester: OrdinarySemester
   }> {
-    const [department, excludedCourseIds] = await Promise.all([
+    const [department, faculty, excludedCourseIds] = await Promise.all([
       userService.findUserPrimaryDepartment(handle, userId),
+      userService.findUserPrimaryFaculty(handle, userId),
       courseRepository.findCourseIdsWithReducedCreditsForUser(handle, userId),
     ])
 
     const semester = getOrdinarySemester()
-    const preset = getRecommendedCourseFilterPreset(department, semester)
+    const preset = getRecommendedCourseFilterPreset(department, faculty, semester)
     const query = toCourseFilterQuery(mergeRecommendedCourseFilter(preset, overlay), userId)
 
     return {
@@ -219,18 +226,21 @@ export function getCourseService(courseRepository: CourseRepository, userService
         },
       },
       department,
+      faculty,
       semester,
     }
   }
 
   function getRecommendedCourseFilterPreset(
     department: Department | null,
+    faculty: Faculty | null,
     semester: OrdinarySemester
   ): PublicCourseFilterQuery {
     return {
       byIsStillTaught: true,
       sortBy: [CourseFilterSort.CANDIDATE_COUNT],
       byDepartmentId: department !== null ? [department.id] : [],
+      byFacultyId: faculty !== null ? [faculty.id] : [],
       bySemester: [semester],
     }
   }
@@ -245,12 +255,14 @@ export function getCourseService(courseRepository: CourseRepository, userService
 
     const hasSemesterFilter = overlay.bySemester != null && overlay.bySemester.length > 0
     const hasDepartmentFilter = overlay.byDepartmentId != null && overlay.byDepartmentId.length > 0
+    const hasFacultyFilter = overlay.byFacultyId != null && overlay.byFacultyId.length > 0
     const hasSort = overlay.sortBy != null && overlay.sortBy.length > 0
 
     return {
       ...overlay,
       byIsStillTaught: overlay.byIsStillTaught ?? preset.byIsStillTaught,
       byDepartmentId: hasDepartmentFilter ? overlay.byDepartmentId : preset.byDepartmentId,
+      byFacultyId: hasFacultyFilter ? overlay.byFacultyId : preset.byFacultyId,
       bySemester: hasSemesterFilter ? overlay.bySemester : preset.bySemester,
       sortBy: hasSort ? overlay.sortBy : preset.sortBy,
     }
