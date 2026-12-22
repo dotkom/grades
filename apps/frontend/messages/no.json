@@ -89,6 +89,7 @@
     },
     "popularCoursesTitle": "Mest populære emner",
     "searchPlaceholder": "Søk etter emne eller emnekode...",
+    "loginHint": "<login>Logg inn</login> med Feide for å se emnene dine og anbefalinger til deg.",
     "myCourses": "Mine emner",
     "recommendedTitle": "Anbefalt for deg",
     "recommendedSubtitle": "Populære emner på {orgUnit}",
@@ -166,6 +167,11 @@
       "ALL": "Alle",
       "MINE": "Mine emner",
       "RECOMMENDED": "Anbefalt"
+    },
+    "loginPrompt": {
+      "login": "Logg inn",
+      "MINE": "Logg inn med Feide for å se emnene dine.",
+      "RECOMMENDED": "Logg inn med Feide for å se anbefalinger til deg."
     }
   },
   "CoursePage": {

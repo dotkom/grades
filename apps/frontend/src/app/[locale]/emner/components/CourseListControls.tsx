@@ -4,7 +4,7 @@ import { serializeCourseFilterQuery } from "@/app/[locale]/emner/course-filter-p
 import { useRouter } from "@/i18n/navigation"
 import { useTRPC } from "@/utils/trpc/client"
 import type { CourseRouter } from "@grades/backend"
-import { CourseListView, type PublicCourseFilterQuery } from "@grades/backend/course"
+import { CourseListView, doesCourseListViewRequireLogin, type PublicCourseFilterQuery } from "@grades/backend/course"
 import { Typography } from "@heroui/react"
 import { useInfiniteQuery } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
@@ -14,6 +14,7 @@ import { useDebounce, useDebouncedCallback } from "use-debounce"
 import { CourseFilterChips } from "./CourseFilterChips"
 import { CourseFilters } from "./CourseFilters"
 import { CourseList } from "./CourseList"
+import { CourseListLoginPrompt } from "./CourseListLoginPrompt"
 import { CourseListTabs } from "./CourseListTabs"
 import { CourseListToolbar } from "./CourseListToolbar"
 
@@ -80,6 +81,9 @@ export function CourseListControls({ defaultValues, initialPage, isLoggedIn }: P
   // If the filter is the same as the default values, we can use the initial page data.
   const isServerFilter = serializeCourseFilterQuery(filter) === serializeCourseFilterQuery(defaultValues)
 
+  const view = values.view ?? CourseListView.ALL
+  const loginRequiredView = isLoggedIn === false && doesCourseListViewRequireLogin(view) ? view : null
+
   const { data, fetchNextPage, isFetchingNextPage, hasNextPage, isFetching } = useInfiniteQuery(
     trpc.course.findCourses.infiniteQueryOptions(
       { filter, cursor: 0, limit: 20 },
@@ -87,13 +91,13 @@ export function CourseListControls({ defaultValues, initialPage, isLoggedIn }: P
         getNextPageParam: (lastPage) => lastPage.nextCursor,
         placeholderData: (previousData) => previousData,
         initialData: isServerFilter ? { pages: [initialPage], pageParams: [0] } : undefined,
+        enabled: loginRequiredView === null,
       }
     )
   )
 
   const courses = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data])
-  const isInitialPageEmpty = initialPage.items.length === 0
-  const view = values.view ?? CourseListView.ALL
+  const isInitialPageEmpty = isServerFilter === true && initialPage.items.length === 0
 
   return (
     <FormProvider {...form}>
@@ -102,27 +106,31 @@ export function CourseListControls({ defaultValues, initialPage, isLoggedIn }: P
           <Typography type="h1" className="text-xl font-bold tracking-tight sm:text-2xl">
             {t(`title.${view}`)}
           </Typography>
-          {isLoggedIn === true && <CourseListTabs />}
+          <CourseListTabs />
         </div>
-        <div className="flex w-full flex-col gap-6 md:flex-row md:items-start">
-          <div className="hidden md:block md:w-64 md:shrink-0">
-            <CourseFilters />
-          </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-5">
-            <div className="flex flex-col gap-2.5">
-              <CourseListToolbar />
-              <CourseFilterChips />
+        {loginRequiredView !== null ? (
+          <CourseListLoginPrompt view={loginRequiredView} />
+        ) : (
+          <div className="flex w-full flex-col gap-6 md:flex-row md:items-start">
+            <div className="hidden md:block md:w-64 md:shrink-0">
+              <CourseFilters />
             </div>
-            <CourseList
-              courses={courses}
-              fetchNextPage={fetchNextPage}
-              isFetchingNextPage={isFetchingNextPage}
-              hasNextPage={hasNextPage}
-              isFetching={isFetching}
-              isInitialPageEmpty={isInitialPageEmpty}
-            />
+            <div className="flex min-w-0 flex-1 flex-col gap-5">
+              <div className="flex flex-col gap-2.5">
+                <CourseListToolbar />
+                <CourseFilterChips />
+              </div>
+              <CourseList
+                courses={courses}
+                fetchNextPage={fetchNextPage}
+                isFetchingNextPage={isFetchingNextPage}
+                hasNextPage={hasNextPage}
+                isFetching={isFetching}
+                isInitialPageEmpty={isInitialPageEmpty}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </FormProvider>
   )

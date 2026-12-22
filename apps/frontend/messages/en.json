@@ -89,6 +89,7 @@
     },
     "popularCoursesTitle": "Most popular courses",
     "searchPlaceholder": "Search for a course or course code...",
+    "loginHint": "<login>Log in</login> with Feide to see your courses and recommendations for you.",
     "myCourses": "My courses",
     "recommendedTitle": "Recommended for you",
     "recommendedSubtitle": "Popular courses in {orgUnit}",
@@ -166,6 +167,11 @@
       "ALL": "All",
       "MINE": "My courses",
       "RECOMMENDED": "Recommended"
+    },
+    "loginPrompt": {
+      "login": "Log in",
+      "MINE": "Log in with Feide to see your courses.",
+      "RECOMMENDED": "Log in with Feide to see recommendations for you."
     }
   },
   "CoursePage": {
