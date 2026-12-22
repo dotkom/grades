@@ -8,6 +8,7 @@ import { getAuthSession } from "../lib/get-auth-session"
 import { CourseCard } from "./components/CourseCard/CourseCard"
 import { CourseAutocomplete } from "./components/course-autocomplete/CourseAutocomplete"
 import { serializeCourseFilterQuery } from "./emner/course-filter-parsers"
+import { FrontpageLoginHint } from "./frontpage-login-hint"
 
 export default async function App() {
   const t = await getTranslations()
@@ -75,14 +76,14 @@ export default async function App() {
 
   return (
     <div className="mt-0 flex flex-col gap-10 sm:mt-4 sm:gap-16">
-      <HeroSection />
+      <HeroSection isLoggedIn={isLoggedIn} />
 
       <div className="flex flex-col">{courseSections}</div>
     </div>
   )
 }
 
-const HeroSection = async () => {
+const HeroSection = async ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const t = await getTranslations()
 
   return (
@@ -99,12 +100,15 @@ const HeroSection = async () => {
         </Paragraph>
       </div>
 
-      <CourseAutocomplete
-        defaultValues={{}}
-        placeholder={t("Frontpage.searchPlaceholder")}
-        className="w-full max-w-[46rem]"
-        size="lg"
-      />
+      <div className="flex w-full max-w-[46rem] flex-col gap-2.5">
+        <CourseAutocomplete
+          defaultValues={{}}
+          placeholder={t("Frontpage.searchPlaceholder")}
+          className="w-full"
+          size="lg"
+        />
+        {isLoggedIn === false && <FrontpageLoginHint />}
+      </div>
     </div>
   )
 }
@@ -149,7 +153,11 @@ const CourseSection = async ({
           <Typography type="h2" className="text-xl font-semibold">
             {title}
           </Typography>
-          {hasDescription && <p className="text-xs leading-4 text-muted sm:text-sm sm:leading-5">{description}</p>}
+          {hasDescription && (
+            <Paragraph size="sm" color="muted" className="text-xs leading-4 sm:text-sm sm:leading-5">
+              {description}
+            </Paragraph>
+          )}
         </div>
         <Link
           href={seeMoreHref}

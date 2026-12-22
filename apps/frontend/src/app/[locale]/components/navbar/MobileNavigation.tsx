@@ -3,11 +3,12 @@
 import { signOut } from "@/app/lib/auth-client"
 import { useAuthSession } from "@/app/lib/auth-session"
 import { setLocalePreferenceCookie } from "@/i18n/locale-preference"
-import { Link, usePathname, useRouter } from "@/i18n/navigation"
+import { Link, usePathname, useRouter, withSearchParams } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
 import { Button, cn, Popover, Separator } from "@heroui/react"
 import { IconDeviceMobile, IconLogout, IconMenu2, IconMoon, IconPalette, IconSun, IconWorld } from "@tabler/icons-react"
 import { useLocale, useTranslations } from "next-intl"
+import { useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useState } from "react"
 
@@ -25,6 +26,7 @@ export const MobileNavigation = () => {
   const tTheme = useTranslations("ThemePopover")
   const tLocale = useTranslations("LocalePopover")
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const locale = useLocale()
   const { theme, setTheme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
@@ -47,7 +49,7 @@ export const MobileNavigation = () => {
     }
 
     setLocalePreferenceCookie(newLocale)
-    router.replace({ pathname }, { locale: newLocale, scroll: false })
+    router.replace(withSearchParams(pathname, searchParams), { locale: newLocale, scroll: false })
   }
 
   const { isSignedIn } = useAuthSession()

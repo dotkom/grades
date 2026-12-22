@@ -7,10 +7,10 @@ import type { Metadata } from "next"
 import { hasLocale } from "next-intl"
 import { getTranslations } from "next-intl/server"
 import { createLoader } from "nuqs/server"
-import { applyCourseListView, CourseListView } from "@grades/backend/course"
+import { CourseListView, doesCourseListViewRequireLogin } from "@grades/backend/course"
+import { getAuthSession } from "@/app/lib/get-auth-session"
 import { CourseListControls } from "./components/CourseListControls"
 import { ScrollToTop } from "./components/ScrollToTop"
-import { getAuthSession } from "@/app/lib/get-auth-session"
 import { CourseFilterParsers, parseCourseFilterSearchParams } from "./course-filter-parsers"
 
 const loadSearchParams = createLoader(CourseFilterParsers)
@@ -24,12 +24,15 @@ export default async function CourseListPage({
   const parsed = loadSearchParams(sp)
   const authSession = await getAuthSession()
   const isLoggedIn = authSession !== null
-  const parsedFilter = parseCourseFilterSearchParams(parsed)
-  const filterQuery = isLoggedIn === true ? parsedFilter : applyCourseListView(parsedFilter, CourseListView.ALL)
+  const filterQuery = parseCourseFilterSearchParams(parsed)
+  const view = filterQuery.view ?? CourseListView.ALL
+  const isLoginRequired = isLoggedIn === false && doesCourseListViewRequireLogin(view)
 
-  const initialPage = await server.course.findCourses.query({
-    filter: filterQuery,
-  })
+  const initialPage = isLoginRequired
+    ? { items: [], nextCursor: undefined }
+    : await server.course.findCourses.query({
+        filter: filterQuery,
+      })
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6">

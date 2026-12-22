@@ -206,6 +206,18 @@ export const CourseListViewSchema = z.enum(["ALL", "MINE", "RECOMMENDED"])
 export const CourseListView = CourseListViewSchema.enum
 export type CourseListView = z.infer<typeof CourseListViewSchema>
 
+export function doesCourseListViewRequireLogin(
+  view: CourseListView
+): view is typeof CourseListView.MINE | typeof CourseListView.RECOMMENDED {
+  switch (view) {
+    case CourseListView.ALL:
+      return false
+    case CourseListView.MINE:
+    case CourseListView.RECOMMENDED:
+      return true
+  }
+}
+
 export const PublicCourseFilterQuerySchema = CourseFilterQuerySchema.omit({
   byUserEnrollment: true,
   byExcludedCourseId: true,

@@ -11,7 +11,7 @@ import { IconListDetails, IconPuzzle, IconSchool } from "@tabler/icons-react"
 import { useTranslations } from "next-intl"
 import { useFormContext, useWatch } from "react-hook-form"
 
-const VIEW_ICON = {
+export const VIEW_ICON = {
   [CourseListView.ALL]: IconListDetails,
   [CourseListView.MINE]: IconSchool,
   [CourseListView.RECOMMENDED]: IconPuzzle,
