@@ -35,7 +35,6 @@
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "sync": "dotenv -o -- tsx --import ./runtime.mjs src/sync/sync.ts",
-    "migrate-old-grades-data": "dotenv -o -- tsx --import ./runtime.mjs src/scripts/migrate-old-grades-data.ts",
     "seed-aliases": "dotenv -o -- tsx --import ./runtime.mjs src/scripts/seed-aliases.ts",
     "recalculate-course-statistics": "dotenv -o -- tsx --import ./runtime.mjs src/scripts/recalculate-course-statistics.ts"
   },

@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Course: 'Course',
+  CourseOffering: 'CourseOffering',
   GradeDistribution: 'GradeDistribution',
   Faculty: 'Faculty',
   Department: 'Department',
@@ -87,32 +88,15 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const CourseScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  nameNo: 'nameNo',
-  nameEn: 'nameEn',
-  credits: 'credits',
-  studyLevel: 'studyLevel',
   gradeType: 'gradeType',
   firstYearTaught: 'firstYearTaught',
   lastYearTaught: 'lastYearTaught',
-  contentNo: 'contentNo',
-  contentEn: 'contentEn',
-  teachingMethodsNo: 'teachingMethodsNo',
-  teachingMethodsEn: 'teachingMethodsEn',
-  learningOutcomesNo: 'learningOutcomesNo',
-  learningOutcomesEn: 'learningOutcomesEn',
-  examTypeNo: 'examTypeNo',
-  examTypeEn: 'examTypeEn',
   candidateCount: 'candidateCount',
   averageGradeLastThreeYears: 'averageGradeLastThreeYears',
   passRateLastThreeYears: 'passRateLastThreeYears',
+  latestYearCheckedForNtnuData: 'latestYearCheckedForNtnuData',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  taughtSemesters: 'taughtSemesters',
-  teachingLanguages: 'teachingLanguages',
-  campuses: 'campuses',
-  facultyId: 'facultyId',
-  departmentId: 'departmentId',
-  latestYearCheckedForNtnuData: 'latestYearCheckedForNtnuData'
+  updatedAt: 'updatedAt'
 } as const
 
 export type CourseScalarFieldEnum = (typeof CourseScalarFieldEnum)[keyof typeof CourseScalarFieldEnum]
@@ -124,6 +108,34 @@ export const RelationLoadStrategy = {
 } as const
 
 export type RelationLoadStrategy = (typeof RelationLoadStrategy)[keyof typeof RelationLoadStrategy]
+
+
+export const CourseOfferingScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  academicYear: 'academicYear',
+  nameNo: 'nameNo',
+  nameEn: 'nameEn',
+  credits: 'credits',
+  studyLevel: 'studyLevel',
+  contentNo: 'contentNo',
+  contentEn: 'contentEn',
+  teachingMethodsNo: 'teachingMethodsNo',
+  teachingMethodsEn: 'teachingMethodsEn',
+  learningOutcomesNo: 'learningOutcomesNo',
+  learningOutcomesEn: 'learningOutcomesEn',
+  examTypeNo: 'examTypeNo',
+  examTypeEn: 'examTypeEn',
+  taughtSemesters: 'taughtSemesters',
+  teachingLanguages: 'teachingLanguages',
+  campuses: 'campuses',
+  facultyId: 'facultyId',
+  departmentId: 'departmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseOfferingScalarFieldEnum = (typeof CourseOfferingScalarFieldEnum)[keyof typeof CourseOfferingScalarFieldEnum]
 
 
 export const GradeDistributionScalarFieldEnum = {

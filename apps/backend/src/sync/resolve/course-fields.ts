@@ -1,14 +1,19 @@
+import { getCurrentAcademicYear } from "@grades/utils"
 import type { CourseCampus, StudyLevel, TeachingLanguage } from "@grades/backend/course"
 import type {
   CourseCode,
+  CourseOffering,
+  CourseOfferingWrite,
   CourseWrite,
   Department,
   Faculty,
   GradeType,
   Semester,
 } from "../../modules/course/course-types"
+import { SemesterSchema, StudyLevelSchema } from "../../modules/course/course-types"
 import type { DbhCourseRecord } from "../dbh/dbh-types"
-import type { NtnuCourseScrapeResult } from "../ntnu/ntnu-course-page-scraper"
+import type { NtnuCourse } from "../ntnu/course-page-parser"
+import type { NtnuCourseAcademicYearPageScrapeResult, NtnuCourseScrapeResult } from "../ntnu/ntnu-course-page-scraper"
 
 export type CourseSyncData = {
   code: CourseCode
@@ -16,20 +21,23 @@ export type CourseSyncData = {
   ntnuCourse: NtnuCourseScrapeResult
   taughtFrom: number
   taughtTo: number | null
-  faculty: Faculty | undefined
-  department: Department | undefined
+  faculties: Faculty[]
+  departments: Department[]
   gradeType: GradeType
+  existingOfferings: CourseOffering[]
 }
 
 export function buildCourseUpdatePatch(data: CourseSyncData): Partial<CourseWrite> {
-  const resolved = resolveCourseSourceData(data.dbhCourseRecords, data.ntnuCourse)
+  const courseOfferings = buildCourseOfferingWrites(data)
 
   const updatePatch: Partial<CourseWrite> = {
-    ...resolved,
     firstYearTaught: data.taughtFrom > 0 ? data.taughtFrom : undefined,
     lastYearTaught: data.taughtTo,
-    facultyId: data.faculty?.id,
-    departmentId: data.department?.id,
+    gradeType: data.gradeType,
+  }
+
+  if (courseOfferings.length > 0) {
+    updatePatch.courseOfferings = courseOfferings
   }
 
   if (data.ntnuCourse.latestYearCheckedForNtnuData !== undefined) {
@@ -40,50 +48,116 @@ export function buildCourseUpdatePatch(data: CourseSyncData): Partial<CourseWrit
 }
 
 export function buildCourseCreateWrite(data: CourseSyncData): CourseWrite | null {
-  const resolved = resolveCourseSourceData(data.dbhCourseRecords, data.ntnuCourse)
+  const courseOfferings = buildCourseOfferingWrites(data)
+  const fallbackOffering = courseOfferings.length === 0 ? buildFallbackCourseOfferingWrite(data) : null
+  const offeringsToCreate = fallbackOffering === null ? courseOfferings : [fallbackOffering]
+  const latestOffering = offeringsToCreate.toSorted((left, right) => right.academicYear - left.academicYear).at(0)
 
-  if (!resolved.nameNo) {
+  if (latestOffering === undefined || latestOffering.nameNo === "") {
     return null
   }
 
   return {
     code: data.code,
-    nameNo: resolved.nameNo,
-    nameEn: resolved.nameEn ?? null,
-
-    facultyId: data.faculty?.id,
-    departmentId: data.department?.id,
-
     firstYearTaught: data.taughtFrom,
     lastYearTaught: data.taughtTo,
     gradeType: data.gradeType,
-
     averageGradeLastThreeYears: 0,
     passRateLastThreeYears: 0,
     candidateCount: 0,
-
-    credits: resolved.credits ?? null,
-    studyLevel: resolved.studyLevel ?? "UNKNOWN",
-    taughtSemesters: resolved.taughtSemesters ?? [],
-    teachingLanguages: resolved.teachingLanguages ?? [],
-    campuses: resolved.campuses ?? [],
-
-    contentNo: resolved.contentNo ?? null,
-    contentEn: resolved.contentEn ?? null,
-    learningOutcomesNo: resolved.learningOutcomesNo ?? null,
-    learningOutcomesEn: resolved.learningOutcomesEn ?? null,
-    teachingMethodsNo: resolved.teachingMethodsNo ?? null,
-    teachingMethodsEn: resolved.teachingMethodsEn ?? null,
-    examTypeNo: resolved.examTypeNo ?? null,
-    examTypeEn: resolved.examTypeEn ?? null,
-
     latestYearCheckedForNtnuData: data.ntnuCourse.latestYearCheckedForNtnuData ?? null,
+    courseOfferings: offeringsToCreate,
   }
 }
 
-type ResolvedCourseSourceData = Partial<
+function buildCourseOfferingWrites(data: CourseSyncData): CourseOfferingWrite[] {
+  return data.ntnuCourse.academicYearPageScrapeResults.flatMap((scrapeResult) => {
+    const offering = buildCourseOfferingWrite(data, scrapeResult)
+    if (offering === null) {
+      return []
+    }
+
+    return [offering]
+  })
+}
+
+function buildCourseOfferingWrite(
+  data: CourseSyncData,
+  scrapeResult: NtnuCourseAcademicYearPageScrapeResult
+): CourseOfferingWrite | null {
+  const existingOffering = data.existingOfferings.find(
+    (offering) => offering.academicYear === scrapeResult.academicYear
+  )
+  const dbhCourseRecordsForYear = getDbhCourseRecordsForAcademicYear(data.dbhCourseRecords, scrapeResult.academicYear)
+  const latestDbhCourseRecordForYear = getLatestDbhCourseRecord(dbhCourseRecordsForYear)
+  const latestDbhCourseRecord = getLatestDbhCourseRecord(data.dbhCourseRecords)
+  const resolved = resolveOfferingSourceData(
+    scrapeResult.no,
+    scrapeResult.en,
+    latestDbhCourseRecordForYear ?? latestDbhCourseRecord,
+    dbhCourseRecordsForYear,
+    existingOffering
+  )
+
+  const { faculty, department } = findFacultyAndDepartment(
+    latestDbhCourseRecordForYear ?? latestDbhCourseRecord,
+    data.faculties,
+    data.departments
+  )
+
+  return toCourseOfferingWrite(scrapeResult.academicYear, resolved, faculty, department, existingOffering)
+}
+
+function buildFallbackCourseOfferingWrite(data: CourseSyncData): CourseOfferingWrite | null {
+  const latestDbhCourseRecord = getLatestDbhCourseRecord(data.dbhCourseRecords)
+  const academicYear =
+    latestDbhCourseRecord === undefined
+      ? (data.taughtTo ?? getCurrentAcademicYear())
+      : getAcademicYearForDbhRecord(latestDbhCourseRecord)
+  const dbhCourseRecordsForYear = getDbhCourseRecordsForAcademicYear(data.dbhCourseRecords, academicYear)
+  const resolved = resolveOfferingSourceData(null, null, latestDbhCourseRecord, dbhCourseRecordsForYear, undefined)
+
+  const { faculty, department } = findFacultyAndDepartment(latestDbhCourseRecord, data.faculties, data.departments)
+
+  return toCourseOfferingWrite(academicYear, resolved, faculty, department)
+}
+
+function toCourseOfferingWrite(
+  academicYear: number,
+  resolved: ResolvedOfferingSourceData,
+  faculty: Faculty | undefined,
+  department: Department | undefined,
+  existingOffering?: CourseOffering
+): CourseOfferingWrite | null {
+  if (resolved.nameNo === undefined || resolved.nameNo === "") {
+    return null
+  }
+
+  return {
+    academicYear,
+    nameNo: resolved.nameNo,
+    nameEn: resolved.nameEn ?? existingOffering?.nameEn ?? null,
+    credits: resolved.credits ?? existingOffering?.credits ?? null,
+    studyLevel: resolved.studyLevel ?? existingOffering?.studyLevel ?? StudyLevelSchema.enum.UNKNOWN,
+    taughtSemesters: resolved.taughtSemesters ?? existingOffering?.taughtSemesters ?? [],
+    teachingLanguages: resolved.teachingLanguages ?? existingOffering?.teachingLanguages ?? [],
+    campuses: resolved.campuses ?? existingOffering?.campuses ?? [],
+    contentNo: resolved.contentNo ?? existingOffering?.contentNo ?? null,
+    contentEn: resolved.contentEn ?? existingOffering?.contentEn ?? null,
+    learningOutcomesNo: resolved.learningOutcomesNo ?? existingOffering?.learningOutcomesNo ?? null,
+    learningOutcomesEn: resolved.learningOutcomesEn ?? existingOffering?.learningOutcomesEn ?? null,
+    teachingMethodsNo: resolved.teachingMethodsNo ?? existingOffering?.teachingMethodsNo ?? null,
+    teachingMethodsEn: resolved.teachingMethodsEn ?? existingOffering?.teachingMethodsEn ?? null,
+    examTypeNo: resolved.examTypeNo ?? existingOffering?.examTypeNo ?? null,
+    examTypeEn: resolved.examTypeEn ?? existingOffering?.examTypeEn ?? null,
+    facultyId: faculty?.id ?? existingOffering?.facultyId ?? null,
+    departmentId: department?.id ?? existingOffering?.departmentId ?? null,
+  }
+}
+
+type ResolvedOfferingSourceData = Partial<
   Pick<
-    CourseWrite,
+    CourseOfferingWrite,
     | "nameNo"
     | "nameEn"
     | "credits"
@@ -105,31 +179,28 @@ type ResolvedCourseSourceData = Partial<
 /**
  * Merges data from DBH and NTNU, prioritizing data from NTNU
  */
-function resolveCourseSourceData(
-  dbhCourseRecords: DbhCourseRecord[],
-  ntnuCourse: NtnuCourseScrapeResult
-): ResolvedCourseSourceData {
-  const dbh = dbhCourseRecords.at(-1)
-  const no = ntnuCourse.no
-  const en = ntnuCourse.en
-
-  // Take all semesters from DBH course records for the latest year we have course records for, as DBH only returns one course record per semester per year
-  const dbhSemesters = getDbhSemestersForYear(dbh?.year, dbhCourseRecords)
+function resolveOfferingSourceData(
+  no: NtnuCourse | null,
+  en: NtnuCourse | null,
+  dbh: DbhCourseRecord | undefined,
+  dbhCourseRecordsForYear: DbhCourseRecord[],
+  existingOffering: CourseOffering | undefined
+): ResolvedOfferingSourceData {
+  const dbhSemesters = getDbhSemesters(dbhCourseRecordsForYear)
   const dbhTeachingLanguage = dbh?.teachingLanguage
 
   let studyLevel: StudyLevel | undefined
 
-  if (no && no.studyLevel !== "UNKNOWN") {
+  if (no !== null && no.studyLevel !== StudyLevelSchema.enum.UNKNOWN) {
     studyLevel = no.studyLevel
-  } else if (en && en.studyLevel !== "UNKNOWN") {
+  } else if (en !== null && en.studyLevel !== StudyLevelSchema.enum.UNKNOWN) {
     studyLevel = en.studyLevel
-  } else if (dbh && dbh.studyLevel !== "UNKNOWN") {
+  } else if (dbh !== undefined && dbh.studyLevel !== StudyLevelSchema.enum.UNKNOWN) {
     studyLevel = dbh.studyLevel
   }
 
   let taughtSemesters: Semester[] | undefined
-
-  const ntnuTaughtSemesters = getPreferredNtnuTaughtSemesters(ntnuCourse)
+  const ntnuTaughtSemesters = getPreferredNtnuTaughtSemesters(no, en)
 
   if (ntnuTaughtSemesters.length > 0) {
     taughtSemesters = ntnuTaughtSemesters
@@ -138,28 +209,28 @@ function resolveCourseSourceData(
   }
 
   // Summer is only for grades. A course is never officially taught in the summer
-  taughtSemesters = taughtSemesters?.filter((semester) => semester !== "SUMMER")
+  taughtSemesters = taughtSemesters?.filter((semester) => semester !== SemesterSchema.enum.SUMMER)
 
   let teachingLanguages: TeachingLanguage[] | undefined
 
-  if (no?.teachingLanguages.length) {
+  if (no !== null && no.teachingLanguages.length > 0) {
     teachingLanguages = no.teachingLanguages
-  } else if (en?.teachingLanguages.length) {
+  } else if (en !== null && en.teachingLanguages.length > 0) {
     teachingLanguages = en.teachingLanguages
-  } else if (dbhTeachingLanguage) {
+  } else if (dbhTeachingLanguage != null) {
     teachingLanguages = [dbhTeachingLanguage]
   }
 
   let campuses: CourseCampus[] | undefined
 
-  if (no?.campuses.length) {
+  if (no !== null && no.campuses.length > 0) {
     campuses = no.campuses
-  } else if (en?.campuses.length) {
+  } else if (en !== null && en.campuses.length > 0) {
     campuses = en.campuses
   }
 
   return {
-    nameNo: no?.name || dbh?.nameNo || undefined,
+    nameNo: no?.name || dbh?.nameNo || existingOffering?.nameNo || undefined,
     nameEn: en?.name || undefined,
     credits: no?.credits ?? en?.credits ?? dbh?.credits ?? undefined,
     studyLevel,
@@ -177,21 +248,9 @@ function resolveCourseSourceData(
   }
 }
 
-function getDbhSemestersForYear(year: number | undefined, dbhCourseRecords: DbhCourseRecord[]): Semester[] {
-  if (!year || dbhCourseRecords.length === 0) {
-    return []
-  }
-
-  const relevantCourseRecords = dbhCourseRecords.filter((record) => record.year === year && record.semester !== null)
-
-  const semesters = relevantCourseRecords.map((record) => record.semester as Semester)
-
-  return Array.from(new Set(semesters))
-}
-
-export function getPreferredNtnuTaughtSemesters(ntnuCourse: NtnuCourseScrapeResult): Semester[] {
-  const taughtSemestersNo = ntnuCourse.no?.taughtSemesters ?? []
-  const taughtSemestersEn = ntnuCourse.en?.taughtSemesters ?? []
+function getPreferredNtnuTaughtSemesters(no: NtnuCourse | null, en: NtnuCourse | null): Semester[] {
+  const taughtSemestersNo = no?.taughtSemesters ?? []
+  const taughtSemestersEn = en?.taughtSemesters ?? []
 
   if (taughtSemestersNo.length > 0) {
     return taughtSemestersNo
@@ -200,4 +259,71 @@ export function getPreferredNtnuTaughtSemesters(ntnuCourse: NtnuCourseScrapeResu
   }
 
   return []
+}
+
+function getDbhCourseRecordsForAcademicYear(dbhCourseRecords: DbhCourseRecord[], academicYear: number) {
+  return dbhCourseRecords.filter((record) => getAcademicYearForDbhRecord(record) === academicYear)
+}
+
+function getAcademicYearForDbhRecord(record: DbhCourseRecord): number {
+  if (record.semester === SemesterSchema.enum.SPRING) {
+    return record.year - 1
+  }
+
+  return record.year
+}
+
+function getLatestDbhCourseRecord(dbhCourseRecords: DbhCourseRecord[]): DbhCourseRecord | undefined {
+  return dbhCourseRecords.toSorted(compareDbhCourseRecords).at(-1)
+}
+
+function compareDbhCourseRecords(left: DbhCourseRecord, right: DbhCourseRecord): number {
+  if (left.year !== right.year) {
+    return left.year - right.year
+  }
+
+  return getSemesterSortValue(left.semester) - getSemesterSortValue(right.semester)
+}
+
+function getSemesterSortValue(semester: DbhCourseRecord["semester"]): number {
+  if (semester === SemesterSchema.enum.SPRING) {
+    return 1
+  }
+
+  if (semester === SemesterSchema.enum.SUMMER) {
+    return 2
+  }
+
+  if (semester === SemesterSchema.enum.AUTUMN) {
+    return 3
+  }
+
+  return 0
+}
+
+function getDbhSemesters(dbhCourseRecords: DbhCourseRecord[]): Semester[] {
+  const semesters = dbhCourseRecords.flatMap((record) => {
+    if (record.semester === null) {
+      return []
+    }
+
+    return [record.semester]
+  })
+
+  return Array.from(new Set(semesters))
+}
+
+function findFacultyAndDepartment(
+  dbhCourseRecord: DbhCourseRecord | undefined,
+  faculties: Faculty[],
+  departments: Department[]
+) {
+  if (dbhCourseRecord === undefined) {
+    return { faculty: undefined, department: undefined }
+  }
+
+  return {
+    faculty: faculties.find((faculty) => faculty.code === dbhCourseRecord.facultyCode),
+    department: departments.find((department) => department.code === dbhCourseRecord.departmentCode),
+  }
 }

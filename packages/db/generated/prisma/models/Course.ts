@@ -27,7 +27,6 @@ export type AggregateCourse = {
 }
 
 export type CourseAvgAggregateOutputType = {
-  credits: number | null
   firstYearTaught: number | null
   lastYearTaught: number | null
   candidateCount: number | null
@@ -37,7 +36,6 @@ export type CourseAvgAggregateOutputType = {
 }
 
 export type CourseSumAggregateOutputType = {
-  credits: number | null
   firstYearTaught: number | null
   lastYearTaught: number | null
   candidateCount: number | null
@@ -49,94 +47,48 @@ export type CourseSumAggregateOutputType = {
 export type CourseMinAggregateOutputType = {
   id: string | null
   code: string | null
-  nameNo: string | null
-  nameEn: string | null
-  credits: number | null
-  studyLevel: $Enums.StudyLevel | null
   gradeType: $Enums.GradeType | null
   firstYearTaught: number | null
   lastYearTaught: number | null
-  contentNo: string | null
-  contentEn: string | null
-  teachingMethodsNo: string | null
-  teachingMethodsEn: string | null
-  learningOutcomesNo: string | null
-  learningOutcomesEn: string | null
-  examTypeNo: string | null
-  examTypeEn: string | null
   candidateCount: number | null
   averageGradeLastThreeYears: number | null
   passRateLastThreeYears: number | null
+  latestYearCheckedForNtnuData: number | null
   createdAt: Date | null
   updatedAt: Date | null
-  facultyId: string | null
-  departmentId: string | null
-  latestYearCheckedForNtnuData: number | null
 }
 
 export type CourseMaxAggregateOutputType = {
   id: string | null
   code: string | null
-  nameNo: string | null
-  nameEn: string | null
-  credits: number | null
-  studyLevel: $Enums.StudyLevel | null
   gradeType: $Enums.GradeType | null
   firstYearTaught: number | null
   lastYearTaught: number | null
-  contentNo: string | null
-  contentEn: string | null
-  teachingMethodsNo: string | null
-  teachingMethodsEn: string | null
-  learningOutcomesNo: string | null
-  learningOutcomesEn: string | null
-  examTypeNo: string | null
-  examTypeEn: string | null
   candidateCount: number | null
   averageGradeLastThreeYears: number | null
   passRateLastThreeYears: number | null
+  latestYearCheckedForNtnuData: number | null
   createdAt: Date | null
   updatedAt: Date | null
-  facultyId: string | null
-  departmentId: string | null
-  latestYearCheckedForNtnuData: number | null
 }
 
 export type CourseCountAggregateOutputType = {
   id: number
   code: number
-  nameNo: number
-  nameEn: number
-  credits: number
-  studyLevel: number
   gradeType: number
   firstYearTaught: number
   lastYearTaught: number
-  contentNo: number
-  contentEn: number
-  teachingMethodsNo: number
-  teachingMethodsEn: number
-  learningOutcomesNo: number
-  learningOutcomesEn: number
-  examTypeNo: number
-  examTypeEn: number
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData: number
   createdAt: number
   updatedAt: number
-  taughtSemesters: number
-  teachingLanguages: number
-  campuses: number
-  facultyId: number
-  departmentId: number
-  latestYearCheckedForNtnuData: number
   _all: number
 }
 
 
 export type CourseAvgAggregateInputType = {
-  credits?: true
   firstYearTaught?: true
   lastYearTaught?: true
   candidateCount?: true
@@ -146,7 +98,6 @@ export type CourseAvgAggregateInputType = {
 }
 
 export type CourseSumAggregateInputType = {
-  credits?: true
   firstYearTaught?: true
   lastYearTaught?: true
   candidateCount?: true
@@ -158,88 +109,43 @@ export type CourseSumAggregateInputType = {
 export type CourseMinAggregateInputType = {
   id?: true
   code?: true
-  nameNo?: true
-  nameEn?: true
-  credits?: true
-  studyLevel?: true
   gradeType?: true
   firstYearTaught?: true
   lastYearTaught?: true
-  contentNo?: true
-  contentEn?: true
-  teachingMethodsNo?: true
-  teachingMethodsEn?: true
-  learningOutcomesNo?: true
-  learningOutcomesEn?: true
-  examTypeNo?: true
-  examTypeEn?: true
   candidateCount?: true
   averageGradeLastThreeYears?: true
   passRateLastThreeYears?: true
+  latestYearCheckedForNtnuData?: true
   createdAt?: true
   updatedAt?: true
-  facultyId?: true
-  departmentId?: true
-  latestYearCheckedForNtnuData?: true
 }
 
 export type CourseMaxAggregateInputType = {
   id?: true
   code?: true
-  nameNo?: true
-  nameEn?: true
-  credits?: true
-  studyLevel?: true
   gradeType?: true
   firstYearTaught?: true
   lastYearTaught?: true
-  contentNo?: true
-  contentEn?: true
-  teachingMethodsNo?: true
-  teachingMethodsEn?: true
-  learningOutcomesNo?: true
-  learningOutcomesEn?: true
-  examTypeNo?: true
-  examTypeEn?: true
   candidateCount?: true
   averageGradeLastThreeYears?: true
   passRateLastThreeYears?: true
+  latestYearCheckedForNtnuData?: true
   createdAt?: true
   updatedAt?: true
-  facultyId?: true
-  departmentId?: true
-  latestYearCheckedForNtnuData?: true
 }
 
 export type CourseCountAggregateInputType = {
   id?: true
   code?: true
-  nameNo?: true
-  nameEn?: true
-  credits?: true
-  studyLevel?: true
   gradeType?: true
   firstYearTaught?: true
   lastYearTaught?: true
-  contentNo?: true
-  contentEn?: true
-  teachingMethodsNo?: true
-  teachingMethodsEn?: true
-  learningOutcomesNo?: true
-  learningOutcomesEn?: true
-  examTypeNo?: true
-  examTypeEn?: true
   candidateCount?: true
   averageGradeLastThreeYears?: true
   passRateLastThreeYears?: true
+  latestYearCheckedForNtnuData?: true
   createdAt?: true
   updatedAt?: true
-  taughtSemesters?: true
-  teachingLanguages?: true
-  campuses?: true
-  facultyId?: true
-  departmentId?: true
-  latestYearCheckedForNtnuData?: true
   _all?: true
 }
 
@@ -332,32 +238,15 @@ export type CourseGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type CourseGroupByOutputType = {
   id: string
   code: string
-  nameNo: string
-  nameEn: string | null
-  credits: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught: number | null
-  contentNo: string | null
-  contentEn: string | null
-  teachingMethodsNo: string | null
-  teachingMethodsEn: string | null
-  learningOutcomesNo: string | null
-  learningOutcomesEn: string | null
-  examTypeNo: string | null
-  examTypeEn: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData: number | null
   createdAt: Date
   updatedAt: Date
-  taughtSemesters: $Enums.Semester[]
-  teachingLanguages: $Enums.TeachingLanguage[]
-  campuses: $Enums.Campus[]
-  facultyId: string | null
-  departmentId: string | null
-  latestYearCheckedForNtnuData: number | null
   _count: CourseCountAggregateOutputType | null
   _avg: CourseAvgAggregateOutputType | null
   _sum: CourseSumAggregateOutputType | null
@@ -386,77 +275,41 @@ export type CourseWhereInput = {
   NOT?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
   id?: Prisma.StringFilter<"Course"> | string
   code?: Prisma.StringFilter<"Course"> | string
-  nameNo?: Prisma.StringFilter<"Course"> | string
-  nameEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  credits?: Prisma.FloatNullableFilter<"Course"> | number | null
-  studyLevel?: Prisma.EnumStudyLevelFilter<"Course"> | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFilter<"Course"> | $Enums.GradeType
   firstYearTaught?: Prisma.IntFilter<"Course"> | number
   lastYearTaught?: Prisma.IntNullableFilter<"Course"> | number | null
-  contentNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  contentEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  teachingMethodsNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  teachingMethodsEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  learningOutcomesNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  learningOutcomesEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  examTypeNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  examTypeEn?: Prisma.StringNullableFilter<"Course"> | string | null
   candidateCount?: Prisma.IntFilter<"Course"> | number
   averageGradeLastThreeYears?: Prisma.FloatFilter<"Course"> | number
   passRateLastThreeYears?: Prisma.FloatFilter<"Course"> | number
+  latestYearCheckedForNtnuData?: Prisma.IntNullableFilter<"Course"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
-  taughtSemesters?: Prisma.EnumSemesterNullableListFilter<"Course">
-  teachingLanguages?: Prisma.EnumTeachingLanguageNullableListFilter<"Course">
-  campuses?: Prisma.EnumCampusNullableListFilter<"Course">
-  facultyId?: Prisma.StringNullableFilter<"Course"> | string | null
-  departmentId?: Prisma.StringNullableFilter<"Course"> | string | null
-  latestYearCheckedForNtnuData?: Prisma.IntNullableFilter<"Course"> | number | null
+  courseOfferings?: Prisma.CourseOfferingListRelationFilter
   gradeDistributions?: Prisma.GradeDistributionListRelationFilter
-  creditReductions?: Prisma.CreditReductionListRelationFilter
-  creditReductionsAsOverlap?: Prisma.CreditReductionListRelationFilter
   aliases?: Prisma.CourseAliasListRelationFilter
   userCourses?: Prisma.UserCourseListRelationFilter
-  faculty?: Prisma.XOR<Prisma.FacultyNullableScalarRelationFilter, Prisma.FacultyWhereInput> | null
-  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  creditReductions?: Prisma.CreditReductionListRelationFilter
+  creditReductionsAsOverlap?: Prisma.CreditReductionListRelationFilter
 }
 
 export type CourseOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
-  nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  credits?: Prisma.SortOrderInput | Prisma.SortOrder
-  studyLevel?: Prisma.SortOrder
   gradeType?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrderInput | Prisma.SortOrder
-  contentNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  contentEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  teachingMethodsNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  teachingMethodsEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  learningOutcomesNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  learningOutcomesEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  examTypeNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  examTypeEn?: Prisma.SortOrderInput | Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
   averageGradeLastThreeYears?: Prisma.SortOrder
   passRateLastThreeYears?: Prisma.SortOrder
+  latestYearCheckedForNtnuData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  taughtSemesters?: Prisma.SortOrder
-  teachingLanguages?: Prisma.SortOrder
-  campuses?: Prisma.SortOrder
-  facultyId?: Prisma.SortOrderInput | Prisma.SortOrder
-  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  latestYearCheckedForNtnuData?: Prisma.SortOrderInput | Prisma.SortOrder
+  courseOfferings?: Prisma.CourseOfferingOrderByRelationAggregateInput
   gradeDistributions?: Prisma.GradeDistributionOrderByRelationAggregateInput
-  creditReductions?: Prisma.CreditReductionOrderByRelationAggregateInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionOrderByRelationAggregateInput
   aliases?: Prisma.CourseAliasOrderByRelationAggregateInput
   userCourses?: Prisma.UserCourseOrderByRelationAggregateInput
-  faculty?: Prisma.FacultyOrderByWithRelationInput
-  department?: Prisma.DepartmentOrderByWithRelationInput
+  creditReductions?: Prisma.CreditReductionOrderByRelationAggregateInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionOrderByRelationAggregateInput
 }
 
 export type CourseWhereUniqueInput = Prisma.AtLeast<{
@@ -465,70 +318,35 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
   OR?: Prisma.CourseWhereInput[]
   NOT?: Prisma.CourseWhereInput | Prisma.CourseWhereInput[]
-  nameNo?: Prisma.StringFilter<"Course"> | string
-  nameEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  credits?: Prisma.FloatNullableFilter<"Course"> | number | null
-  studyLevel?: Prisma.EnumStudyLevelFilter<"Course"> | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFilter<"Course"> | $Enums.GradeType
   firstYearTaught?: Prisma.IntFilter<"Course"> | number
   lastYearTaught?: Prisma.IntNullableFilter<"Course"> | number | null
-  contentNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  contentEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  teachingMethodsNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  teachingMethodsEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  learningOutcomesNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  learningOutcomesEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  examTypeNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  examTypeEn?: Prisma.StringNullableFilter<"Course"> | string | null
   candidateCount?: Prisma.IntFilter<"Course"> | number
   averageGradeLastThreeYears?: Prisma.FloatFilter<"Course"> | number
   passRateLastThreeYears?: Prisma.FloatFilter<"Course"> | number
+  latestYearCheckedForNtnuData?: Prisma.IntNullableFilter<"Course"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
-  taughtSemesters?: Prisma.EnumSemesterNullableListFilter<"Course">
-  teachingLanguages?: Prisma.EnumTeachingLanguageNullableListFilter<"Course">
-  campuses?: Prisma.EnumCampusNullableListFilter<"Course">
-  facultyId?: Prisma.StringNullableFilter<"Course"> | string | null
-  departmentId?: Prisma.StringNullableFilter<"Course"> | string | null
-  latestYearCheckedForNtnuData?: Prisma.IntNullableFilter<"Course"> | number | null
+  courseOfferings?: Prisma.CourseOfferingListRelationFilter
   gradeDistributions?: Prisma.GradeDistributionListRelationFilter
-  creditReductions?: Prisma.CreditReductionListRelationFilter
-  creditReductionsAsOverlap?: Prisma.CreditReductionListRelationFilter
   aliases?: Prisma.CourseAliasListRelationFilter
   userCourses?: Prisma.UserCourseListRelationFilter
-  faculty?: Prisma.XOR<Prisma.FacultyNullableScalarRelationFilter, Prisma.FacultyWhereInput> | null
-  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
+  creditReductions?: Prisma.CreditReductionListRelationFilter
+  creditReductionsAsOverlap?: Prisma.CreditReductionListRelationFilter
 }, "id" | "code">
 
 export type CourseOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
-  nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  credits?: Prisma.SortOrderInput | Prisma.SortOrder
-  studyLevel?: Prisma.SortOrder
   gradeType?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrderInput | Prisma.SortOrder
-  contentNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  contentEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  teachingMethodsNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  teachingMethodsEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  learningOutcomesNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  learningOutcomesEn?: Prisma.SortOrderInput | Prisma.SortOrder
-  examTypeNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  examTypeEn?: Prisma.SortOrderInput | Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
   averageGradeLastThreeYears?: Prisma.SortOrder
   passRateLastThreeYears?: Prisma.SortOrder
+  latestYearCheckedForNtnuData?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  taughtSemesters?: Prisma.SortOrder
-  teachingLanguages?: Prisma.SortOrder
-  campuses?: Prisma.SortOrder
-  facultyId?: Prisma.SortOrderInput | Prisma.SortOrder
-  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
-  latestYearCheckedForNtnuData?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CourseCountOrderByAggregateInput
   _avg?: Prisma.CourseAvgOrderByAggregateInput
   _max?: Prisma.CourseMaxOrderByAggregateInput
@@ -542,326 +360,154 @@ export type CourseScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CourseScalarWhereWithAggregatesInput | Prisma.CourseScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Course"> | string
   code?: Prisma.StringWithAggregatesFilter<"Course"> | string
-  nameNo?: Prisma.StringWithAggregatesFilter<"Course"> | string
-  nameEn?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  credits?: Prisma.FloatNullableWithAggregatesFilter<"Course"> | number | null
-  studyLevel?: Prisma.EnumStudyLevelWithAggregatesFilter<"Course"> | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeWithAggregatesFilter<"Course"> | $Enums.GradeType
   firstYearTaught?: Prisma.IntWithAggregatesFilter<"Course"> | number
   lastYearTaught?: Prisma.IntNullableWithAggregatesFilter<"Course"> | number | null
-  contentNo?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  contentEn?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  teachingMethodsNo?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  teachingMethodsEn?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  learningOutcomesNo?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  learningOutcomesEn?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  examTypeNo?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  examTypeEn?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
   candidateCount?: Prisma.IntWithAggregatesFilter<"Course"> | number
   averageGradeLastThreeYears?: Prisma.FloatWithAggregatesFilter<"Course"> | number
   passRateLastThreeYears?: Prisma.FloatWithAggregatesFilter<"Course"> | number
+  latestYearCheckedForNtnuData?: Prisma.IntNullableWithAggregatesFilter<"Course"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
-  taughtSemesters?: Prisma.EnumSemesterNullableListFilter<"Course">
-  teachingLanguages?: Prisma.EnumTeachingLanguageNullableListFilter<"Course">
-  campuses?: Prisma.EnumCampusNullableListFilter<"Course">
-  facultyId?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  departmentId?: Prisma.StringNullableWithAggregatesFilter<"Course"> | string | null
-  latestYearCheckedForNtnuData?: Prisma.IntNullableWithAggregatesFilter<"Course"> | number | null
 }
 
 export type CourseCreateInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
+  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
 }
 
 export type CourseUncheckedCreateInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
 }
 
 export type CourseUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
+  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
 }
 
 export type CourseUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
 }
 
 export type CourseCreateManyInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
 }
 
 export type CourseUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type CourseUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-}
-
-export type EnumSemesterNullableListFilter<$PrismaModel = never> = {
-  equals?: $Enums.Semester[] | Prisma.ListEnumSemesterFieldRefInput<$PrismaModel> | null
-  has?: $Enums.Semester | Prisma.EnumSemesterFieldRefInput<$PrismaModel> | null
-  hasEvery?: $Enums.Semester[] | Prisma.ListEnumSemesterFieldRefInput<$PrismaModel>
-  hasSome?: $Enums.Semester[] | Prisma.ListEnumSemesterFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
-export type EnumTeachingLanguageNullableListFilter<$PrismaModel = never> = {
-  equals?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel> | null
-  has?: $Enums.TeachingLanguage | Prisma.EnumTeachingLanguageFieldRefInput<$PrismaModel> | null
-  hasEvery?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  hasSome?: $Enums.TeachingLanguage[] | Prisma.ListEnumTeachingLanguageFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
-export type EnumCampusNullableListFilter<$PrismaModel = never> = {
-  equals?: $Enums.Campus[] | Prisma.ListEnumCampusFieldRefInput<$PrismaModel> | null
-  has?: $Enums.Campus | Prisma.EnumCampusFieldRefInput<$PrismaModel> | null
-  hasEvery?: $Enums.Campus[] | Prisma.ListEnumCampusFieldRefInput<$PrismaModel>
-  hasSome?: $Enums.Campus[] | Prisma.ListEnumCampusFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
 }
 
 export type CourseCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
-  nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrder
-  credits?: Prisma.SortOrder
-  studyLevel?: Prisma.SortOrder
   gradeType?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrder
-  contentNo?: Prisma.SortOrder
-  contentEn?: Prisma.SortOrder
-  teachingMethodsNo?: Prisma.SortOrder
-  teachingMethodsEn?: Prisma.SortOrder
-  learningOutcomesNo?: Prisma.SortOrder
-  learningOutcomesEn?: Prisma.SortOrder
-  examTypeNo?: Prisma.SortOrder
-  examTypeEn?: Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
   averageGradeLastThreeYears?: Prisma.SortOrder
   passRateLastThreeYears?: Prisma.SortOrder
+  latestYearCheckedForNtnuData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  taughtSemesters?: Prisma.SortOrder
-  teachingLanguages?: Prisma.SortOrder
-  campuses?: Prisma.SortOrder
-  facultyId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrder
-  latestYearCheckedForNtnuData?: Prisma.SortOrder
 }
 
 export type CourseAvgOrderByAggregateInput = {
-  credits?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
@@ -873,61 +519,32 @@ export type CourseAvgOrderByAggregateInput = {
 export type CourseMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
-  nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrder
-  credits?: Prisma.SortOrder
-  studyLevel?: Prisma.SortOrder
   gradeType?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrder
-  contentNo?: Prisma.SortOrder
-  contentEn?: Prisma.SortOrder
-  teachingMethodsNo?: Prisma.SortOrder
-  teachingMethodsEn?: Prisma.SortOrder
-  learningOutcomesNo?: Prisma.SortOrder
-  learningOutcomesEn?: Prisma.SortOrder
-  examTypeNo?: Prisma.SortOrder
-  examTypeEn?: Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
   averageGradeLastThreeYears?: Prisma.SortOrder
   passRateLastThreeYears?: Prisma.SortOrder
+  latestYearCheckedForNtnuData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  facultyId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrder
-  latestYearCheckedForNtnuData?: Prisma.SortOrder
 }
 
 export type CourseMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   code?: Prisma.SortOrder
-  nameNo?: Prisma.SortOrder
-  nameEn?: Prisma.SortOrder
-  credits?: Prisma.SortOrder
-  studyLevel?: Prisma.SortOrder
   gradeType?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrder
-  contentNo?: Prisma.SortOrder
-  contentEn?: Prisma.SortOrder
-  teachingMethodsNo?: Prisma.SortOrder
-  teachingMethodsEn?: Prisma.SortOrder
-  learningOutcomesNo?: Prisma.SortOrder
-  learningOutcomesEn?: Prisma.SortOrder
-  examTypeNo?: Prisma.SortOrder
-  examTypeEn?: Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
   averageGradeLastThreeYears?: Prisma.SortOrder
   passRateLastThreeYears?: Prisma.SortOrder
+  latestYearCheckedForNtnuData?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  facultyId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrder
-  latestYearCheckedForNtnuData?: Prisma.SortOrder
 }
 
 export type CourseSumOrderByAggregateInput = {
-  credits?: Prisma.SortOrder
   firstYearTaught?: Prisma.SortOrder
   lastYearTaught?: Prisma.SortOrder
   candidateCount?: Prisma.SortOrder
@@ -941,46 +558,8 @@ export type CourseScalarRelationFilter = {
   isNot?: Prisma.CourseWhereInput
 }
 
-export type CourseListRelationFilter = {
-  every?: Prisma.CourseWhereInput
-  some?: Prisma.CourseWhereInput
-  none?: Prisma.CourseWhereInput
-}
-
-export type CourseOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
-export type CourseCreatetaughtSemestersInput = {
-  set: $Enums.Semester[]
-}
-
-export type CourseCreateteachingLanguagesInput = {
-  set: $Enums.TeachingLanguage[]
-}
-
-export type CourseCreatecampusesInput = {
-  set: $Enums.Campus[]
-}
-
 export type StringFieldUpdateOperationsInput = {
   set?: string
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type EnumStudyLevelFieldUpdateOperationsInput = {
-  set?: $Enums.StudyLevel
 }
 
 export type EnumGradeTypeFieldUpdateOperationsInput = {
@@ -1015,19 +594,18 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type CourseUpdatetaughtSemestersInput = {
-  set?: $Enums.Semester[]
-  push?: $Enums.Semester | $Enums.Semester[]
+export type CourseCreateNestedOneWithoutCourseOfferingsInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseOfferingsInput, Prisma.CourseUncheckedCreateWithoutCourseOfferingsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseOfferingsInput
+  connect?: Prisma.CourseWhereUniqueInput
 }
 
-export type CourseUpdateteachingLanguagesInput = {
-  set?: $Enums.TeachingLanguage[]
-  push?: $Enums.TeachingLanguage | $Enums.TeachingLanguage[]
-}
-
-export type CourseUpdatecampusesInput = {
-  set?: $Enums.Campus[]
-  push?: $Enums.Campus | $Enums.Campus[]
+export type CourseUpdateOneRequiredWithoutCourseOfferingsNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutCourseOfferingsInput, Prisma.CourseUncheckedCreateWithoutCourseOfferingsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutCourseOfferingsInput
+  upsert?: Prisma.CourseUpsertWithoutCourseOfferingsInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutCourseOfferingsInput, Prisma.CourseUpdateWithoutCourseOfferingsInput>, Prisma.CourseUncheckedUpdateWithoutCourseOfferingsInput>
 }
 
 export type CourseCreateNestedOneWithoutGradeDistributionsInput = {
@@ -1042,90 +620,6 @@ export type CourseUpdateOneRequiredWithoutGradeDistributionsNestedInput = {
   upsert?: Prisma.CourseUpsertWithoutGradeDistributionsInput
   connect?: Prisma.CourseWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutGradeDistributionsInput, Prisma.CourseUpdateWithoutGradeDistributionsInput>, Prisma.CourseUncheckedUpdateWithoutGradeDistributionsInput>
-}
-
-export type CourseCreateNestedManyWithoutFacultyInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutFacultyInput, Prisma.CourseUncheckedCreateWithoutFacultyInput> | Prisma.CourseCreateWithoutFacultyInput[] | Prisma.CourseUncheckedCreateWithoutFacultyInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutFacultyInput | Prisma.CourseCreateOrConnectWithoutFacultyInput[]
-  createMany?: Prisma.CourseCreateManyFacultyInputEnvelope
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-}
-
-export type CourseUncheckedCreateNestedManyWithoutFacultyInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutFacultyInput, Prisma.CourseUncheckedCreateWithoutFacultyInput> | Prisma.CourseCreateWithoutFacultyInput[] | Prisma.CourseUncheckedCreateWithoutFacultyInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutFacultyInput | Prisma.CourseCreateOrConnectWithoutFacultyInput[]
-  createMany?: Prisma.CourseCreateManyFacultyInputEnvelope
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-}
-
-export type CourseUpdateManyWithoutFacultyNestedInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutFacultyInput, Prisma.CourseUncheckedCreateWithoutFacultyInput> | Prisma.CourseCreateWithoutFacultyInput[] | Prisma.CourseUncheckedCreateWithoutFacultyInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutFacultyInput | Prisma.CourseCreateOrConnectWithoutFacultyInput[]
-  upsert?: Prisma.CourseUpsertWithWhereUniqueWithoutFacultyInput | Prisma.CourseUpsertWithWhereUniqueWithoutFacultyInput[]
-  createMany?: Prisma.CourseCreateManyFacultyInputEnvelope
-  set?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  disconnect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  delete?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  update?: Prisma.CourseUpdateWithWhereUniqueWithoutFacultyInput | Prisma.CourseUpdateWithWhereUniqueWithoutFacultyInput[]
-  updateMany?: Prisma.CourseUpdateManyWithWhereWithoutFacultyInput | Prisma.CourseUpdateManyWithWhereWithoutFacultyInput[]
-  deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
-}
-
-export type CourseUncheckedUpdateManyWithoutFacultyNestedInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutFacultyInput, Prisma.CourseUncheckedCreateWithoutFacultyInput> | Prisma.CourseCreateWithoutFacultyInput[] | Prisma.CourseUncheckedCreateWithoutFacultyInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutFacultyInput | Prisma.CourseCreateOrConnectWithoutFacultyInput[]
-  upsert?: Prisma.CourseUpsertWithWhereUniqueWithoutFacultyInput | Prisma.CourseUpsertWithWhereUniqueWithoutFacultyInput[]
-  createMany?: Prisma.CourseCreateManyFacultyInputEnvelope
-  set?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  disconnect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  delete?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  update?: Prisma.CourseUpdateWithWhereUniqueWithoutFacultyInput | Prisma.CourseUpdateWithWhereUniqueWithoutFacultyInput[]
-  updateMany?: Prisma.CourseUpdateManyWithWhereWithoutFacultyInput | Prisma.CourseUpdateManyWithWhereWithoutFacultyInput[]
-  deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
-}
-
-export type CourseCreateNestedManyWithoutDepartmentInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutDepartmentInput, Prisma.CourseUncheckedCreateWithoutDepartmentInput> | Prisma.CourseCreateWithoutDepartmentInput[] | Prisma.CourseUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutDepartmentInput | Prisma.CourseCreateOrConnectWithoutDepartmentInput[]
-  createMany?: Prisma.CourseCreateManyDepartmentInputEnvelope
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-}
-
-export type CourseUncheckedCreateNestedManyWithoutDepartmentInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutDepartmentInput, Prisma.CourseUncheckedCreateWithoutDepartmentInput> | Prisma.CourseCreateWithoutDepartmentInput[] | Prisma.CourseUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutDepartmentInput | Prisma.CourseCreateOrConnectWithoutDepartmentInput[]
-  createMany?: Prisma.CourseCreateManyDepartmentInputEnvelope
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-}
-
-export type CourseUpdateManyWithoutDepartmentNestedInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutDepartmentInput, Prisma.CourseUncheckedCreateWithoutDepartmentInput> | Prisma.CourseCreateWithoutDepartmentInput[] | Prisma.CourseUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutDepartmentInput | Prisma.CourseCreateOrConnectWithoutDepartmentInput[]
-  upsert?: Prisma.CourseUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.CourseUpsertWithWhereUniqueWithoutDepartmentInput[]
-  createMany?: Prisma.CourseCreateManyDepartmentInputEnvelope
-  set?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  disconnect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  delete?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  update?: Prisma.CourseUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.CourseUpdateWithWhereUniqueWithoutDepartmentInput[]
-  updateMany?: Prisma.CourseUpdateManyWithWhereWithoutDepartmentInput | Prisma.CourseUpdateManyWithWhereWithoutDepartmentInput[]
-  deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
-}
-
-export type CourseUncheckedUpdateManyWithoutDepartmentNestedInput = {
-  create?: Prisma.XOR<Prisma.CourseCreateWithoutDepartmentInput, Prisma.CourseUncheckedCreateWithoutDepartmentInput> | Prisma.CourseCreateWithoutDepartmentInput[] | Prisma.CourseUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutDepartmentInput | Prisma.CourseCreateOrConnectWithoutDepartmentInput[]
-  upsert?: Prisma.CourseUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.CourseUpsertWithWhereUniqueWithoutDepartmentInput[]
-  createMany?: Prisma.CourseCreateManyDepartmentInputEnvelope
-  set?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  disconnect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  delete?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  connect?: Prisma.CourseWhereUniqueInput | Prisma.CourseWhereUniqueInput[]
-  update?: Prisma.CourseUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.CourseUpdateWithWhereUniqueWithoutDepartmentInput[]
-  updateMany?: Prisma.CourseUpdateManyWithWhereWithoutDepartmentInput | Prisma.CourseUpdateManyWithWhereWithoutDepartmentInput[]
-  deleteMany?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
 }
 
 export type CourseCreateNestedOneWithoutAliasesInput = {
@@ -1184,74 +678,134 @@ export type CourseUpdateOneRequiredWithoutUserCoursesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutUserCoursesInput, Prisma.CourseUpdateWithoutUserCoursesInput>, Prisma.CourseUncheckedUpdateWithoutUserCoursesInput>
 }
 
-export type CourseCreateWithoutGradeDistributionsInput = {
+export type CourseCreateWithoutCourseOfferingsInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
-  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
+  gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
+  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
+}
+
+export type CourseUncheckedCreateWithoutCourseOfferingsInput = {
+  id?: string
+  code: string
+  gradeType: $Enums.GradeType
+  firstYearTaught: number
+  lastYearTaught?: number | null
+  candidateCount: number
+  averageGradeLastThreeYears: number
+  passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
+  aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
+}
+
+export type CourseCreateOrConnectWithoutCourseOfferingsInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutCourseOfferingsInput, Prisma.CourseUncheckedCreateWithoutCourseOfferingsInput>
+}
+
+export type CourseUpsertWithoutCourseOfferingsInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutCourseOfferingsInput, Prisma.CourseUncheckedUpdateWithoutCourseOfferingsInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutCourseOfferingsInput, Prisma.CourseUncheckedCreateWithoutCourseOfferingsInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutCourseOfferingsInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutCourseOfferingsInput, Prisma.CourseUncheckedUpdateWithoutCourseOfferingsInput>
+}
+
+export type CourseUpdateWithoutCourseOfferingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
+  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
+  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
+  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
+  aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
+  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutCourseOfferingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
+  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
+  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
+  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
+  aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
+}
+
+export type CourseCreateWithoutGradeDistributionsInput = {
+  id?: string
+  code: string
+  gradeType: $Enums.GradeType
+  firstYearTaught: number
+  lastYearTaught?: number | null
+  candidateCount: number
+  averageGradeLastThreeYears: number
+  passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutCourseInput
+  aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
 }
 
 export type CourseUncheckedCreateWithoutGradeDistributionsInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
-  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
 }
 
 export type CourseCreateOrConnectWithoutGradeDistributionsInput = {
@@ -1273,367 +827,77 @@ export type CourseUpdateToOneWithWhereWithoutGradeDistributionsInput = {
 export type CourseUpdateWithoutGradeDistributionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
+  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutGradeDistributionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
-}
-
-export type CourseCreateWithoutFacultyInput = {
-  id?: string
-  code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
-  gradeType: $Enums.GradeType
-  firstYearTaught: number
-  lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
-  candidateCount: number
-  averageGradeLastThreeYears: number
-  passRateLastThreeYears: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
-  gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
-  aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
-  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
-}
-
-export type CourseUncheckedCreateWithoutFacultyInput = {
-  id?: string
-  code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
-  gradeType: $Enums.GradeType
-  firstYearTaught: number
-  lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
-  candidateCount: number
-  averageGradeLastThreeYears: number
-  passRateLastThreeYears: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
-  gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
-  aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
-  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
-}
-
-export type CourseCreateOrConnectWithoutFacultyInput = {
-  where: Prisma.CourseWhereUniqueInput
-  create: Prisma.XOR<Prisma.CourseCreateWithoutFacultyInput, Prisma.CourseUncheckedCreateWithoutFacultyInput>
-}
-
-export type CourseCreateManyFacultyInputEnvelope = {
-  data: Prisma.CourseCreateManyFacultyInput | Prisma.CourseCreateManyFacultyInput[]
-  skipDuplicates?: boolean
-}
-
-export type CourseUpsertWithWhereUniqueWithoutFacultyInput = {
-  where: Prisma.CourseWhereUniqueInput
-  update: Prisma.XOR<Prisma.CourseUpdateWithoutFacultyInput, Prisma.CourseUncheckedUpdateWithoutFacultyInput>
-  create: Prisma.XOR<Prisma.CourseCreateWithoutFacultyInput, Prisma.CourseUncheckedCreateWithoutFacultyInput>
-}
-
-export type CourseUpdateWithWhereUniqueWithoutFacultyInput = {
-  where: Prisma.CourseWhereUniqueInput
-  data: Prisma.XOR<Prisma.CourseUpdateWithoutFacultyInput, Prisma.CourseUncheckedUpdateWithoutFacultyInput>
-}
-
-export type CourseUpdateManyWithWhereWithoutFacultyInput = {
-  where: Prisma.CourseScalarWhereInput
-  data: Prisma.XOR<Prisma.CourseUpdateManyMutationInput, Prisma.CourseUncheckedUpdateManyWithoutFacultyInput>
-}
-
-export type CourseScalarWhereInput = {
-  AND?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
-  OR?: Prisma.CourseScalarWhereInput[]
-  NOT?: Prisma.CourseScalarWhereInput | Prisma.CourseScalarWhereInput[]
-  id?: Prisma.StringFilter<"Course"> | string
-  code?: Prisma.StringFilter<"Course"> | string
-  nameNo?: Prisma.StringFilter<"Course"> | string
-  nameEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  credits?: Prisma.FloatNullableFilter<"Course"> | number | null
-  studyLevel?: Prisma.EnumStudyLevelFilter<"Course"> | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFilter<"Course"> | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFilter<"Course"> | number
-  lastYearTaught?: Prisma.IntNullableFilter<"Course"> | number | null
-  contentNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  contentEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  teachingMethodsNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  teachingMethodsEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  learningOutcomesNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  learningOutcomesEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  examTypeNo?: Prisma.StringNullableFilter<"Course"> | string | null
-  examTypeEn?: Prisma.StringNullableFilter<"Course"> | string | null
-  candidateCount?: Prisma.IntFilter<"Course"> | number
-  averageGradeLastThreeYears?: Prisma.FloatFilter<"Course"> | number
-  passRateLastThreeYears?: Prisma.FloatFilter<"Course"> | number
-  createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
-  taughtSemesters?: Prisma.EnumSemesterNullableListFilter<"Course">
-  teachingLanguages?: Prisma.EnumTeachingLanguageNullableListFilter<"Course">
-  campuses?: Prisma.EnumCampusNullableListFilter<"Course">
-  facultyId?: Prisma.StringNullableFilter<"Course"> | string | null
-  departmentId?: Prisma.StringNullableFilter<"Course"> | string | null
-  latestYearCheckedForNtnuData?: Prisma.IntNullableFilter<"Course"> | number | null
-}
-
-export type CourseCreateWithoutDepartmentInput = {
-  id?: string
-  code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
-  gradeType: $Enums.GradeType
-  firstYearTaught: number
-  lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
-  candidateCount: number
-  averageGradeLastThreeYears: number
-  passRateLastThreeYears: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
-  gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
-  aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
-  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-}
-
-export type CourseUncheckedCreateWithoutDepartmentInput = {
-  id?: string
-  code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
-  gradeType: $Enums.GradeType
-  firstYearTaught: number
-  lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
-  candidateCount: number
-  averageGradeLastThreeYears: number
-  passRateLastThreeYears: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  latestYearCheckedForNtnuData?: number | null
-  gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
-  aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
-  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
-}
-
-export type CourseCreateOrConnectWithoutDepartmentInput = {
-  where: Prisma.CourseWhereUniqueInput
-  create: Prisma.XOR<Prisma.CourseCreateWithoutDepartmentInput, Prisma.CourseUncheckedCreateWithoutDepartmentInput>
-}
-
-export type CourseCreateManyDepartmentInputEnvelope = {
-  data: Prisma.CourseCreateManyDepartmentInput | Prisma.CourseCreateManyDepartmentInput[]
-  skipDuplicates?: boolean
-}
-
-export type CourseUpsertWithWhereUniqueWithoutDepartmentInput = {
-  where: Prisma.CourseWhereUniqueInput
-  update: Prisma.XOR<Prisma.CourseUpdateWithoutDepartmentInput, Prisma.CourseUncheckedUpdateWithoutDepartmentInput>
-  create: Prisma.XOR<Prisma.CourseCreateWithoutDepartmentInput, Prisma.CourseUncheckedCreateWithoutDepartmentInput>
-}
-
-export type CourseUpdateWithWhereUniqueWithoutDepartmentInput = {
-  where: Prisma.CourseWhereUniqueInput
-  data: Prisma.XOR<Prisma.CourseUpdateWithoutDepartmentInput, Prisma.CourseUncheckedUpdateWithoutDepartmentInput>
-}
-
-export type CourseUpdateManyWithWhereWithoutDepartmentInput = {
-  where: Prisma.CourseScalarWhereInput
-  data: Prisma.XOR<Prisma.CourseUpdateManyMutationInput, Prisma.CourseUncheckedUpdateManyWithoutDepartmentInput>
+  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
 }
 
 export type CourseCreateWithoutAliasesInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
-  userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
 
 export type CourseUncheckedCreateWithoutAliasesInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
+  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
-  userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutAliasesInput = {
@@ -1655,141 +919,77 @@ export type CourseUpdateToOneWithWhereWithoutAliasesInput = {
 export type CourseUpdateWithoutAliasesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
-  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutAliasesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
+  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
-  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutCreditReductionsInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
 }
 
 export type CourseUncheckedCreateWithoutCreditReductionsInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
 }
 
 export type CourseCreateOrConnectWithoutCreditReductionsInput = {
@@ -1800,71 +1000,39 @@ export type CourseCreateOrConnectWithoutCreditReductionsInput = {
 export type CourseCreateWithoutCreditReductionsAsOverlapInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
+  creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutCreditReductionsAsOverlapInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
-  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
   userCourses?: Prisma.UserCourseUncheckedCreateNestedManyWithoutCourseInput
+  creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutCreditReductionsAsOverlapInput = {
@@ -1886,71 +1054,39 @@ export type CourseUpdateToOneWithWhereWithoutCreditReductionsInput = {
 export type CourseUpdateWithoutCreditReductionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutCreditReductionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
 }
 
 export type CourseUpsertWithoutCreditReductionsAsOverlapInput = {
@@ -1967,141 +1103,77 @@ export type CourseUpdateToOneWithWhereWithoutCreditReductionsAsOverlapInput = {
 export type CourseUpdateWithoutCreditReductionsAsOverlapInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
+  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutCreditReductionsAsOverlapInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
   userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
+  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateWithoutUserCoursesInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionCreateNestedManyWithoutCourseInput
+  aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionCreateNestedManyWithoutOverlapCourseInput
-  aliases?: Prisma.CourseAliasCreateNestedManyWithoutCourseInput
-  faculty?: Prisma.FacultyCreateNestedOneWithoutCoursesInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutCoursesInput
 }
 
 export type CourseUncheckedCreateWithoutUserCoursesInput = {
   id?: string
   code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
   gradeType: $Enums.GradeType
   firstYearTaught: number
   lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
   candidateCount: number
   averageGradeLastThreeYears: number
   passRateLastThreeYears: number
+  latestYearCheckedForNtnuData?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutCourseInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedCreateNestedManyWithoutCourseInput
+  aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
   creditReductions?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutCourseInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedCreateNestedManyWithoutOverlapCourseInput
-  aliases?: Prisma.CourseAliasUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutUserCoursesInput = {
@@ -2123,331 +1195,39 @@ export type CourseUpdateToOneWithWhereWithoutUserCoursesInput = {
 export type CourseUpdateWithoutUserCoursesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
+  aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
-  aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutUserCoursesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
   gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
   firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
   lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
   averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
   passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
+  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutCourseNestedInput
   gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
+  aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
   creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
   creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
-  aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
-}
-
-export type CourseCreateManyFacultyInput = {
-  id?: string
-  code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
-  gradeType: $Enums.GradeType
-  firstYearTaught: number
-  lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
-  candidateCount: number
-  averageGradeLastThreeYears: number
-  passRateLastThreeYears: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  departmentId?: string | null
-  latestYearCheckedForNtnuData?: number | null
-}
-
-export type CourseUpdateWithoutFacultyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
-  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
-  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
-  aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
-  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutCoursesNestedInput
-}
-
-export type CourseUncheckedUpdateWithoutFacultyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
-  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
-  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
-  aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
-  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
-}
-
-export type CourseUncheckedUpdateManyWithoutFacultyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
-  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
-  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-}
-
-export type CourseCreateManyDepartmentInput = {
-  id?: string
-  code: string
-  nameNo: string
-  nameEn?: string | null
-  credits?: number | null
-  studyLevel: $Enums.StudyLevel
-  gradeType: $Enums.GradeType
-  firstYearTaught: number
-  lastYearTaught?: number | null
-  contentNo?: string | null
-  contentEn?: string | null
-  teachingMethodsNo?: string | null
-  teachingMethodsEn?: string | null
-  learningOutcomesNo?: string | null
-  learningOutcomesEn?: string | null
-  examTypeNo?: string | null
-  examTypeEn?: string | null
-  candidateCount: number
-  averageGradeLastThreeYears: number
-  passRateLastThreeYears: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  taughtSemesters?: Prisma.CourseCreatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseCreateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseCreatecampusesInput | $Enums.Campus[]
-  facultyId?: string | null
-  latestYearCheckedForNtnuData?: number | null
-}
-
-export type CourseUpdateWithoutDepartmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
-  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
-  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  gradeDistributions?: Prisma.GradeDistributionUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUpdateManyWithoutOverlapCourseNestedInput
-  aliases?: Prisma.CourseAliasUpdateManyWithoutCourseNestedInput
-  userCourses?: Prisma.UserCourseUpdateManyWithoutCourseNestedInput
-  faculty?: Prisma.FacultyUpdateOneWithoutCoursesNestedInput
-}
-
-export type CourseUncheckedUpdateWithoutDepartmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
-  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
-  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  gradeDistributions?: Prisma.GradeDistributionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductions?: Prisma.CreditReductionUncheckedUpdateManyWithoutCourseNestedInput
-  creditReductionsAsOverlap?: Prisma.CreditReductionUncheckedUpdateManyWithoutOverlapCourseNestedInput
-  aliases?: Prisma.CourseAliasUncheckedUpdateManyWithoutCourseNestedInput
-  userCourses?: Prisma.UserCourseUncheckedUpdateManyWithoutCourseNestedInput
-}
-
-export type CourseUncheckedUpdateManyWithoutDepartmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  nameNo?: Prisma.StringFieldUpdateOperationsInput | string
-  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  credits?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
-  studyLevel?: Prisma.EnumStudyLevelFieldUpdateOperationsInput | $Enums.StudyLevel
-  gradeType?: Prisma.EnumGradeTypeFieldUpdateOperationsInput | $Enums.GradeType
-  firstYearTaught?: Prisma.IntFieldUpdateOperationsInput | number
-  lastYearTaught?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  contentNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  contentEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teachingMethodsEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  learningOutcomesEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  examTypeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  candidateCount?: Prisma.IntFieldUpdateOperationsInput | number
-  averageGradeLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  passRateLastThreeYears?: Prisma.FloatFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  taughtSemesters?: Prisma.CourseUpdatetaughtSemestersInput | $Enums.Semester[]
-  teachingLanguages?: Prisma.CourseUpdateteachingLanguagesInput | $Enums.TeachingLanguage[]
-  campuses?: Prisma.CourseUpdatecampusesInput | $Enums.Campus[]
-  facultyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  latestYearCheckedForNtnuData?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -2456,19 +1236,21 @@ export type CourseUncheckedUpdateManyWithoutDepartmentInput = {
  */
 
 export type CourseCountOutputType = {
+  courseOfferings: number
   gradeDistributions: number
-  creditReductions: number
-  creditReductionsAsOverlap: number
   aliases: number
   userCourses: number
+  creditReductions: number
+  creditReductionsAsOverlap: number
 }
 
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  courseOfferings?: boolean | CourseCountOutputTypeCountCourseOfferingsArgs
   gradeDistributions?: boolean | CourseCountOutputTypeCountGradeDistributionsArgs
-  creditReductions?: boolean | CourseCountOutputTypeCountCreditReductionsArgs
-  creditReductionsAsOverlap?: boolean | CourseCountOutputTypeCountCreditReductionsAsOverlapArgs
   aliases?: boolean | CourseCountOutputTypeCountAliasesArgs
   userCourses?: boolean | CourseCountOutputTypeCountUserCoursesArgs
+  creditReductions?: boolean | CourseCountOutputTypeCountCreditReductionsArgs
+  creditReductionsAsOverlap?: boolean | CourseCountOutputTypeCountCreditReductionsAsOverlapArgs
 }
 
 /**
@@ -2484,22 +1266,15 @@ export type CourseCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
 /**
  * CourseCountOutputType without action
  */
+export type CourseCountOutputTypeCountCourseOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseOfferingWhereInput
+}
+
+/**
+ * CourseCountOutputType without action
+ */
 export type CourseCountOutputTypeCountGradeDistributionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.GradeDistributionWhereInput
-}
-
-/**
- * CourseCountOutputType without action
- */
-export type CourseCountOutputTypeCountCreditReductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CreditReductionWhereInput
-}
-
-/**
- * CourseCountOutputType without action
- */
-export type CourseCountOutputTypeCountCreditReductionsAsOverlapArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CreditReductionWhereInput
 }
 
 /**
@@ -2516,206 +1291,122 @@ export type CourseCountOutputTypeCountUserCoursesArgs<ExtArgs extends runtime.Ty
   where?: Prisma.UserCourseWhereInput
 }
 
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountCreditReductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditReductionWhereInput
+}
+
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountCreditReductionsAsOverlapArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditReductionWhereInput
+}
+
 
 export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   code?: boolean
-  nameNo?: boolean
-  nameEn?: boolean
-  credits?: boolean
-  studyLevel?: boolean
   gradeType?: boolean
   firstYearTaught?: boolean
   lastYearTaught?: boolean
-  contentNo?: boolean
-  contentEn?: boolean
-  teachingMethodsNo?: boolean
-  teachingMethodsEn?: boolean
-  learningOutcomesNo?: boolean
-  learningOutcomesEn?: boolean
-  examTypeNo?: boolean
-  examTypeEn?: boolean
   candidateCount?: boolean
   averageGradeLastThreeYears?: boolean
   passRateLastThreeYears?: boolean
+  latestYearCheckedForNtnuData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  taughtSemesters?: boolean
-  teachingLanguages?: boolean
-  campuses?: boolean
-  facultyId?: boolean
-  departmentId?: boolean
-  latestYearCheckedForNtnuData?: boolean
+  courseOfferings?: boolean | Prisma.Course$courseOfferingsArgs<ExtArgs>
   gradeDistributions?: boolean | Prisma.Course$gradeDistributionsArgs<ExtArgs>
-  creditReductions?: boolean | Prisma.Course$creditReductionsArgs<ExtArgs>
-  creditReductionsAsOverlap?: boolean | Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>
   aliases?: boolean | Prisma.Course$aliasesArgs<ExtArgs>
   userCourses?: boolean | Prisma.Course$userCoursesArgs<ExtArgs>
-  faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
-  department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
+  creditReductions?: boolean | Prisma.Course$creditReductionsArgs<ExtArgs>
+  creditReductionsAsOverlap?: boolean | Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["course"]>
 
 export type CourseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   code?: boolean
-  nameNo?: boolean
-  nameEn?: boolean
-  credits?: boolean
-  studyLevel?: boolean
   gradeType?: boolean
   firstYearTaught?: boolean
   lastYearTaught?: boolean
-  contentNo?: boolean
-  contentEn?: boolean
-  teachingMethodsNo?: boolean
-  teachingMethodsEn?: boolean
-  learningOutcomesNo?: boolean
-  learningOutcomesEn?: boolean
-  examTypeNo?: boolean
-  examTypeEn?: boolean
   candidateCount?: boolean
   averageGradeLastThreeYears?: boolean
   passRateLastThreeYears?: boolean
+  latestYearCheckedForNtnuData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  taughtSemesters?: boolean
-  teachingLanguages?: boolean
-  campuses?: boolean
-  facultyId?: boolean
-  departmentId?: boolean
-  latestYearCheckedForNtnuData?: boolean
-  faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
-  department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["course"]>
 
 export type CourseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   code?: boolean
-  nameNo?: boolean
-  nameEn?: boolean
-  credits?: boolean
-  studyLevel?: boolean
   gradeType?: boolean
   firstYearTaught?: boolean
   lastYearTaught?: boolean
-  contentNo?: boolean
-  contentEn?: boolean
-  teachingMethodsNo?: boolean
-  teachingMethodsEn?: boolean
-  learningOutcomesNo?: boolean
-  learningOutcomesEn?: boolean
-  examTypeNo?: boolean
-  examTypeEn?: boolean
   candidateCount?: boolean
   averageGradeLastThreeYears?: boolean
   passRateLastThreeYears?: boolean
+  latestYearCheckedForNtnuData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  taughtSemesters?: boolean
-  teachingLanguages?: boolean
-  campuses?: boolean
-  facultyId?: boolean
-  departmentId?: boolean
-  latestYearCheckedForNtnuData?: boolean
-  faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
-  department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["course"]>
 
 export type CourseSelectScalar = {
   id?: boolean
   code?: boolean
-  nameNo?: boolean
-  nameEn?: boolean
-  credits?: boolean
-  studyLevel?: boolean
   gradeType?: boolean
   firstYearTaught?: boolean
   lastYearTaught?: boolean
-  contentNo?: boolean
-  contentEn?: boolean
-  teachingMethodsNo?: boolean
-  teachingMethodsEn?: boolean
-  learningOutcomesNo?: boolean
-  learningOutcomesEn?: boolean
-  examTypeNo?: boolean
-  examTypeEn?: boolean
   candidateCount?: boolean
   averageGradeLastThreeYears?: boolean
   passRateLastThreeYears?: boolean
+  latestYearCheckedForNtnuData?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  taughtSemesters?: boolean
-  teachingLanguages?: boolean
-  campuses?: boolean
-  facultyId?: boolean
-  departmentId?: boolean
-  latestYearCheckedForNtnuData?: boolean
 }
 
-export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "nameNo" | "nameEn" | "credits" | "studyLevel" | "gradeType" | "firstYearTaught" | "lastYearTaught" | "contentNo" | "contentEn" | "teachingMethodsNo" | "teachingMethodsEn" | "learningOutcomesNo" | "learningOutcomesEn" | "examTypeNo" | "examTypeEn" | "candidateCount" | "averageGradeLastThreeYears" | "passRateLastThreeYears" | "createdAt" | "updatedAt" | "taughtSemesters" | "teachingLanguages" | "campuses" | "facultyId" | "departmentId" | "latestYearCheckedForNtnuData", ExtArgs["result"]["course"]>
+export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "gradeType" | "firstYearTaught" | "lastYearTaught" | "candidateCount" | "averageGradeLastThreeYears" | "passRateLastThreeYears" | "latestYearCheckedForNtnuData" | "createdAt" | "updatedAt", ExtArgs["result"]["course"]>
 export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  courseOfferings?: boolean | Prisma.Course$courseOfferingsArgs<ExtArgs>
   gradeDistributions?: boolean | Prisma.Course$gradeDistributionsArgs<ExtArgs>
-  creditReductions?: boolean | Prisma.Course$creditReductionsArgs<ExtArgs>
-  creditReductionsAsOverlap?: boolean | Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>
   aliases?: boolean | Prisma.Course$aliasesArgs<ExtArgs>
   userCourses?: boolean | Prisma.Course$userCoursesArgs<ExtArgs>
-  faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
-  department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
+  creditReductions?: boolean | Prisma.Course$creditReductionsArgs<ExtArgs>
+  creditReductionsAsOverlap?: boolean | Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type CourseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
-  department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
-}
-export type CourseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  faculty?: boolean | Prisma.Course$facultyArgs<ExtArgs>
-  department?: boolean | Prisma.Course$departmentArgs<ExtArgs>
-}
+export type CourseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type CourseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Course"
   objects: {
+    courseOfferings: Prisma.$CourseOfferingPayload<ExtArgs>[]
     gradeDistributions: Prisma.$GradeDistributionPayload<ExtArgs>[]
-    creditReductions: Prisma.$CreditReductionPayload<ExtArgs>[]
-    creditReductionsAsOverlap: Prisma.$CreditReductionPayload<ExtArgs>[]
     aliases: Prisma.$CourseAliasPayload<ExtArgs>[]
     userCourses: Prisma.$UserCoursePayload<ExtArgs>[]
-    faculty: Prisma.$FacultyPayload<ExtArgs> | null
-    department: Prisma.$DepartmentPayload<ExtArgs> | null
+    creditReductions: Prisma.$CreditReductionPayload<ExtArgs>[]
+    creditReductionsAsOverlap: Prisma.$CreditReductionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     code: string
-    nameNo: string
-    nameEn: string | null
-    credits: number | null
-    studyLevel: $Enums.StudyLevel
     gradeType: $Enums.GradeType
     firstYearTaught: number
     lastYearTaught: number | null
-    contentNo: string | null
-    contentEn: string | null
-    teachingMethodsNo: string | null
-    teachingMethodsEn: string | null
-    learningOutcomesNo: string | null
-    learningOutcomesEn: string | null
-    examTypeNo: string | null
-    examTypeEn: string | null
     candidateCount: number
     averageGradeLastThreeYears: number
     passRateLastThreeYears: number
-    createdAt: Date
-    updatedAt: Date
-    taughtSemesters: $Enums.Semester[]
-    teachingLanguages: $Enums.TeachingLanguage[]
-    campuses: $Enums.Campus[]
-    facultyId: string | null
-    departmentId: string | null
     /**
      * Metadata used to speed up sync by limiting how far back the scraper has to check for changes
      */
     latestYearCheckedForNtnuData: number | null
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["course"]>
   composites: {}
 }
@@ -3110,13 +1801,12 @@ readonly fields: CourseFieldRefs;
  */
 export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  courseOfferings<T extends Prisma.Course$courseOfferingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$courseOfferingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   gradeDistributions<T extends Prisma.Course$gradeDistributionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$gradeDistributionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GradeDistributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  creditReductions<T extends Prisma.Course$creditReductionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$creditReductionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  creditReductionsAsOverlap<T extends Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aliases<T extends Prisma.Course$aliasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$aliasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseAliasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userCourses<T extends Prisma.Course$userCoursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$userCoursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserCoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  faculty<T extends Prisma.Course$facultyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$facultyArgs<ExtArgs>>): Prisma.Prisma__FacultyClient<runtime.Types.Result.GetResult<Prisma.$FacultyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  department<T extends Prisma.Course$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  creditReductions<T extends Prisma.Course$creditReductionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$creditReductionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditReductionsAsOverlap<T extends Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$creditReductionsAsOverlapArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditReductionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3148,32 +1838,15 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
 export interface CourseFieldRefs {
   readonly id: Prisma.FieldRef<"Course", 'String'>
   readonly code: Prisma.FieldRef<"Course", 'String'>
-  readonly nameNo: Prisma.FieldRef<"Course", 'String'>
-  readonly nameEn: Prisma.FieldRef<"Course", 'String'>
-  readonly credits: Prisma.FieldRef<"Course", 'Float'>
-  readonly studyLevel: Prisma.FieldRef<"Course", 'StudyLevel'>
   readonly gradeType: Prisma.FieldRef<"Course", 'GradeType'>
   readonly firstYearTaught: Prisma.FieldRef<"Course", 'Int'>
   readonly lastYearTaught: Prisma.FieldRef<"Course", 'Int'>
-  readonly contentNo: Prisma.FieldRef<"Course", 'String'>
-  readonly contentEn: Prisma.FieldRef<"Course", 'String'>
-  readonly teachingMethodsNo: Prisma.FieldRef<"Course", 'String'>
-  readonly teachingMethodsEn: Prisma.FieldRef<"Course", 'String'>
-  readonly learningOutcomesNo: Prisma.FieldRef<"Course", 'String'>
-  readonly learningOutcomesEn: Prisma.FieldRef<"Course", 'String'>
-  readonly examTypeNo: Prisma.FieldRef<"Course", 'String'>
-  readonly examTypeEn: Prisma.FieldRef<"Course", 'String'>
   readonly candidateCount: Prisma.FieldRef<"Course", 'Int'>
   readonly averageGradeLastThreeYears: Prisma.FieldRef<"Course", 'Float'>
   readonly passRateLastThreeYears: Prisma.FieldRef<"Course", 'Float'>
+  readonly latestYearCheckedForNtnuData: Prisma.FieldRef<"Course", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Course", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Course", 'DateTime'>
-  readonly taughtSemesters: Prisma.FieldRef<"Course", 'Semester[]'>
-  readonly teachingLanguages: Prisma.FieldRef<"Course", 'TeachingLanguage[]'>
-  readonly campuses: Prisma.FieldRef<"Course", 'Campus[]'>
-  readonly facultyId: Prisma.FieldRef<"Course", 'String'>
-  readonly departmentId: Prisma.FieldRef<"Course", 'String'>
-  readonly latestYearCheckedForNtnuData: Prisma.FieldRef<"Course", 'Int'>
 }
     
 
@@ -3434,10 +2107,6 @@ export type CourseCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.CourseCreateManyInput | Prisma.CourseCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CourseIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -3509,10 +2178,6 @@ export type CourseUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Courses to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CourseIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -3584,6 +2249,30 @@ export type CourseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Course.courseOfferings
+ */
+export type Course$courseOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseOffering
+   */
+  select?: Prisma.CourseOfferingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseOffering
+   */
+  omit?: Prisma.CourseOfferingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseOfferingInclude<ExtArgs> | null
+  where?: Prisma.CourseOfferingWhereInput
+  orderBy?: Prisma.CourseOfferingOrderByWithRelationInput | Prisma.CourseOfferingOrderByWithRelationInput[]
+  cursor?: Prisma.CourseOfferingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseOfferingScalarFieldEnum | Prisma.CourseOfferingScalarFieldEnum[]
+}
+
+/**
  * Course.gradeDistributions
  */
 export type Course$gradeDistributionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3605,54 +2294,6 @@ export type Course$gradeDistributionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.GradeDistributionScalarFieldEnum | Prisma.GradeDistributionScalarFieldEnum[]
-}
-
-/**
- * Course.creditReductions
- */
-export type Course$creditReductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CreditReduction
-   */
-  select?: Prisma.CreditReductionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CreditReduction
-   */
-  omit?: Prisma.CreditReductionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CreditReductionInclude<ExtArgs> | null
-  where?: Prisma.CreditReductionWhereInput
-  orderBy?: Prisma.CreditReductionOrderByWithRelationInput | Prisma.CreditReductionOrderByWithRelationInput[]
-  cursor?: Prisma.CreditReductionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CreditReductionScalarFieldEnum | Prisma.CreditReductionScalarFieldEnum[]
-}
-
-/**
- * Course.creditReductionsAsOverlap
- */
-export type Course$creditReductionsAsOverlapArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the CreditReduction
-   */
-  select?: Prisma.CreditReductionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the CreditReduction
-   */
-  omit?: Prisma.CreditReductionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.CreditReductionInclude<ExtArgs> | null
-  where?: Prisma.CreditReductionWhereInput
-  orderBy?: Prisma.CreditReductionOrderByWithRelationInput | Prisma.CreditReductionOrderByWithRelationInput[]
-  cursor?: Prisma.CreditReductionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.CreditReductionScalarFieldEnum | Prisma.CreditReductionScalarFieldEnum[]
 }
 
 /**
@@ -3704,41 +2345,51 @@ export type Course$userCoursesArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Course.faculty
+ * Course.creditReductions
  */
-export type Course$facultyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Course$creditReductionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Faculty
+   * Select specific fields to fetch from the CreditReduction
    */
-  select?: Prisma.FacultySelect<ExtArgs> | null
+  select?: Prisma.CreditReductionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Faculty
+   * Omit specific fields from the CreditReduction
    */
-  omit?: Prisma.FacultyOmit<ExtArgs> | null
+  omit?: Prisma.CreditReductionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.FacultyInclude<ExtArgs> | null
-  where?: Prisma.FacultyWhereInput
+  include?: Prisma.CreditReductionInclude<ExtArgs> | null
+  where?: Prisma.CreditReductionWhereInput
+  orderBy?: Prisma.CreditReductionOrderByWithRelationInput | Prisma.CreditReductionOrderByWithRelationInput[]
+  cursor?: Prisma.CreditReductionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditReductionScalarFieldEnum | Prisma.CreditReductionScalarFieldEnum[]
 }
 
 /**
- * Course.department
+ * Course.creditReductionsAsOverlap
  */
-export type Course$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Course$creditReductionsAsOverlapArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Department
+   * Select specific fields to fetch from the CreditReduction
    */
-  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  select?: Prisma.CreditReductionSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Department
+   * Omit specific fields from the CreditReduction
    */
-  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  omit?: Prisma.CreditReductionOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DepartmentInclude<ExtArgs> | null
-  where?: Prisma.DepartmentWhereInput
+  include?: Prisma.CreditReductionInclude<ExtArgs> | null
+  where?: Prisma.CreditReductionWhereInput
+  orderBy?: Prisma.CreditReductionOrderByWithRelationInput | Prisma.CreditReductionOrderByWithRelationInput[]
+  cursor?: Prisma.CreditReductionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditReductionScalarFieldEnum | Prisma.CreditReductionScalarFieldEnum[]
 }
 
 /**

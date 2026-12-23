@@ -21,7 +21,7 @@ import { listCourseCodesToSync } from "./resolve/course-codes"
 import { StagedOrgUnitSchema } from "./stage/org-units"
 import type { SyncContext } from "./sync"
 
-const EMPTY_NTNU_SCRAPE_RESULT: NtnuCourseScrapeResult = { no: null, en: null }
+const EMPTY_NTNU_SCRAPE_RESULT: NtnuCourseScrapeResult = { academicYearPageScrapeResults: [] }
 
 export async function commit(context: SyncContext) {
   if (!isJsonLinesFileComplete(NTNU_COURSES_FILENAME)) {
@@ -36,11 +36,16 @@ export async function commit(context: SyncContext) {
   await commitOrgUnits(context, orgUnits)
 
   const existingCourses = await context.courseService.findAll(context.dbHandle)
+  const existingCourseOfferings = await context.courseService.findAllCourseOfferings(context.dbHandle)
   const existingGradeDistributions = await context.gradeDistributionService.findMany(context.dbHandle)
   const faculties = await context.courseService.findManyFaculties(context.dbHandle)
   const departments = await context.courseService.findManyDepartments(context.dbHandle)
 
   const existingCoursesByCode = new Map(existingCourses.map((course) => [course.code, course]))
+  const existingCourseOfferingsByCourseId = Object.groupBy(
+    existingCourseOfferings,
+    (courseOffering) => courseOffering.courseId
+  )
   const existingGradeDistributionsByCourseId = Object.groupBy(
     existingGradeDistributions,
     (gradeDistribution) => gradeDistribution.courseId
@@ -52,6 +57,8 @@ export async function commit(context: SyncContext) {
     try {
       const ntnuScrapeResult = ntnuCoursesByCode.get(courseCode)?.ntnuScrapeResult ?? EMPTY_NTNU_SCRAPE_RESULT
       const existingCourse = existingCoursesByCode.get(courseCode)
+      const existingOfferingsForCourse =
+        existingCourse === undefined ? [] : (existingCourseOfferingsByCourseId[existingCourse.id] ?? [])
       const existingGradeDistributionsForCourse =
         existingCourse === undefined ? [] : (existingGradeDistributionsByCourseId[existingCourse.id] ?? [])
 
@@ -62,6 +69,7 @@ export async function commit(context: SyncContext) {
         dbhGrades,
         ntnuScrapeResult,
         existingCourse,
+        existingOfferingsForCourse,
         existingGradeDistributionsForCourse,
         faculties,
         departments
@@ -88,8 +96,47 @@ function readNtnuCoursesByCode() {
   const ntnuCoursesByCode = new Map<string, NtnuCourseScrapeRecord>()
 
   for (const scrapeRecord of scrapeRecords) {
-    ntnuCoursesByCode.set(scrapeRecord.code, scrapeRecord)
+    const existingRecord = ntnuCoursesByCode.get(scrapeRecord.code)
+    if (existingRecord === undefined) {
+      ntnuCoursesByCode.set(scrapeRecord.code, scrapeRecord)
+      continue
+    }
+
+    ntnuCoursesByCode.set(scrapeRecord.code, mergeNtnuCourseScrapeRecords(existingRecord, scrapeRecord))
   }
 
   return ntnuCoursesByCode
+}
+
+/**
+ * Stage appends one JSONL record per scrape attempt, so a course can appear more than once.
+ * That happens when an earlier attempt stored some years but omitted latestYearCheckedForNtnuData,
+ * and a later stage run retried the course. Keeping only the last record would drop years that
+ * only the earlier attempt scraped. This merge keeps the union of academic years, prefers the
+ * later scrape for the same year, and keeps a finished marker if either attempt completed.
+ */
+function mergeNtnuCourseScrapeRecords(
+  earlierRecord: NtnuCourseScrapeRecord,
+  laterRecord: NtnuCourseScrapeRecord
+): NtnuCourseScrapeRecord {
+  const scrapeResultsByAcademicYear = new Map(
+    earlierRecord.ntnuScrapeResult.academicYearPageScrapeResults.map((scrapeResult) => [
+      scrapeResult.academicYear,
+      scrapeResult,
+    ])
+  )
+
+  for (const scrapeResult of laterRecord.ntnuScrapeResult.academicYearPageScrapeResults) {
+    scrapeResultsByAcademicYear.set(scrapeResult.academicYear, scrapeResult)
+  }
+
+  return {
+    code: laterRecord.code,
+    ntnuScrapeResult: {
+      academicYearPageScrapeResults: Array.from(scrapeResultsByAcademicYear.values()),
+      latestYearCheckedForNtnuData:
+        laterRecord.ntnuScrapeResult.latestYearCheckedForNtnuData ??
+        earlierRecord.ntnuScrapeResult.latestYearCheckedForNtnuData,
+    },
+  }
 }

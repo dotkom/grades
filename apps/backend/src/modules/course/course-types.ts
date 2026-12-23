@@ -53,16 +53,29 @@ export type Department = z.infer<typeof DepartmentSchema>
 export const DepartmentWriteSchema = DepartmentSchema.omit({ id: true })
 export type DepartmentWrite = z.infer<typeof DepartmentWriteSchema>
 
-export const CourseSchema = z.object({
+export const CourseRowSchema = z.object({
   id: z.string(),
   code: z.string(),
+  gradeType: GradeTypeSchema,
+  firstYearTaught: z.int(),
+  lastYearTaught: z.int().nullable(),
+  candidateCount: z.int(),
+  averageGradeLastThreeYears: z.number(),
+  passRateLastThreeYears: z.number(),
+  latestYearCheckedForNtnuData: z.int().nullable(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+export type CourseRow = z.infer<typeof CourseRowSchema>
+
+export const CourseOfferingSchema = z.object({
+  id: z.string(),
+  courseId: z.string(),
+  academicYear: z.int(),
   nameNo: z.string(),
   nameEn: z.string().nullable(),
   credits: z.number().nullable(),
   studyLevel: StudyLevelSchema,
-  gradeType: GradeTypeSchema,
-  firstYearTaught: z.int(),
-  lastYearTaught: z.int().nullable(),
   contentNo: z.string().nullable(),
   contentEn: z.string().nullable(),
   teachingMethodsNo: z.string().nullable(),
@@ -71,17 +84,25 @@ export const CourseSchema = z.object({
   learningOutcomesEn: z.string().nullable(),
   examTypeNo: z.string().nullable(),
   examTypeEn: z.string().nullable(),
-  candidateCount: z.int(),
-  averageGradeLastThreeYears: z.number(),
-  passRateLastThreeYears: z.number(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
   taughtSemesters: z.array(SemesterSchema),
   teachingLanguages: z.array(TeachingLanguageSchema),
   campuses: z.array(CourseCampusSchema),
   facultyId: z.string().nullable(),
   departmentId: z.string().nullable(),
-  latestYearCheckedForNtnuData: z.int().nullable(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+export type CourseOffering = z.infer<typeof CourseOfferingSchema>
+
+export const CourseSchema = CourseRowSchema.extend(
+  CourseOfferingSchema.omit({
+    id: true,
+    courseId: true,
+    createdAt: true,
+    updatedAt: true,
+  }).shape
+).extend({
+  courseOfferings: z.array(CourseOfferingSchema),
 })
 
 export type CourseId = Course["id"]
@@ -113,17 +134,23 @@ export const CreditReductionDetailSchema = CreditReductionSchema.extend({
 })
 export type CreditReductionDetail = z.infer<typeof CreditReductionDetailSchema>
 
-export const CourseWriteSchema = CourseSchema.pick({
+export const CourseRowWriteSchema = CourseRowSchema.pick({
   code: true,
-  nameNo: true,
-  credits: true,
-  studyLevel: true,
   gradeType: true,
   firstYearTaught: true,
   lastYearTaught: true,
   candidateCount: true,
   averageGradeLastThreeYears: true,
   passRateLastThreeYears: true,
+  latestYearCheckedForNtnuData: true,
+})
+export type CourseRowWrite = z.infer<typeof CourseRowWriteSchema>
+
+export const CourseOfferingWriteSchema = CourseOfferingSchema.pick({
+  nameNo: true,
+  nameEn: true,
+  credits: true,
+  studyLevel: true,
   taughtSemesters: true,
   campuses: true,
   teachingLanguages: true,
@@ -137,11 +164,12 @@ export const CourseWriteSchema = CourseSchema.pick({
   examTypeNo: true,
   learningOutcomesEn: true,
   learningOutcomesNo: true,
-  nameEn: true,
-  latestYearCheckedForNtnuData: true,
-}).extend({
-  facultyId: FacultySchema.shape.id.optional(),
-  departmentId: DepartmentSchema.shape.id.optional(),
+  academicYear: true,
+})
+export type CourseOfferingWrite = z.infer<typeof CourseOfferingWriteSchema>
+
+export const CourseWriteSchema = CourseRowWriteSchema.extend({
+  courseOfferings: z.array(CourseOfferingWriteSchema),
 })
 export type CourseWrite = z.infer<typeof CourseWriteSchema>
 

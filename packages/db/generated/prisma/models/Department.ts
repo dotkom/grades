@@ -228,7 +228,7 @@ export type DepartmentWhereInput = {
   lastValidYear?: Prisma.IntNullableFilter<"Department"> | number | null
   code?: Prisma.IntFilter<"Department"> | number
   facultyId?: Prisma.StringFilter<"Department"> | string
-  courses?: Prisma.CourseListRelationFilter
+  courseOfferings?: Prisma.CourseOfferingListRelationFilter
   users?: Prisma.UserListRelationFilter
   faculty?: Prisma.XOR<Prisma.FacultyScalarRelationFilter, Prisma.FacultyWhereInput>
 }
@@ -240,7 +240,7 @@ export type DepartmentOrderByWithRelationInput = {
   lastValidYear?: Prisma.SortOrderInput | Prisma.SortOrder
   code?: Prisma.SortOrder
   facultyId?: Prisma.SortOrder
-  courses?: Prisma.CourseOrderByRelationAggregateInput
+  courseOfferings?: Prisma.CourseOfferingOrderByRelationAggregateInput
   users?: Prisma.UserOrderByRelationAggregateInput
   faculty?: Prisma.FacultyOrderByWithRelationInput
 }
@@ -255,7 +255,7 @@ export type DepartmentWhereUniqueInput = Prisma.AtLeast<{
   nameEn?: Prisma.StringNullableFilter<"Department"> | string | null
   lastValidYear?: Prisma.IntNullableFilter<"Department"> | number | null
   facultyId?: Prisma.StringFilter<"Department"> | string
-  courses?: Prisma.CourseListRelationFilter
+  courseOfferings?: Prisma.CourseOfferingListRelationFilter
   users?: Prisma.UserListRelationFilter
   faculty?: Prisma.XOR<Prisma.FacultyScalarRelationFilter, Prisma.FacultyWhereInput>
 }, "id" | "code">
@@ -292,7 +292,7 @@ export type DepartmentCreateInput = {
   nameEn?: string | null
   lastValidYear?: number | null
   code: number
-  courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserCreateNestedManyWithoutPrimaryDepartmentInput
   faculty: Prisma.FacultyCreateNestedOneWithoutDepartmentsInput
 }
@@ -304,7 +304,7 @@ export type DepartmentUncheckedCreateInput = {
   lastValidYear?: number | null
   code: number
   facultyId: string
-  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
@@ -314,7 +314,7 @@ export type DepartmentUpdateInput = {
   nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
-  courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUpdateManyWithoutPrimaryDepartmentNestedInput
   faculty?: Prisma.FacultyUpdateOneRequiredWithoutDepartmentsNestedInput
 }
@@ -326,7 +326,7 @@ export type DepartmentUncheckedUpdateInput = {
   lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   facultyId?: Prisma.StringFieldUpdateOperationsInput | string
-  courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -408,20 +408,20 @@ export type DepartmentSumOrderByAggregateInput = {
   code?: Prisma.SortOrder
 }
 
-export type DepartmentCreateNestedOneWithoutCoursesInput = {
-  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutCoursesInput, Prisma.DepartmentUncheckedCreateWithoutCoursesInput>
-  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutCoursesInput
+export type DepartmentCreateNestedOneWithoutCourseOfferingsInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutCourseOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutCourseOfferingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutCourseOfferingsInput
   connect?: Prisma.DepartmentWhereUniqueInput
 }
 
-export type DepartmentUpdateOneWithoutCoursesNestedInput = {
-  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutCoursesInput, Prisma.DepartmentUncheckedCreateWithoutCoursesInput>
-  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutCoursesInput
-  upsert?: Prisma.DepartmentUpsertWithoutCoursesInput
+export type DepartmentUpdateOneWithoutCourseOfferingsNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentCreateWithoutCourseOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutCourseOfferingsInput>
+  connectOrCreate?: Prisma.DepartmentCreateOrConnectWithoutCourseOfferingsInput
+  upsert?: Prisma.DepartmentUpsertWithoutCourseOfferingsInput
   disconnect?: Prisma.DepartmentWhereInput | boolean
   delete?: Prisma.DepartmentWhereInput | boolean
   connect?: Prisma.DepartmentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutCoursesInput, Prisma.DepartmentUpdateWithoutCoursesInput>, Prisma.DepartmentUncheckedUpdateWithoutCoursesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutCourseOfferingsInput, Prisma.DepartmentUpdateWithoutCourseOfferingsInput>, Prisma.DepartmentUncheckedUpdateWithoutCourseOfferingsInput>
 }
 
 export type DepartmentCreateNestedManyWithoutFacultyInput = {
@@ -482,7 +482,7 @@ export type DepartmentUpdateOneWithoutUsersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentUpdateToOneWithWhereWithoutUsersInput, Prisma.DepartmentUpdateWithoutUsersInput>, Prisma.DepartmentUncheckedUpdateWithoutUsersInput>
 }
 
-export type DepartmentCreateWithoutCoursesInput = {
+export type DepartmentCreateWithoutCourseOfferingsInput = {
   id?: string
   nameNo: string
   nameEn?: string | null
@@ -492,7 +492,7 @@ export type DepartmentCreateWithoutCoursesInput = {
   faculty: Prisma.FacultyCreateNestedOneWithoutDepartmentsInput
 }
 
-export type DepartmentUncheckedCreateWithoutCoursesInput = {
+export type DepartmentUncheckedCreateWithoutCourseOfferingsInput = {
   id?: string
   nameNo: string
   nameEn?: string | null
@@ -502,23 +502,23 @@ export type DepartmentUncheckedCreateWithoutCoursesInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
-export type DepartmentCreateOrConnectWithoutCoursesInput = {
+export type DepartmentCreateOrConnectWithoutCourseOfferingsInput = {
   where: Prisma.DepartmentWhereUniqueInput
-  create: Prisma.XOR<Prisma.DepartmentCreateWithoutCoursesInput, Prisma.DepartmentUncheckedCreateWithoutCoursesInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutCourseOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutCourseOfferingsInput>
 }
 
-export type DepartmentUpsertWithoutCoursesInput = {
-  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutCoursesInput, Prisma.DepartmentUncheckedUpdateWithoutCoursesInput>
-  create: Prisma.XOR<Prisma.DepartmentCreateWithoutCoursesInput, Prisma.DepartmentUncheckedCreateWithoutCoursesInput>
+export type DepartmentUpsertWithoutCourseOfferingsInput = {
+  update: Prisma.XOR<Prisma.DepartmentUpdateWithoutCourseOfferingsInput, Prisma.DepartmentUncheckedUpdateWithoutCourseOfferingsInput>
+  create: Prisma.XOR<Prisma.DepartmentCreateWithoutCourseOfferingsInput, Prisma.DepartmentUncheckedCreateWithoutCourseOfferingsInput>
   where?: Prisma.DepartmentWhereInput
 }
 
-export type DepartmentUpdateToOneWithWhereWithoutCoursesInput = {
+export type DepartmentUpdateToOneWithWhereWithoutCourseOfferingsInput = {
   where?: Prisma.DepartmentWhereInput
-  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutCoursesInput, Prisma.DepartmentUncheckedUpdateWithoutCoursesInput>
+  data: Prisma.XOR<Prisma.DepartmentUpdateWithoutCourseOfferingsInput, Prisma.DepartmentUncheckedUpdateWithoutCourseOfferingsInput>
 }
 
-export type DepartmentUpdateWithoutCoursesInput = {
+export type DepartmentUpdateWithoutCourseOfferingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
   nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -528,7 +528,7 @@ export type DepartmentUpdateWithoutCoursesInput = {
   faculty?: Prisma.FacultyUpdateOneRequiredWithoutDepartmentsNestedInput
 }
 
-export type DepartmentUncheckedUpdateWithoutCoursesInput = {
+export type DepartmentUncheckedUpdateWithoutCourseOfferingsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   nameNo?: Prisma.StringFieldUpdateOperationsInput | string
   nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -544,7 +544,7 @@ export type DepartmentCreateWithoutFacultyInput = {
   nameEn?: string | null
   lastValidYear?: number | null
   code: number
-  courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
@@ -554,7 +554,7 @@ export type DepartmentUncheckedCreateWithoutFacultyInput = {
   nameEn?: string | null
   lastValidYear?: number | null
   code: number
-  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutDepartmentInput
   users?: Prisma.UserUncheckedCreateNestedManyWithoutPrimaryDepartmentInput
 }
 
@@ -602,7 +602,7 @@ export type DepartmentCreateWithoutUsersInput = {
   nameEn?: string | null
   lastValidYear?: number | null
   code: number
-  courses?: Prisma.CourseCreateNestedManyWithoutDepartmentInput
+  courseOfferings?: Prisma.CourseOfferingCreateNestedManyWithoutDepartmentInput
   faculty: Prisma.FacultyCreateNestedOneWithoutDepartmentsInput
 }
 
@@ -613,7 +613,7 @@ export type DepartmentUncheckedCreateWithoutUsersInput = {
   lastValidYear?: number | null
   code: number
   facultyId: string
-  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutDepartmentInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedCreateNestedManyWithoutDepartmentInput
 }
 
 export type DepartmentCreateOrConnectWithoutUsersInput = {
@@ -638,7 +638,7 @@ export type DepartmentUpdateWithoutUsersInput = {
   nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
-  courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutDepartmentNestedInput
   faculty?: Prisma.FacultyUpdateOneRequiredWithoutDepartmentsNestedInput
 }
 
@@ -649,7 +649,7 @@ export type DepartmentUncheckedUpdateWithoutUsersInput = {
   lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
   facultyId?: Prisma.StringFieldUpdateOperationsInput | string
-  courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
 }
 
 export type DepartmentCreateManyFacultyInput = {
@@ -666,7 +666,7 @@ export type DepartmentUpdateWithoutFacultyInput = {
   nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
-  courses?: Prisma.CourseUpdateManyWithoutDepartmentNestedInput
+  courseOfferings?: Prisma.CourseOfferingUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -676,7 +676,7 @@ export type DepartmentUncheckedUpdateWithoutFacultyInput = {
   nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastValidYear?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   code?: Prisma.IntFieldUpdateOperationsInput | number
-  courses?: Prisma.CourseUncheckedUpdateManyWithoutDepartmentNestedInput
+  courseOfferings?: Prisma.CourseOfferingUncheckedUpdateManyWithoutDepartmentNestedInput
   users?: Prisma.UserUncheckedUpdateManyWithoutPrimaryDepartmentNestedInput
 }
 
@@ -694,12 +694,12 @@ export type DepartmentUncheckedUpdateManyWithoutFacultyInput = {
  */
 
 export type DepartmentCountOutputType = {
-  courses: number
+  courseOfferings: number
   users: number
 }
 
 export type DepartmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  courses?: boolean | DepartmentCountOutputTypeCountCoursesArgs
+  courseOfferings?: boolean | DepartmentCountOutputTypeCountCourseOfferingsArgs
   users?: boolean | DepartmentCountOutputTypeCountUsersArgs
 }
 
@@ -716,8 +716,8 @@ export type DepartmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
 /**
  * DepartmentCountOutputType without action
  */
-export type DepartmentCountOutputTypeCountCoursesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.CourseWhereInput
+export type DepartmentCountOutputTypeCountCourseOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseOfferingWhereInput
 }
 
 /**
@@ -735,7 +735,7 @@ export type DepartmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   lastValidYear?: boolean
   code?: boolean
   facultyId?: boolean
-  courses?: boolean | Prisma.Department$coursesArgs<ExtArgs>
+  courseOfferings?: boolean | Prisma.Department$courseOfferingsArgs<ExtArgs>
   users?: boolean | Prisma.Department$usersArgs<ExtArgs>
   faculty?: boolean | Prisma.FacultyDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -772,7 +772,7 @@ export type DepartmentSelectScalar = {
 
 export type DepartmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nameNo" | "nameEn" | "lastValidYear" | "code" | "facultyId", ExtArgs["result"]["department"]>
 export type DepartmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  courses?: boolean | Prisma.Department$coursesArgs<ExtArgs>
+  courseOfferings?: boolean | Prisma.Department$courseOfferingsArgs<ExtArgs>
   users?: boolean | Prisma.Department$usersArgs<ExtArgs>
   faculty?: boolean | Prisma.FacultyDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.DepartmentCountOutputTypeDefaultArgs<ExtArgs>
@@ -787,7 +787,7 @@ export type DepartmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $DepartmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Department"
   objects: {
-    courses: Prisma.$CoursePayload<ExtArgs>[]
+    courseOfferings: Prisma.$CourseOfferingPayload<ExtArgs>[]
     users: Prisma.$UserPayload<ExtArgs>[]
     faculty: Prisma.$FacultyPayload<ExtArgs>
   }
@@ -1195,7 +1195,7 @@ readonly fields: DepartmentFieldRefs;
  */
 export interface Prisma__DepartmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  courses<T extends Prisma.Department$coursesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$coursesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  courseOfferings<T extends Prisma.Department$courseOfferingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$courseOfferingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseOfferingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   users<T extends Prisma.Department$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Department$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   faculty<T extends Prisma.FacultyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FacultyDefaultArgs<ExtArgs>>): Prisma.Prisma__FacultyClient<runtime.Types.Result.GetResult<Prisma.$FacultyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1643,27 +1643,27 @@ export type DepartmentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Department.courses
+ * Department.courseOfferings
  */
-export type Department$coursesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Department$courseOfferingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Course
+   * Select specific fields to fetch from the CourseOffering
    */
-  select?: Prisma.CourseSelect<ExtArgs> | null
+  select?: Prisma.CourseOfferingSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Course
+   * Omit specific fields from the CourseOffering
    */
-  omit?: Prisma.CourseOmit<ExtArgs> | null
+  omit?: Prisma.CourseOfferingOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.CourseInclude<ExtArgs> | null
-  where?: Prisma.CourseWhereInput
-  orderBy?: Prisma.CourseOrderByWithRelationInput | Prisma.CourseOrderByWithRelationInput[]
-  cursor?: Prisma.CourseWhereUniqueInput
+  include?: Prisma.CourseOfferingInclude<ExtArgs> | null
+  where?: Prisma.CourseOfferingWhereInput
+  orderBy?: Prisma.CourseOfferingOrderByWithRelationInput | Prisma.CourseOfferingOrderByWithRelationInput[]
+  cursor?: Prisma.CourseOfferingWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.CourseScalarFieldEnum | Prisma.CourseScalarFieldEnum[]
+  distinct?: Prisma.CourseOfferingScalarFieldEnum | Prisma.CourseOfferingScalarFieldEnum[]
 }
 
 /**

@@ -1,6 +1,7 @@
 import type { DBHandle } from "@grades/db"
 import { getCurrentUTC } from "@grades/utils"
-import { UnauthorizedError } from "../../error"
+import invariant from "tiny-invariant"
+import { InvalidArgumentError, UnauthorizedError } from "../../error"
 import type { UserService } from "../user/user-service"
 import type { CourseDetail } from "./course-detail"
 import type { CourseRepository } from "./course-repository"
@@ -13,6 +14,7 @@ import {
   type CourseIdCode,
   type CourseListItem,
   CourseListView,
+  type CourseOffering,
   type CourseSitemapEntry,
   type CourseWrite,
   type CreditReduction,
@@ -37,6 +39,7 @@ export interface CourseService {
   ): Promise<CourseFilterQuery>
   findMany(handle: DBHandle, query: CourseFilterQuery, offset: number, limit: number): Promise<CourseListItem[]>
   findAll(handle: DBHandle): Promise<Course[]>
+  findAllCourseOfferings(handle: DBHandle): Promise<CourseOffering[]>
   find(handle: DBHandle, code: string): Promise<CourseDetail | null>
   findIdsByCodes(handle: DBHandle, codes: string[]): Promise<CourseIdCode[]>
   findFeaturedCourses(
@@ -88,6 +91,10 @@ export function getCourseService(courseRepository: CourseRepository, userService
 
     async findAll(handle) {
       return courseRepository.findAll(handle)
+    },
+
+    async findAllCourseOfferings(handle) {
+      return courseRepository.findAllCourseOfferings(handle)
     },
 
     async find(handle, code) {
@@ -142,11 +149,33 @@ export function getCourseService(courseRepository: CourseRepository, userService
     },
 
     async create(handle, data) {
-      return courseRepository.create(handle, data)
+      if (data.courseOfferings.length === 0) {
+        throw new InvalidArgumentError("At least one course offering is required")
+      }
+
+      const { courseOfferings, ...courseRowWrite } = data
+      const courseRow = await courseRepository.create(handle, courseRowWrite)
+      await Promise.all(
+        courseOfferings.map((offering) => courseRepository.upsertCourseOffering(handle, courseRow.id, offering))
+      )
+
+      const courseWithOfferings = await this.find(handle, courseRow.code)
+      invariant(courseWithOfferings != null, "Course not found after creation")
+
+      return courseWithOfferings
     },
 
     async update(handle, id, data) {
-      return courseRepository.update(handle, id, data)
+      const { courseOfferings, ...courseRowWrite } = data
+      const courseRow = await courseRepository.update(handle, id, courseRowWrite)
+      await Promise.all(
+        courseOfferings?.map((offering) => courseRepository.upsertCourseOffering(handle, courseRow.id, offering)) ?? []
+      )
+
+      const courseWithOfferings = await this.find(handle, courseRow.code)
+      invariant(courseWithOfferings != null, "Course not found after update")
+
+      return courseWithOfferings
     },
 
     async findManyFaculties(handle) {

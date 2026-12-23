@@ -1,5 +1,5 @@
 import pLimit from "p-limit"
-import type { Course } from "../../modules/course/course-types"
+import type { Course, CourseOffering } from "../../modules/course/course-types"
 import type { DbhCourseRecord, DbhSemesterGrade } from "../dbh/dbh-types"
 import { createAppendWriter, NTNU_COURSES_FILENAME, readJsonLines } from "../files"
 import { NtnuCourseScrapeRecordSchema, type NtnuCourseScrapeResult } from "../ntnu/ntnu-course-page-scraper"
@@ -29,7 +29,12 @@ export async function stageNtnuCourses(
   )
 
   const existingCourses = await context.courseService.findAll(context.dbHandle)
+  const existingCourseOfferings = await context.courseService.findAllCourseOfferings(context.dbHandle)
   const existingCourseByCode = new Map(existingCourses.map((course) => [course.code, course]))
+  const existingCourseOfferingsByCourseId = Object.groupBy(
+    existingCourseOfferings,
+    (courseOffering) => courseOffering.courseId
+  )
 
   const appendNtnuCourse = createAppendWriter(NTNU_COURSES_FILENAME)
   const limit = pLimit(SCRAPE_CONCURRENCY)
@@ -38,7 +43,15 @@ export async function stageNtnuCourses(
     courseCodesToScrape.map((courseCode) =>
       limit(async () => {
         try {
-          await scrapeAndStoreCourse(context, courseCode, dbhCourses, dbhGrades, existingCourseByCode, appendNtnuCourse)
+          await scrapeAndStoreCourse(
+            context,
+            courseCode,
+            dbhCourses,
+            dbhGrades,
+            existingCourseByCode,
+            existingCourseOfferingsByCourseId,
+            appendNtnuCourse
+          )
         } catch (error) {
           console.error(`Failed syncing course ${courseCode}`, error)
         }
@@ -53,6 +66,7 @@ async function scrapeAndStoreCourse(
   dbhCourses: DbhCourseRecord[],
   dbhGrades: DbhSemesterGrade[],
   existingCourseByCode: Map<string, Course>,
+  existingCourseOfferingsByCourseId: Partial<Record<string, CourseOffering[]>>,
   appendNtnuCourse: (record: unknown) => Promise<void>
 ) {
   const courseDbhView = getCourseDbhView(courseCode, dbhCourses, dbhGrades)
@@ -64,18 +78,20 @@ async function scrapeAndStoreCourse(
   const ntnuScrapeResult = await context.ntnuCoursePageScraper.scrape(
     courseCode,
     existingCourse?.latestYearCheckedForNtnuData ?? undefined,
-    courseDbhView.taughtTo ?? undefined
+    courseDbhView.taughtTo ?? undefined,
+    existingCourse === undefined
+      ? []
+      : (existingCourseOfferingsByCourseId[existingCourse.id] ?? []).map((offering) => offering.academicYear)
   )
-
-  if (!isNtnuScrapeFinished(ntnuScrapeResult)) {
-    console.error(`NTNU scrape for ${courseCode} did not finish. It will be retried on the next stage run.`)
-    return
-  }
 
   await appendNtnuCourse({
     code: courseCode,
     ntnuScrapeResult,
   })
+
+  if (!isNtnuScrapeFinished(ntnuScrapeResult)) {
+    console.error(`NTNU scrape for ${courseCode} did not finish. It will be retried on the next stage run.`)
+  }
 }
 
 function isNtnuScrapeFinished(ntnuScrapeResult: NtnuCourseScrapeResult) {
