@@ -58,15 +58,6 @@ export async function commitCourse(
     ntnuScrapeResult.en?.creditReductions ?? []
   )
 
-  // TODO: Temporarily disabled until the heuristic is improved
-  /*
-  const ntnuTaughtSemesters = getPreferredNtnuTaughtSemesters(ntnuScrapeResult)
-  const mappedDbhGradesForCourse = courseDbhView.dbhGradesForCourse.map((dbhGrade) => ({
-    ...dbhGrade,
-    semester: mapDbhSemesterToSummer(dbhGrade, existingGradeDistributionsForCourse, ntnuTaughtSemesters),
-  }))
-  */
-
   const gradeDistributionsForCourse = await commitGradeDistributions(
     context,
     courseDbhView.dbhGradesForCourse,
