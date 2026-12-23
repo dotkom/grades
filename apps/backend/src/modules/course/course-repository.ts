@@ -29,7 +29,7 @@ import {
   type FacultyWrite,
   mapLetterGradeFilterToMinAverageGrade,
 } from "./course-types"
-import { IllegalStateError } from "src/error"
+import { IllegalStateError } from "../../error"
 
 export interface CourseRepository {
   findMany(handle: DBHandle, query: CourseFilterQuery, offset: number, limit: number): Promise<CourseListItem[]>
