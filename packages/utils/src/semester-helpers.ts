@@ -35,6 +35,20 @@ export const isAutumnSemester = (nowOrSemester: TZDate | Date | number = getCurr
   return !isSpringSemester(nowOrSemester)
 }
 
+/**
+ * For year 2026, autumn's academic year is 2026,
+ * while spring's academic year is 2025
+ */
+export function getCurrentAcademicYear(date: TZDate | Date = getCurrentUTC()): number {
+  const calendarYear = date.getFullYear()
+
+  if (isSpringSemester(date)) {
+    return calendarYear - 1
+  }
+
+  return calendarYear
+}
+
 export function getNextAutumnSemesterStart(now: TZDate | Date = getCurrentUTC()): TZDate {
   const autumnStart = getAutumnSemesterStart(now)
 

@@ -19,23 +19,45 @@
 
 -- DOCS: https://www.prisma.io/docs/orm/prisma-client/using-raw-sql/typedsql
 
+WITH latest_offering AS (
+  SELECT DISTINCT ON (course_offering."course_id")
+    course_offering."course_id",
+    course_offering."academic_year",
+    course_offering."name_no",
+    course_offering."name_en",
+    course_offering."credits",
+    course_offering."study_level",
+    course_offering."taught_semesters",
+    course_offering."teaching_languages",
+    course_offering."campuses",
+    course_offering."faculty_id",
+    course_offering."department_id"
+  FROM "course_offering" course_offering
+  ORDER BY course_offering."course_id", course_offering."academic_year" DESC
+),
 -- First, we find the IDs of the courses that match the search term.
 -- Using UNION so that indexes can be used on the individual columns.
-WITH search_ids AS (
+search_ids AS (
   SELECT "id"
   FROM "course"
   WHERE $4::text IS NOT NULL
     AND "code" ILIKE $4
   UNION
-  SELECT "id"
-  FROM "course"
+  SELECT offering."course_id" AS "id"
+  FROM "course_offering" offering
+  INNER JOIN latest_offering latest
+    ON latest."course_id" = offering."course_id"
+    AND latest."academic_year" = offering."academic_year"
   WHERE $4::text IS NOT NULL
-    AND "name_no" ILIKE $4
+    AND offering."name_no" ILIKE $4
   UNION
-  SELECT "id"
-  FROM "course"
+  SELECT offering."course_id" AS "id"
+  FROM "course_offering" offering
+  INNER JOIN latest_offering latest
+    ON latest."course_id" = offering."course_id"
+    AND latest."academic_year" = offering."academic_year"
   WHERE $4::text IS NOT NULL
-    AND "name_en" ILIKE $4
+    AND offering."name_en" ILIKE $4
   UNION
   SELECT "course_id" AS "id"
   FROM "course_alias"
@@ -49,32 +71,33 @@ filtered AS (
   SELECT
     course."id",
     course."code",
-    course."name_no",
-    course."name_en",
-    course."credits",
-    course."study_level",
+    offering."name_no",
+    offering."name_en",
+    offering."credits",
+    offering."study_level",
     course."grade_type",
     course."last_year_taught",
     course."candidate_count",
     course."average_grade_last_three_years",
     course."pass_rate_last_three_years",
-    course."taught_semesters",
-    course."teaching_languages",
-    course."campuses",
+    offering."taught_semesters",
+    offering."teaching_languages",
+    offering."campuses",
     ARRAY[]::text[] AS aliases
   FROM "course" course
+  INNER JOIN latest_offering offering ON offering."course_id" = course."id"
   WHERE $4::text IS NULL
     AND (
       cardinality($5::"semester"[]) = 0
-      OR course."taught_semesters" && $5::"semester"[]
+      OR offering."taught_semesters" && $5::"semester"[]
     )
     AND (
       cardinality($6::"teaching_language"[]) = 0
-      OR course."teaching_languages" && $6::"teaching_language"[]
+      OR offering."teaching_languages" && $6::"teaching_language"[]
     )
     AND (
       cardinality($7::"campus"[]) = 0
-      OR course."campuses" && $7::"campus"[]
+      OR offering."campuses" && $7::"campus"[]
     )
     AND (
       $8::double precision IS NULL
@@ -110,11 +133,11 @@ filtered AS (
     )
     AND (
       cardinality($16::text[]) = 0
-      OR course."faculty_id" = ANY($16::text[])
+      OR offering."faculty_id" = ANY($16::text[])
     )
     AND (
       cardinality($17::text[]) = 0
-      OR course."department_id" = ANY($17::text[])
+      OR offering."department_id" = ANY($17::text[])
     )
     AND (
       cardinality($18::text[]) = 0
@@ -124,20 +147,21 @@ filtered AS (
   SELECT
     course."id",
     course."code",
-    course."name_no",
-    course."name_en",
-    course."credits",
-    course."study_level",
+    offering."name_no",
+    offering."name_en",
+    offering."credits",
+    offering."study_level",
     course."grade_type",
     course."last_year_taught",
     course."candidate_count",
     course."average_grade_last_three_years",
     course."pass_rate_last_three_years",
-    course."taught_semesters",
-    course."teaching_languages",
-    course."campuses",
+    offering."taught_semesters",
+    offering."teaching_languages",
+    offering."campuses",
     COALESCE(abbr.aliases, ARRAY[]::text[]) AS aliases
   FROM "course" course
+  INNER JOIN latest_offering offering ON offering."course_id" = course."id"
   INNER JOIN search_ids ON search_ids."id" = course."id"
   LEFT JOIN (
     SELECT
@@ -149,15 +173,15 @@ filtered AS (
   WHERE $4::text IS NOT NULL
     AND (
       cardinality($5::"semester"[]) = 0
-      OR course."taught_semesters" && $5::"semester"[]
+      OR offering."taught_semesters" && $5::"semester"[]
     )
     AND (
       cardinality($6::"teaching_language"[]) = 0
-      OR course."teaching_languages" && $6::"teaching_language"[]
+      OR offering."teaching_languages" && $6::"teaching_language"[]
     )
     AND (
       cardinality($7::"campus"[]) = 0
-      OR course."campuses" && $7::"campus"[]
+      OR offering."campuses" && $7::"campus"[]
     )
     AND (
       $8::double precision IS NULL
@@ -193,11 +217,11 @@ filtered AS (
     )
     AND (
       cardinality($16::text[]) = 0
-      OR course."faculty_id" = ANY($16::text[])
+      OR offering."faculty_id" = ANY($16::text[])
     )
     AND (
       cardinality($17::text[]) = 0
-      OR course."department_id" = ANY($17::text[])
+      OR offering."department_id" = ANY($17::text[])
     )
     AND (
       cardinality($18::text[]) = 0

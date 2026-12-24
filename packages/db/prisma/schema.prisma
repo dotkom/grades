@@ -53,15 +53,46 @@ enum TeachingLanguage {
 }
 
 model Course {
-  id              String     @id @default(uuid())
-  code            String     @unique
-  nameNo          String     @map("name_no")
-  nameEn          String?    @map("name_en")
-  credits         Float?
-  studyLevel      StudyLevel @map("study_level")
-  gradeType       GradeType  @map("grade_type")
-  firstYearTaught Int        @map("first_year_taught")
-  lastYearTaught  Int?       @map("last_year_taught")
+  id   String @id @default(uuid())
+  code String @unique
+
+  gradeType       GradeType @map("grade_type")
+  firstYearTaught Int       @map("first_year_taught")
+  lastYearTaught  Int?      @map("last_year_taught")
+
+  candidateCount             Int   @map("candidate_count")
+  averageGradeLastThreeYears Float @map("average_grade_last_three_years")
+  passRateLastThreeYears     Float @map("pass_rate_last_three_years")
+
+  /// Metadata used to speed up sync by limiting how far back the scraper has to check for changes
+  latestYearCheckedForNtnuData Int? @map("latest_year_checked_for_ntnu_data")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  courseOfferings    CourseOffering[]
+  gradeDistributions GradeDistribution[]
+  aliases            CourseAlias[]
+  userCourses        UserCourse[]
+
+  creditReductions          CreditReduction[] @relation("course_credit_reductions")
+  creditReductionsAsOverlap CreditReduction[] @relation("course_credit_reductions_as_overlap")
+
+  @@index(fields: [code(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@map("course")
+}
+
+model CourseOffering {
+  id           String @id @default(uuid())
+  courseId     String @map("course_id")
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  /// Spring 2027 grades belong to academic year 2026, autumn 2027 grades belong to academic year 2027, etc.
+  academicYear Int    @map("academic_year")
+
+  nameNo     String     @map("name_no")
+  nameEn     String?    @map("name_en")
+  credits    Float?
+  studyLevel StudyLevel @map("study_level")
 
   contentNo          String? @map("content_no")
   contentEn          String? @map("content_en")
@@ -72,23 +103,9 @@ model Course {
   examTypeNo         String? @map("exam_type_no")
   examTypeEn         String? @map("exam_type_en")
 
-  candidateCount             Int   @map("candidate_count")
-  averageGradeLastThreeYears Float @map("average_grade_last_three_years")
-  passRateLastThreeYears     Float @map("pass_rate_last_three_years")
-
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
-
-  taughtSemesters    Semester[]          @default([]) @map("taught_semesters")
-  teachingLanguages  TeachingLanguage[]  @default([]) @map("teaching_languages")
-  campuses           Campus[]            @default([])
-  gradeDistributions GradeDistribution[]
-
-  creditReductions          CreditReduction[] @relation("course_credit_reductions")
-  creditReductionsAsOverlap CreditReduction[] @relation("course_credit_reductions_as_overlap")
-
-  aliases     CourseAlias[]
-  userCourses UserCourse[]
+  taughtSemesters   Semester[]         @default([]) @map("taught_semesters")
+  teachingLanguages TeachingLanguage[] @default([]) @map("teaching_languages")
+  campuses          Campus[]           @default([])
 
   facultyId String?  @map("faculty_id")
   faculty   Faculty? @relation(fields: [facultyId], references: [id], onDelete: SetNull)
@@ -96,15 +113,15 @@ model Course {
   departmentId String?     @map("department_id")
   department   Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
-  /// Metadata used to speed up sync by limiting how far back the scraper has to check for changes
-  latestYearCheckedForNtnuData Int? @map("latest_year_checked_for_ntnu_data")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
+  @@unique([courseId, academicYear])
   @@index(fields: [nameNo(ops: raw("gin_trgm_ops"))], type: Gin)
   @@index(fields: [nameEn(ops: raw("gin_trgm_ops"))], type: Gin)
-  @@index(fields: [code(ops: raw("gin_trgm_ops"))], type: Gin)
   @@index([facultyId])
   @@index([departmentId])
-  @@map("course")
+  @@map("course_offering")
 }
 
 model GradeDistribution {
@@ -145,9 +162,9 @@ model Faculty {
   /// DBH code for faculty, for example "230000"
   code Int @unique
 
-  courses     Course[]
-  departments Department[]
-  users       User[] @relation("user_primary_faculty")
+  courseOfferings CourseOffering[]
+  departments     Department[]
+  users           User[]           @relation("user_primary_faculty")
 
   @@map("faculty")
 }
@@ -161,8 +178,8 @@ model Department {
   /// DBH code for department, for example "230240"
   code Int @unique
 
-  courses Course[]
-  users   User[] @relation("user_primary_department")
+  courseOfferings CourseOffering[]
+  users           User[]           @relation("user_primary_department")
 
   facultyId String  @map("faculty_id")
   faculty   Faculty @relation(fields: [facultyId], references: [id], onDelete: Restrict)

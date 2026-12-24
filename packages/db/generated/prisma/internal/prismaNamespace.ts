@@ -385,6 +385,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Course: 'Course',
+  CourseOffering: 'CourseOffering',
   GradeDistribution: 'GradeDistribution',
   Faculty: 'Faculty',
   Department: 'Department',
@@ -414,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "course" | "gradeDistribution" | "faculty" | "department" | "courseAlias" | "creditReduction" | "user" | "userCourse" | "userStudyProgramme" | "studyProgramme" | "studySpecialization" | "session" | "account" | "verification" | "rateLimit"
+    modelProps: "course" | "courseOffering" | "gradeDistribution" | "faculty" | "department" | "courseAlias" | "creditReduction" | "user" | "userCourse" | "userStudyProgramme" | "studyProgramme" | "studySpecialization" | "session" | "account" | "verification" | "rateLimit"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -489,6 +490,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CourseCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CourseCountAggregateOutputType> | number
+        }
+      }
+    }
+    CourseOffering: {
+      payload: Prisma.$CourseOfferingPayload<ExtArgs>
+      fields: Prisma.CourseOfferingFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CourseOfferingFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CourseOfferingFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>
+        }
+        findFirst: {
+          args: Prisma.CourseOfferingFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CourseOfferingFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>
+        }
+        findMany: {
+          args: Prisma.CourseOfferingFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>[]
+        }
+        create: {
+          args: Prisma.CourseOfferingCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>
+        }
+        createMany: {
+          args: Prisma.CourseOfferingCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CourseOfferingCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>[]
+        }
+        delete: {
+          args: Prisma.CourseOfferingDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>
+        }
+        update: {
+          args: Prisma.CourseOfferingUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>
+        }
+        deleteMany: {
+          args: Prisma.CourseOfferingDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CourseOfferingUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CourseOfferingUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>[]
+        }
+        upsert: {
+          args: Prisma.CourseOfferingUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CourseOfferingPayload>
+        }
+        aggregate: {
+          args: Prisma.CourseOfferingAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCourseOffering>
+        }
+        groupBy: {
+          args: Prisma.CourseOfferingGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourseOfferingGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CourseOfferingCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CourseOfferingCountAggregateOutputType> | number
         }
       }
     }
@@ -1574,32 +1649,15 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const CourseScalarFieldEnum = {
   id: 'id',
   code: 'code',
-  nameNo: 'nameNo',
-  nameEn: 'nameEn',
-  credits: 'credits',
-  studyLevel: 'studyLevel',
   gradeType: 'gradeType',
   firstYearTaught: 'firstYearTaught',
   lastYearTaught: 'lastYearTaught',
-  contentNo: 'contentNo',
-  contentEn: 'contentEn',
-  teachingMethodsNo: 'teachingMethodsNo',
-  teachingMethodsEn: 'teachingMethodsEn',
-  learningOutcomesNo: 'learningOutcomesNo',
-  learningOutcomesEn: 'learningOutcomesEn',
-  examTypeNo: 'examTypeNo',
-  examTypeEn: 'examTypeEn',
   candidateCount: 'candidateCount',
   averageGradeLastThreeYears: 'averageGradeLastThreeYears',
   passRateLastThreeYears: 'passRateLastThreeYears',
+  latestYearCheckedForNtnuData: 'latestYearCheckedForNtnuData',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  taughtSemesters: 'taughtSemesters',
-  teachingLanguages: 'teachingLanguages',
-  campuses: 'campuses',
-  facultyId: 'facultyId',
-  departmentId: 'departmentId',
-  latestYearCheckedForNtnuData: 'latestYearCheckedForNtnuData'
+  updatedAt: 'updatedAt'
 } as const
 
 export type CourseScalarFieldEnum = (typeof CourseScalarFieldEnum)[keyof typeof CourseScalarFieldEnum]
@@ -1611,6 +1669,34 @@ export const RelationLoadStrategy = {
 } as const
 
 export type RelationLoadStrategy = (typeof RelationLoadStrategy)[keyof typeof RelationLoadStrategy]
+
+
+export const CourseOfferingScalarFieldEnum = {
+  id: 'id',
+  courseId: 'courseId',
+  academicYear: 'academicYear',
+  nameNo: 'nameNo',
+  nameEn: 'nameEn',
+  credits: 'credits',
+  studyLevel: 'studyLevel',
+  contentNo: 'contentNo',
+  contentEn: 'contentEn',
+  teachingMethodsNo: 'teachingMethodsNo',
+  teachingMethodsEn: 'teachingMethodsEn',
+  learningOutcomesNo: 'learningOutcomesNo',
+  learningOutcomesEn: 'learningOutcomesEn',
+  examTypeNo: 'examTypeNo',
+  examTypeEn: 'examTypeEn',
+  taughtSemesters: 'taughtSemesters',
+  teachingLanguages: 'teachingLanguages',
+  campuses: 'campuses',
+  facultyId: 'facultyId',
+  departmentId: 'departmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseOfferingScalarFieldEnum = (typeof CourseOfferingScalarFieldEnum)[keyof typeof CourseOfferingScalarFieldEnum]
 
 
 export const GradeDistributionScalarFieldEnum = {
@@ -1840,34 +1926,6 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
- * Reference to a field of type 'StudyLevel'
- */
-export type EnumStudyLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyLevel'>
-    
-
-
-/**
- * Reference to a field of type 'StudyLevel[]'
- */
-export type ListEnumStudyLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyLevel[]'>
-    
-
-
-/**
  * Reference to a field of type 'GradeType'
  */
 export type EnumGradeTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GradeType'>
@@ -1896,6 +1954,20 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1906,6 +1978,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StudyLevel'
+ */
+export type EnumStudyLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'StudyLevel[]'
+ */
+export type ListEnumStudyLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyLevel[]'>
     
 
 
@@ -2082,6 +2168,7 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   course?: Prisma.CourseOmit
+  courseOffering?: Prisma.CourseOfferingOmit
   gradeDistribution?: Prisma.GradeDistributionOmit
   faculty?: Prisma.FacultyOmit
   department?: Prisma.DepartmentOmit

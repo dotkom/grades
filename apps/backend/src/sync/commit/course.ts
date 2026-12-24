@@ -1,4 +1,4 @@
-import type { Course, Department, Faculty } from "../../modules/course/course-types"
+import type { Course, CourseOffering, Department, Faculty } from "../../modules/course/course-types"
 import type { GradeDistribution } from "../../modules/grade-distribution/grade-distribution-types"
 import type { DbhCourseRecord, DbhSemesterGrade } from "../dbh/dbh-types"
 import type { CreditsReduction } from "../ntnu/course-page-parser"
@@ -26,6 +26,7 @@ export async function commitCourse(
   dbhGrades: DbhSemesterGrade[],
   ntnuScrapeResult: NtnuCourseScrapeResult,
   existingCourse: Course | undefined,
+  existingOfferings: CourseOffering[],
   existingGradeDistributionsForCourse: GradeDistribution[],
   faculties: Faculty[],
   departments: Department[]
@@ -35,17 +36,16 @@ export async function commitCourse(
     return { success: false }
   }
 
-  const { faculty, department } = findFacultyAndDepartment(courseDbhView.dbhCourseRecords, faculties, departments)
-
   const courseSyncData: CourseSyncData = {
     code: courseCode,
     dbhCourseRecords: courseDbhView.dbhCourseRecords,
     ntnuCourse: ntnuScrapeResult,
     taughtFrom: courseDbhView.taughtFrom,
     taughtTo: courseDbhView.taughtTo,
-    faculty,
-    department,
+    faculties,
+    departments,
     gradeType: courseDbhView.gradeType,
+    existingOfferings,
   }
 
   const syncedCourse = await upsertCourse(context, existingCourse, courseSyncData)
@@ -53,9 +53,13 @@ export async function commitCourse(
     return { success: false }
   }
 
+  const latestNtnuAcademicYearData = ntnuScrapeResult.academicYearPageScrapeResults
+    .toSorted((a, b) => b.academicYear - a.academicYear)
+    .at(0)
+
   const creditReductions = combineNorwegianAndEnglishNtnuCreditReductions(
-    ntnuScrapeResult.no?.creditReductions ?? [],
-    ntnuScrapeResult.en?.creditReductions ?? []
+    latestNtnuAcademicYearData?.no?.creditReductions ?? [],
+    latestNtnuAcademicYearData?.en?.creditReductions ?? []
   )
 
   const gradeDistributionsForCourse = await commitGradeDistributions(
@@ -67,22 +71,6 @@ export async function commitCourse(
   await commitCourseStatistics(context, syncedCourse, gradeDistributionsForCourse)
 
   return { success: true, creditReductions }
-}
-
-function findFacultyAndDepartment(
-  dbhCourseRecords: DbhCourseRecord[],
-  faculties: Faculty[],
-  departments: Department[]
-) {
-  const mostRecentDbhCourseRecord = dbhCourseRecords.at(-1)
-  if (mostRecentDbhCourseRecord === undefined) {
-    return { faculty: undefined, department: undefined }
-  }
-
-  return {
-    faculty: faculties.find((faculty) => faculty.code === mostRecentDbhCourseRecord.facultyCode),
-    department: departments.find((department) => department.code === mostRecentDbhCourseRecord.departmentCode),
-  }
 }
 
 async function upsertCourse(context: SyncContext, existingCourse: Course | undefined, courseSyncData: CourseSyncData) {

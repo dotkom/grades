@@ -1,8 +1,8 @@
+import type { StudyLevel, TeachingLanguage } from "@grades/backend/course"
 import * as cheerio from "cheerio"
 import type { Element } from "domhandler"
 import sanitizeHtml from "sanitize-html"
 import { z } from "zod"
-import type { StudyLevel, TeachingLanguage } from "@grades/backend/course"
 import {
   CourseCampusSchema,
   GradeTypeSchema,
@@ -209,6 +209,23 @@ export function parseNtnuCoursePage(
     },
     hasNoLongerTaughtNotice: hasNoLongerTaughtNotice($, locale),
   }
+}
+
+export function parseNtnuCourseAcademicYears(html: string): number[] | null {
+  const $ = cheerio.load(html)
+  const yearSelect = $("#selectedYear")
+
+  const years = yearSelect
+    .find("option")
+    .map((_, option) => $(option).attr("value"))
+    .get()
+
+  const parsedYears = years.map((year) => Number(year)).filter((year) => Number.isInteger(year))
+  if (parsedYears.length === 0) {
+    return null
+  }
+
+  return parsedYears
 }
 
 function parseCredits(rawCredits: string): number | null {
